@@ -197,36 +197,64 @@
     .empty { text-align: center; color: #a4aab5; padding: 52px 12px; }
     .check { accent-color: var(--blue); width: 15px; height: 15px; vertical-align: middle; cursor: pointer; }
 
-    /* 管理员列（纯文本，与创建人一致）与多选选择器 */
+    /* 管理员列（纯文本，与创建人一致）与折叠标签多选选择器 */
     .admin-cell-text { display: inline-block; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); vertical-align: middle; }
     .admin-picker { position: relative; }
     .admin-box {
-      min-height: 32px; border: 1px solid var(--line-ctrl); border-radius: 4px; background: #fff;
-      padding: 3px 28px 3px 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; cursor: text;
+      height: 32px; min-height: 32px; border: 1px solid var(--line-ctrl); border-radius: 4px; background: #fff;
+      padding: 0 30px 0 6px; display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; overflow: hidden; cursor: pointer;
+      transition: border-color .15s;
     }
-    .admin-box:focus-within { border-color: var(--blue); outline: 2px solid #a9d2ff; outline-offset: 1px; }
+    .admin-picker:not(.readonly):hover .admin-box { border-color: #c0c4cc; }
+    .admin-picker.open .admin-box, .admin-box:focus-within { border-color: var(--blue); outline: none; }
     .admin-box.readonly { background: #f5f7fa; cursor: default; padding-right: 8px; }
     .admin-tag {
-      display: inline-flex; align-items: center; gap: 4px; background: #f4f4f5; border: 1px solid #e9e9eb;
-      color: var(--text); border-radius: 3px; padding: 1px 6px; font-size: 12px; line-height: 20px;
+      display: inline-flex; align-items: center; gap: 4px; height: 24px; line-height: 22px; background: #f0f2f5;
+      border: 1px solid #e9e9eb; color: #909399; border-radius: 4px; padding: 0 6px; font-size: 12px; flex-shrink: 0;
     }
-    .admin-tag button { border: 0; background: transparent; padding: 0 2px; color: var(--muted); font-size: 13px; line-height: 1; height: auto; }
-    .admin-tag button:hover { color: var(--danger); background: transparent; }
-    .admin-search-input { border: 0 !important; outline: none !important; height: 24px !important; padding: 0 4px !important; flex: 1; min-width: 90px; width: auto !important; background: transparent; }
-    .admin-clear { position: absolute; right: 8px; top: 6px; border: 0; background: transparent; padding: 0 4px; color: #c0c4cc; font-size: 14px; height: 20px; line-height: 20px; }
-    .admin-clear:hover { color: var(--muted); background: transparent; }
-    .admin-menu {
-      position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 45; background: #fff;
-      border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 6px 18px #1a355a20; max-height: 220px; overflow: auto; padding: 4px;
+    .admin-tag-label { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .admin-tag button {
+      border: 0; background: transparent; padding: 0 1px; color: #909399; font-size: 13px; line-height: 1; height: auto;
+      cursor: pointer; display: inline-flex; align-items: center;
     }
+    .admin-tag button:hover { color: #606266; background: transparent; }
+    .admin-tag-count { padding: 0 6px; }
+    .admin-search-input {
+      border: 0 !important; outline: none !important; height: 24px !important; padding: 0 4px !important;
+      flex: 1; min-width: 40px; width: 0 !important; background: transparent; font-size: 13px; color: var(--text);
+    }
+    .admin-search-input::placeholder { color: #c0c4cc; }
+    .admin-suffix { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; pointer-events: none; }
+    .admin-caret { display: inline-flex; align-items: center; color: #c0c4cc; transition: transform .18s; }
+    .admin-picker.open .admin-caret { transform: rotate(180deg); }
+    .admin-clear {
+      display: none; pointer-events: auto; border: 0; background: transparent; padding: 0; color: #c0c4cc;
+      cursor: pointer; align-items: center; justify-content: center; width: 16px; height: 16px;
+    }
+    .admin-clear:hover { color: #909399; background: transparent; }
+    .admin-picker.has-value:hover .admin-caret, .admin-picker.has-value.open .admin-caret { display: none; }
+    .admin-picker.has-value:hover .admin-clear, .admin-picker.has-value.open .admin-clear { display: inline-flex; }
+    .admin-popover {
+      position: absolute; left: 0; right: 0; top: calc(100% + 10px); z-index: 45; background: #fff;
+      border: 1px solid #e4e7ed; border-radius: 4px; box-shadow: 0 2px 12px 0 rgba(0, 0, 0, .1);
+    }
+    .admin-popover::before, .admin-popover::after {
+      content: ""; position: absolute; left: 50%; transform: translateX(-50%); width: 0; height: 0;
+      border-style: solid; border-color: transparent;
+    }
+    .admin-popover::before { top: -6px; border-width: 0 6px 6px 6px; border-bottom-color: #e4e7ed; }
+    .admin-popover::after { top: -5px; border-width: 0 6px 6px 6px; border-bottom-color: #fff; }
+    .admin-menu { max-height: 244px; overflow-y: auto; padding: 6px 0; }
+    .admin-menu::-webkit-scrollbar { width: 6px; }
+    .admin-menu::-webkit-scrollbar-thumb { background: #d8dce5; border-radius: 3px; }
     .admin-menu-item {
-      width: 100%; border: 0; background: transparent; display: flex; align-items: center; gap: 8px;
-      padding: 7px 10px; border-radius: 4px; text-align: left; font-size: 12px; color: var(--text);
+      width: 100%; height: 34px; border: 0; border-radius: 0; background: transparent; display: flex; align-items: center;
+      justify-content: space-between; padding: 0 20px; text-align: left; font-size: 13px; color: #606266; cursor: pointer;
     }
-    .admin-menu-item:hover { background: #f5f7fa; color: var(--blue); }
-    .admin-menu-item.selected { background: var(--blue-soft); color: var(--blue); font-weight: 500; }
-    .admin-menu-item input { height: 14px; width: 14px; accent-color: var(--blue); pointer-events: none; }
-    .admin-menu-meta { margin-left: auto; color: var(--muted); font-size: 11px; }
+    .admin-menu-item:hover { background: #f5f7fa; }
+    .admin-menu-item.selected { color: var(--blue); font-weight: 600; background: transparent; }
+    .admin-menu-item.selected:hover { background: #f5f7fa; }
+    .admin-check { display: inline-flex; align-items: center; color: var(--blue); flex-shrink: 0; }
     .field-hint { margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
     /* 模板设置向导与规则抽屉 */
@@ -1104,24 +1132,45 @@
         return `<div class="original-steps"><div class="step-item ${current === 1 ? "now" : ""}"><span>1</span><b>模板设置</b></div><i></i><div class="step-item ${current === 2 ? "now" : ""}"><span>2</span><b>应用对象</b></div></div>`;
       }
 
+      const adminClearSvg = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
+      const adminCaretSvg = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.25L6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      const adminCheckSvg = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8.4l3.1 3.1L12.8 4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
       function renderAdminFieldHTML() {
         const selected = draft.admins || [];
         if (readOnly) {
-          return `<div class="original-field"><label>管理员</label><div class="admin-box readonly">${selected.length ? selected.map(a => `<span class="admin-tag">${esc(a)}</span>`).join("") : '<span class="muted">—</span>'}</div><div class="field-hint">除创建人、修改人及其上级外，被设为管理员的成员也可对该模板执行编辑、启停、应用、删除及待确认任务确认。</div></div>`;
+          const readonlyTags = selected.length
+            ? `<span class="admin-tag"><span class="admin-tag-label">${esc(selected[0])}</span></span>${selected.length > 1 ? `<span class="admin-tag admin-tag-count" title="${esc(selected.slice(1).join("、"))}">+ ${selected.length - 1}</span>` : ""}`
+            : '<span class="muted" style="padding-left:4px">—</span>';
+          return `<div class="original-field"><label>管理员</label><div class="admin-picker readonly"><div class="admin-box readonly" title="${esc(selected.join("、"))}">${readonlyTags}</div></div><div class="field-hint">除创建人、修改人及其上级外，被设为管理员的成员也可对该模板执行编辑、启停、应用、删除及待确认任务确认。</div></div>`;
         }
         const q = adminQuery.trim().toLowerCase();
-        const filtered = users.filter(u => !q || u.name.toLowerCase().includes(q) || u.role.includes(q));
-        return `<div class="original-field"><label>管理员</label><div class="admin-picker" id="admin-picker"><div class="admin-box" id="admin-box">${selected.map(a => `<span class="admin-tag">${esc(a)}<button type="button" data-remove-admin="${esc(a)}" aria-label="移除管理员${esc(a)}">×</button></span>`).join("")}<input class="admin-search-input" id="admin-search" value="${esc(adminQuery)}" placeholder="${selected.length ? "继续搜索添加成员" : "请选择管理员（支持搜索，可多选）"}" autocomplete="off" /></div>${selected.length ? '<button type="button" class="admin-clear" id="admin-clear" title="清空管理员" aria-label="清空管理员">×</button>' : ""}${adminPickerOpen ? `<div class="admin-menu" id="admin-menu">${filtered.length ? filtered.map(u => {
+        const filtered = users.filter(u => !q || u.name.toLowerCase().includes(q));
+        const collapsedTags = selected.length
+          ? `<span class="admin-tag" title="${esc(selected[0])}"><span class="admin-tag-label">${esc(selected[0])}</span><button type="button" data-remove-admin="${esc(selected[0])}" aria-label="移除管理员${esc(selected[0])}">×</button></span>${selected.length > 1 ? `<span class="admin-tag admin-tag-count" title="${esc(selected.slice(1).join("、"))}">+ ${selected.length - 1}</span>` : ""}`
+          : "";
+        return `<div class="original-field"><label>管理员</label><div class="admin-picker ${adminPickerOpen ? "open" : ""} ${selected.length ? "has-value" : ""}" id="admin-picker"><div class="admin-box" id="admin-box" title="${esc(selected.join("、"))}">${collapsedTags}<input class="admin-search-input" id="admin-search" value="${esc(adminQuery)}" placeholder="${selected.length ? "" : "请选择管理员"}" autocomplete="off" /></div><span class="admin-suffix"><span class="admin-caret">${adminCaretSvg}</span>${selected.length ? `<button type="button" class="admin-clear" id="admin-clear" title="清空管理员" aria-label="清空管理员">${adminClearSvg}</button>` : ""}</span>${adminPickerOpen ? `<div class="admin-popover"><div class="admin-menu" id="admin-menu">${filtered.length ? filtered.map(u => {
           const checked = selected.includes(u.name);
-          return `<button type="button" class="admin-menu-item ${checked ? "selected" : ""}" data-pick-admin="${esc(u.name)}"><input type="checkbox" ${checked ? "checked" : ""} tabindex="-1" /><span>${esc(u.name)}</span><span class="admin-menu-meta">${esc(u.role)}${u.manager ? " · 上级 " + esc(u.manager) : ""}</span></button>`;
-        }).join("") : '<div class="muted" style="padding:10px;text-align:center;font-size:12px">无匹配飞书成员</div>'}</div>` : ""}</div><div class="field-hint">选填。除创建人、修改人及其上级外，被设为管理员的成员也可对该模板执行编辑、启停、应用、删除及待确认任务确认。</div></div>`;
+          return `<button type="button" class="admin-menu-item ${checked ? "selected" : ""}" data-pick-admin="${esc(u.name)}"><span>${esc(u.name)}</span>${checked ? `<span class="admin-check" aria-hidden="true">${adminCheckSvg}</span>` : ""}</button>`;
+        }).join("") : '<div class="muted" style="padding:12px 20px;text-align:center;font-size:12px">无匹配成员</div>'}</div></div>` : ""}</div><div class="field-hint">选填。除创建人、修改人及其上级外，被设为管理员的成员也可对该模板执行编辑、启停、应用、删除及待确认任务确认。</div></div>`;
       }
 
       function refreshAdminField() {
         const container = document.getElementById("admin-field-slot");
         if (!container) return;
+        const prevScroll = document.getElementById("admin-menu")?.scrollTop || 0;
         container.innerHTML = renderAdminFieldHTML();
+        const nextMenu = document.getElementById("admin-menu");
+        if (nextMenu && prevScroll) nextMenu.scrollTop = prevScroll;
         bindAdminFieldEvents();
+      }
+
+      function focusAdminSearch() {
+        const nextSearch = document.getElementById("admin-search");
+        if (nextSearch) {
+          nextSearch.focus();
+          nextSearch.setSelectionRange(nextSearch.value.length, nextSearch.value.length);
+        }
       }
 
       function bindAdminFieldEvents() {
@@ -1131,31 +1180,38 @@
         if (!box || !search) return;
         box.onclick = e => {
           if (e.target.closest("[data-remove-admin]")) return;
-          adminPickerOpen = true;
+          if (e.target.closest("#admin-search") && adminPickerOpen) return;
+          adminPickerOpen = !adminPickerOpen;
+          if (!adminPickerOpen) adminQuery = "";
           refreshAdminField();
-          const nextSearch = document.getElementById("admin-search");
-          if (nextSearch) { nextSearch.focus(); nextSearch.setSelectionRange(nextSearch.value.length, nextSearch.value.length); }
+          if (adminPickerOpen) focusAdminSearch();
         };
         search.onfocus = () => {
           if (!adminPickerOpen) {
             adminPickerOpen = true;
             refreshAdminField();
-            const nextSearch = document.getElementById("admin-search");
-            if (nextSearch) { nextSearch.focus(); nextSearch.setSelectionRange(nextSearch.value.length, nextSearch.value.length); }
+            focusAdminSearch();
           }
         };
         search.oninput = e => {
           adminQuery = e.target.value;
           adminPickerOpen = true;
           refreshAdminField();
-          const nextSearch = document.getElementById("admin-search");
-          if (nextSearch) { nextSearch.focus(); nextSearch.setSelectionRange(nextSearch.value.length, nextSearch.value.length); }
+          focusAdminSearch();
+        };
+        search.onkeydown = e => {
+          if (e.key === "Backspace" && !adminQuery && (draft.admins || []).length) {
+            draft.admins.pop();
+            refreshAdminField();
+            focusAdminSearch();
+          }
         };
         document.querySelectorAll("[data-remove-admin]").forEach(btn => btn.onclick = e => {
           e.stopPropagation();
           const name = btn.dataset.removeAdmin;
           draft.admins = (draft.admins || []).filter(x => x !== name);
           refreshAdminField();
+          if (adminPickerOpen) focusAdminSearch();
         });
         document.querySelectorAll("[data-pick-admin]").forEach(btn => btn.onclick = e => {
           e.stopPropagation();
@@ -1164,6 +1220,7 @@
           const idx = list.indexOf(name);
           if (idx >= 0) list.splice(idx, 1); else list.push(name);
           refreshAdminField();
+          focusAdminSearch();
         });
         const clearBtn = document.getElementById("admin-clear");
         if (clearBtn) clearBtn.onclick = e => {
@@ -1171,6 +1228,7 @@
           draft.admins = [];
           adminQuery = "";
           refreshAdminField();
+          if (adminPickerOpen) focusAdminSearch();
         };
       }
 
@@ -2515,13 +2573,13 @@
         userMenuOpen = false;
         const dd = $("#user-dropdown");
         if (dd) dd.hidden = true;
-        if (adminPickerOpen) { adminPickerOpen = false; refreshAdminField(); }
+        if (adminPickerOpen) { adminPickerOpen = false; adminQuery = ""; refreshAdminField(); }
       });
       document.addEventListener("click", e => {
         if (openRowMenuId !== null && !e.target.closest("#row-action-menu") && !e.target.closest("[data-row-more]")) {
           closeRowMenu();
         }
-        if (adminPickerOpen && !e.target.closest("#admin-picker")) { adminPickerOpen = false; refreshAdminField(); }
+        if (adminPickerOpen && !e.target.closest("#admin-picker")) { adminPickerOpen = false; adminQuery = ""; refreshAdminField(); }
         if (userMenuOpen && !e.target.closest(".user-switch-wrap")) { userMenuOpen = false; const dd = $("#user-dropdown"); if (dd) dd.hidden = true; }
       });
       window.addEventListener("scroll", () => { if (openRowMenuId !== null) closeRowMenu(); }, true);
