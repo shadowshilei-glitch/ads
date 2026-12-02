@@ -197,13 +197,8 @@
     .empty { text-align: center; color: #a4aab5; padding: 52px 12px; }
     .check { accent-color: var(--blue); width: 15px; height: 15px; vertical-align: middle; cursor: pointer; }
 
-    /* 管理员标签与多选选择器 */
-    .admin-cell { display: flex; flex-wrap: wrap; gap: 4px; max-width: 220px; white-space: normal; }
-    .admin-chip {
-      display: inline-flex; align-items: center; gap: 4px; background: #f0f6ff; border: 1px solid #d9ecff;
-      color: var(--blue); border-radius: 3px; padding: 1px 6px; font-size: 12px; line-height: 1.5;
-    }
-    .admin-chip.is-self { background: #e9f7f3; border-color: #c6ece0; color: #19a987; }
+    /* 管理员列（纯文本，与创建人一致）与多选选择器 */
+    .admin-cell-text { display: inline-block; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); vertical-align: middle; }
     .admin-picker { position: relative; }
     .admin-box {
       min-height: 32px; border: 1px solid var(--line-ctrl); border-radius: 4px; background: #fff;
@@ -212,10 +207,10 @@
     .admin-box:focus-within { border-color: var(--blue); outline: 2px solid #a9d2ff; outline-offset: 1px; }
     .admin-box.readonly { background: #f5f7fa; cursor: default; padding-right: 8px; }
     .admin-tag {
-      display: inline-flex; align-items: center; gap: 4px; background: var(--blue-soft); border: 1px solid #d9ecff;
-      color: var(--blue); border-radius: 3px; padding: 1px 6px; font-size: 12px; line-height: 20px;
+      display: inline-flex; align-items: center; gap: 4px; background: #f4f4f5; border: 1px solid #e9e9eb;
+      color: var(--text); border-radius: 3px; padding: 1px 6px; font-size: 12px; line-height: 20px;
     }
-    .admin-tag button { border: 0; background: transparent; padding: 0 2px; color: var(--blue); font-size: 13px; line-height: 1; height: auto; }
+    .admin-tag button { border: 0; background: transparent; padding: 0 2px; color: var(--muted); font-size: 13px; line-height: 1; height: auto; }
     .admin-tag button:hover { color: var(--danger); background: transparent; }
     .admin-search-input { border: 0 !important; outline: none !important; height: 24px !important; padding: 0 4px !important; flex: 1; min-width: 90px; width: auto !important; background: transparent; }
     .admin-clear { position: absolute; right: 8px; top: 6px; border: 0; background: transparent; padding: 0 4px; color: #c0c4cc; font-size: 14px; height: 20px; line-height: 20px; }
@@ -349,7 +344,7 @@
       flex: none; border: 1px solid #f8e6d1; border-radius: 14px; background: #fdf6ec;
       color: var(--warning); font-size: 11px; padding: 2px 8px;
     }
-    .app-ad-type.sb { background: #ecf5ff; border-color: #d9ecff; color: var(--blue); }
+    .app-ad-type.sb { background: #f0ebff; border-color: #e2d5ff; color: #722ed1; }
     .app-ad-type.sd { background: #f0f9eb; border-color: #e1f3d8; color: var(--green); }
     .app-row-actions { gap: 12px; }
     .app-row-actions button { padding: 2px; }
@@ -486,6 +481,36 @@
     .radio-choice { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-size: 13px; color: var(--text); }
     .radio-choice input { accent-color: var(--blue); margin: 0; cursor: pointer; height: auto; }
 
+    /* 行操作下拉菜单（顶层 fixed 防裁切） */
+    .row-more-btn { padding: 4px 5px; color: var(--muted); border: 0; background: transparent; }
+    .row-more-btn:hover { color: var(--blue); background: transparent; }
+    .row-action-menu {
+      position: fixed; z-index: 85; min-width: 96px; background: #fff;
+      border: 1px solid var(--line-light); border-radius: 4px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); padding: 6px 0;
+      display: flex; flex-direction: column;
+    }
+    .row-action-menu button {
+      width: 100%; border: 0; background: transparent; padding: 7px 16px;
+      text-align: center; font-size: 13px; color: var(--blue); border-radius: 0;
+    }
+    .row-action-menu button:hover { background: #f5f7fa; color: var(--blue-hover); }
+    .row-action-menu button.danger { color: var(--danger); }
+    .row-action-menu button.danger:hover { color: #f78989; background: #fef0f0; }
+
+    /* 应用活动明细弹窗（对齐线上截图） */
+    .detail-sub-title { font-size: 13px; color: var(--text); margin: 0 0 12px; }
+    .detail-filter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 12px; margin-bottom: 12px; }
+    .detail-filter-grid > select { height: 32px; }
+    .detail-filter-actions { grid-column: 4; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .detail-filter-actions button { height: 32px; padding: 0 14px; }
+    .detail-collapse-btn { width: 32px; padding: 0 !important; color: var(--muted); }
+    .detail-toolbar { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+    .detail-toolbar button { height: 32px; padding: 0 14px; }
+    .detail-table-wrap { max-height: 440px; }
+    .detail-pagination { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--text); }
+    .detail-pagination-right { display: flex; align-items: center; gap: 10px; }
+
     /* 非模态 Toast 提示 */
     .toast-stack { position: fixed; top: 22px; left: 50%; transform: translateX(-50%); z-index: 220; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
     .toast-item {
@@ -505,12 +530,13 @@
       .original-fixed-foot { left: 64px; }
       .campaign-optimization { grid-template-columns: 1fr; }
       .apply-split { grid-template-columns: 1fr; }
-      .apply-filter-grid { grid-template-columns: 1fr 1fr; }
+      .apply-filter-grid, .detail-filter-grid { grid-template-columns: 1fr 1fr; }
+      .detail-filter-actions { grid-column: 1 / -1; }
       .apply-dialog { width: 98vw; max-height: 94vh; }
       .apply-dialog__body { padding: 12px; }
     }
     @media (max-width: 600px) {
-      .apply-filter-grid { grid-template-columns: 1fr; }
+      .apply-filter-grid, .detail-filter-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -554,7 +580,9 @@
     <aside></aside>
     <main></main>
   </div>
+  <div id="apply-modal-root"></div>
   <div id="modal-root"></div>
+  <div id="row-menu-root"></div>
   <div class="toast-stack" id="toast-root" aria-live="polite"></div>
 
   <script>
@@ -687,6 +715,21 @@
         { name: "夜间预算分配 · 分时预算", action: "新增", before: "—", after: "类型：分时预算；适用站点：US；管理员：Dylan.Shi", time: "2026-11-12 10:00:00", operator: "Mia.Zhou" }
       ];
 
+      // 绑定明细元数据：记录每条 campaignId:templateId 的添加时间与添加人
+      const bindingMeta = {};
+      function setBindingMeta(campaignId, templateId, addedBy = currentUser, addedAt = nowStr()) {
+        bindingMeta[`${campaignId}:${templateId}`] = { addedBy, addedAt };
+      }
+      function getBindingMeta(campaignId, templateId) {
+        return bindingMeta[`${campaignId}:${templateId}`] || null;
+      }
+      campaigns.forEach(c => {
+        c.items.forEach(tplId => {
+          const tpl = getTemplateById(tplId);
+          setBindingMeta(c.id, tplId, tpl ? tpl.creator : "Dylan.Shi", c.lastApplied || "2026-11-20 10:32:05");
+        });
+      });
+
       function getTemplateById(id) { return templates.find(t => t.id === id) || null; }
       function getAppliedCount(templateId) { return campaigns.filter(c => c.items.includes(templateId)).length; }
       function getAllConflictTemplates(campaign, currentTemplate) {
@@ -755,6 +798,23 @@
         open: false,
         decisions: {}
       };
+      // 应用活动明细弹窗状态（单表弹窗，对齐线上截图）
+      const detailState = {
+        open: false,
+        fullscreen: false,
+        filtersExpanded: true,
+        templateId: null,
+        selectedIds: [],
+        page: 1,
+        pageSize: 50,
+        filters: { match: "exact", q: "", batchTerms: [], store: "", adType: "", style: "", portfolio: "", status: "", targetingType: "" }
+      };
+      let openRowMenuId = null;
+      function closeRowMenu() {
+        openRowMenuId = null;
+        const root = $("#row-menu-root");
+        if (root) root.innerHTML = "";
+      }
 
       const rootMain = document.querySelector("main");
       const baseShell = () => `
@@ -769,6 +829,7 @@
 
       function render() {
         page = "list";
+        closeRowMenu();
         if (campaignView) $(".crumb").innerHTML = "效率工具 <span>/ 自动化规则</span>";
         campaignView = null;
         rootMain.innerHTML = baseShell();
@@ -835,7 +896,8 @@
 
       function renderAdminCell(admins) {
         if (!admins || !admins.length) return '<span class="muted">—</span>';
-        return `<div class="admin-cell" title="${esc(admins.join("、"))}">${admins.map(a => `<span class="admin-chip ${a === currentUser ? "is-self" : ""}">${esc(a)}</span>`).join("")}</div>`;
+        const text = admins.join("、");
+        return `<span class="admin-cell-text" title="${esc(text)}">${esc(text)}</span>`;
       }
 
       function listTemplates() {
@@ -890,11 +952,11 @@
                       <td>${esc(t.modifier || "—")}</td>
                       <td>${esc(t.updatedAt)}</td>
                       <td class="sticky">
-                        <button class="text ${permCls}" data-edit="${t.id}" ${permAttr}>编辑</button>
-                        <button class="text ${permCls}" data-apply="${t.id}" ${permAttr}>应用</button>
-                        <button class="text" data-view="${t.id}">查看</button>
-                        <button class="text" data-copy="${t.id}">复制</button>
-                        <button class="text danger ${permCls}" data-delete="${t.id}" ${permAttr}>删除</button>
+                        ${allowed
+                          ? `<button class="text" data-edit="${t.id}" ${permAttr}>编辑</button><button class="text" data-apply="${t.id}" ${permAttr}>应用</button>`
+                          : `<button class="text" data-copy="${t.id}">复制</button><button class="text" data-view="${t.id}">查看</button>`
+                        }
+                        <button class="row-more-btn" data-row-more="${t.id}" aria-label="更多操作" aria-expanded="${openRowMenuId === t.id}">⌄</button>
                       </td>
                     </tr>`;
                 }).join("") || '<tr><td colspan="13" class="empty">暂无数据</td></tr>'}
@@ -907,34 +969,32 @@
           </div>`;
 
         bindFilter();
-        $("#add").onclick = () => { state.menu = !state.menu; listTemplates(); };
-        $("#logs").onclick = showLogs;
-        document.querySelectorAll("[data-new]").forEach(b => b.onclick = () => openTemplate(b.dataset.new));
+        $("#add").onclick = () => { closeRowMenu(); state.menu = !state.menu; listTemplates(); };
+        $("#logs").onclick = () => { closeRowMenu(); showLogs(); };
+        document.querySelectorAll("[data-new]").forEach(b => b.onclick = () => { closeRowMenu(); openTemplate(b.dataset.new); });
         document.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => {
+          closeRowMenu();
           const t = getTemplateById(Number(b.dataset.edit));
           if (!canOperateTemplate(t)) { denyTemplateAction(); return; }
           openTemplate(null, t.id, false);
         });
-        document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => openTemplate(null, Number(b.dataset.view), true));
-        document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => openTemplate(null, Number(b.dataset.copy), false, true));
+        document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => { closeRowMenu(); openTemplate(null, Number(b.dataset.view), true); });
+        document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => { closeRowMenu(); openTemplate(null, Number(b.dataset.copy), false, true); });
         document.querySelectorAll("[data-apply]").forEach(b => b.onclick = () => {
+          closeRowMenu();
           const t = getTemplateById(Number(b.dataset.apply));
           if (!canOperateTemplate(t)) { denyTemplateAction(); return; }
           openApplication(t.id, false);
         });
-        document.querySelectorAll("[data-count]").forEach(b => b.onclick = () => openApplication(Number(b.dataset.count), true));
-        document.querySelectorAll("[data-delete]").forEach(b => b.onclick = () => {
-          const t = getTemplateById(Number(b.dataset.delete));
-          if (!canOperateTemplate(t)) { denyTemplateAction(); return; }
-          confirmBox("提示", `确定删除模板「${t.name}」？（将同步移除已应用广告活动绑定）`, () => {
-            templates = templates.filter(x => x.id !== t.id);
-            campaigns.forEach(c => { c.items = c.items.filter(id => id !== t.id); });
-            operationLogs.unshift({ name: t.name, action: "删除", before: `类型：${t.type}；管理员：${formatAdmins(t.admins)}`, after: "已逻辑删除", time: nowStr(), operator: currentUser });
-            listTemplates();
-            showToast("删除成功（本地示例）");
-          });
+        document.querySelectorAll("[data-count]").forEach(b => b.onclick = () => { closeRowMenu(); openAppliedDetail(Number(b.dataset.count)); });
+        document.querySelectorAll("[data-row-more]").forEach(b => b.onclick = e => {
+          e.stopPropagation();
+          const id = Number(b.dataset.rowMore);
+          if (openRowMenuId === id) { closeRowMenu(); return; }
+          openRowMenuDropdown(id, b);
         });
         document.querySelectorAll("[data-toggle]").forEach(b => b.onclick = () => {
+          closeRowMenu();
           const t = getTemplateById(Number(b.dataset.toggle));
           if (!canOperateTemplate(t)) { denyTemplateAction(); return; }
           confirmBox("提示", "确定" + (t.on ? "暂停" : "开启") + "此模板？", () => {
@@ -946,6 +1006,46 @@
             listTemplates();
             showToast("操作成功（本地示例）");
           });
+        });
+      }
+
+      function openRowMenuDropdown(id, anchorBtn) {
+        const t = getTemplateById(id);
+        if (!t) return;
+        const allowed = canOperateTemplate(t);
+        openRowMenuId = id;
+        const root = $("#row-menu-root");
+        const itemsHtml = allowed
+          ? `<button type="button" data-menu-action="copy">复制</button><button type="button" data-menu-action="view">查看</button><button type="button" data-menu-action="logs">日志</button><button type="button" class="danger" data-menu-action="delete">删除</button>`
+          : `<button type="button" data-menu-action="logs">日志</button>`;
+        root.innerHTML = `<div class="row-action-menu" id="row-action-menu" role="menu">${itemsHtml}</div>`;
+        const menu = $("#row-action-menu");
+        const rect = anchorBtn.getBoundingClientRect();
+        const menuRect = menu.getBoundingClientRect();
+        const left = Math.max(8, Math.min(window.innerWidth - menuRect.width - 8, rect.right - menuRect.width));
+        const openUp = rect.bottom + menuRect.height + 12 > window.innerHeight;
+        const top = openUp ? Math.max(8, rect.top - menuRect.height - 4) : rect.bottom + 4;
+        menu.style.left = left + "px";
+        menu.style.top = top + "px";
+        menu.onclick = e => e.stopPropagation();
+        menu.querySelectorAll("[data-menu-action]").forEach(btn => {
+          btn.onclick = () => {
+            const act = btn.dataset.menuAction;
+            closeRowMenu();
+            if (act === "copy") openTemplate(null, t.id, false, true);
+            else if (act === "view") openTemplate(null, t.id, true);
+            else if (act === "logs") showLogs(t.name);
+            else if (act === "delete") {
+              if (!canOperateTemplate(t)) { denyTemplateAction(); return; }
+              confirmBox("提示", `确定删除模板「${t.name}」？（将同步移除已应用广告活动绑定）`, () => {
+                templates = templates.filter(x => x.id !== t.id);
+                campaigns.forEach(c => { c.items = c.items.filter(xId => xId !== t.id); });
+                operationLogs.unshift({ name: t.name, action: "删除", before: `类型：${t.type}；管理员：${formatAdmins(t.admins)}`, after: "已逻辑删除", time: nowStr(), operator: currentUser });
+                listTemplates();
+                showToast("删除成功（本地示例）");
+              });
+            }
+          };
         });
       }
 
@@ -1274,9 +1374,11 @@
       function openApplication(id, view = false) {
         const t = getTemplateById(id);
         if (!t) return;
-        if (!view && !canOperateTemplate(t)) { denyTemplateAction(); return; }
+        if (view) { openAppliedDetail(id); return; }
+        if (!canOperateTemplate(t)) { denyTemplateAction(); return; }
+        detailState.open = false;
         applyState.open = true;
-        applyState.view = view;
+        applyState.view = false;
         applyState.templateId = id;
         applyState.page = 1;
         applyState.filters = { match: "contains", q: "", batchTerms: [], store: "", adType: "", style: "", portfolio: "", status: "", targetingType: "" };
@@ -1311,7 +1413,7 @@
       }
 
       function renderApplyModals() {
-        const root = $("#modal-root");
+        const root = $("#apply-modal-root");
         if (!applyState.open) { root.innerHTML = ""; return; }
         const tpl = getTemplateById(applyState.templateId);
         if (!tpl) { applyState.open = false; root.innerHTML = ""; return; }
@@ -1651,6 +1753,7 @@
         campaigns.forEach(c => {
           if (c.items.includes(tpl.id) && !applyState.selectedIds.includes(c.id)) {
             c.items = c.items.filter(id => id !== tpl.id);
+            delete bindingMeta[`${c.id}:${tpl.id}`];
             removedCount++;
           }
         });
@@ -1663,15 +1766,19 @@
             const conflictNames = conflicts.map(x => `${x.type}:${x.name}`).join("、");
             c.items = c.items.filter(id => {
               const boundTpl = getTemplateById(id);
-              return !boundTpl || getMutexGroup(boundTpl.type).key !== mutexGroupKey;
+              const keep = !boundTpl || getMutexGroup(boundTpl.type).key !== mutexGroupKey;
+              if (!keep) delete bindingMeta[`${c.id}:${id}`];
+              return keep;
             });
             if (!c.items.includes(tpl.id)) c.items.push(tpl.id);
+            setBindingMeta(c.id, tpl.id, currentUser, now);
             c.lastApplied = now;
             replacedCount++;
             replaceNotes.push(`${c.name}（替换 ${conflictNames}）`);
           } else {
             if (!c.items.includes(tpl.id)) {
               c.items.push(tpl.id);
+              setBindingMeta(c.id, tpl.id, currentUser, now);
               c.lastApplied = now;
               addedCount++;
             }
@@ -1718,6 +1825,280 @@
           applyState.page = 1;
           layer.remove();
           renderApplyModals();
+        };
+      }
+
+      // 独立单表弹窗：应用活动明细（严格对齐线上截图）
+      function openAppliedDetail(templateId) {
+        const tpl = getTemplateById(templateId);
+        if (!tpl) return;
+        applyState.open = false;
+        confirmState.open = false;
+        detailState.open = true;
+        detailState.filtersExpanded = true;
+        detailState.templateId = templateId;
+        detailState.selectedIds = [];
+        detailState.page = 1;
+        detailState.pageSize = 50;
+        detailState.filters = { match: "exact", q: "", batchTerms: [], store: "", adType: "", style: "", portfolio: "", status: "", targetingType: "" };
+        renderAppliedDetailModal();
+      }
+
+      function getFilteredAppliedDetail() {
+        const tpl = getTemplateById(detailState.templateId);
+        if (!tpl) return [];
+        const f = detailState.filters;
+        return campaigns.filter(c => {
+          if (!c.items.includes(tpl.id)) return false;
+          const cleanName = c.name.replace(/^(SP|SB|SD) · /, "");
+          if (f.batchTerms.length) {
+            const hit = f.batchTerms.some(term => {
+              const tLower = term.toLowerCase();
+              return f.match === "exact"
+                ? (c.name.toLowerCase() === tLower || cleanName.toLowerCase() === tLower)
+                : (c.name.toLowerCase().includes(tLower) || cleanName.toLowerCase().includes(tLower));
+            });
+            if (!hit) return false;
+          } else if (f.q) {
+            const qLower = f.q.toLowerCase();
+            const match = f.match === "exact"
+              ? (c.name.toLowerCase() === qLower || cleanName.toLowerCase() === qLower)
+              : (c.name.toLowerCase().includes(qLower) || cleanName.toLowerCase().includes(qLower));
+            if (!match) return false;
+          }
+          if (f.store && c.site !== f.store) return false;
+          if (f.adType && c.adType !== f.adType) return false;
+          if (f.style && c.style !== f.style) return false;
+          if (f.portfolio && c.portfolio !== f.portfolio) return false;
+          if (f.status && c.status !== f.status) return false;
+          if (f.targetingType && c.targetingType !== f.targetingType) return false;
+          return true;
+        });
+      }
+
+      function renderAppliedDetailModal() {
+        const root = $("#apply-modal-root");
+        if (!detailState.open) { root.innerHTML = ""; return; }
+        const tpl = getTemplateById(detailState.templateId);
+        if (!tpl) { detailState.open = false; root.innerHTML = ""; return; }
+
+        const allowed = canOperateTemplate(tpl);
+        const boundAll = campaigns.filter(c => c.items.includes(tpl.id));
+        const uniqueStores = [...new Set(boundAll.map(c => c.site))];
+        const uniqueStyles = [...new Set(boundAll.map(c => c.style))];
+        const uniquePortfolios = [...new Set(boundAll.map(c => c.portfolio))];
+
+        const rows = getFilteredAppliedDetail();
+        const total = rows.length;
+        const totalPages = Math.max(1, Math.ceil(total / detailState.pageSize));
+        if (detailState.page > totalPages) detailState.page = totalPages;
+        const startIdx = (detailState.page - 1) * detailState.pageSize;
+        const pageRows = rows.slice(startIdx, startIdx + detailState.pageSize);
+        const nextRunText = tpl.on ? "2026-12-03 03:30:00" : "-";
+        const pageSelectedCount = pageRows.filter(c => detailState.selectedIds.includes(c.id)).length;
+        const allPageChecked = pageRows.length > 0 && pageSelectedCount === pageRows.length;
+
+        root.innerHTML = `
+          <div class="apply-overlay" id="detail-overlay">
+            <section class="apply-dialog ${detailState.fullscreen ? "is-fullscreen" : ""}" role="dialog" aria-modal="true" aria-label="应用活动明细">
+              <header class="apply-dialog__header">
+                <h2 class="apply-dialog__title">应用活动明细</h2>
+                <div class="dialog-header-icons">
+                  <button type="button" class="icon-action-btn" id="detail-fullscreen" title="全屏切换" aria-label="全屏切换">⛶</button>
+                  <button type="button" class="icon-action-btn" id="detail-close" title="关闭此对话框" aria-label="关闭此对话框">×</button>
+                </div>
+              </header>
+
+              <div class="apply-dialog__body">
+                <div class="detail-sub-title">规则组名称：${esc(tpl.name)}</div>
+
+                <div class="detail-filter-grid">
+                  <div class="combined-query">
+                    <select id="d-match" aria-label="匹配方式">
+                      <option value="exact" ${detailState.filters.match === "exact" ? "selected" : ""}>等于</option>
+                      <option value="contains" ${detailState.filters.match === "contains" ? "selected" : ""}>包含</option>
+                    </select>
+                    <input id="d-q" placeholder="请输入广告活动名" value="${esc(detailState.filters.q)}" />
+                    <button type="button" class="batch-btn" id="d-batch-btn" title="批量输入广告活动名称">...</button>
+                  </div>
+                  <select id="d-store" aria-label="店铺"><option value="">店铺</option>${options(uniqueStores, detailState.filters.store)}</select>
+                  <select id="d-ad-type" aria-label="活动类型"><option value="">活动类型</option>${options(["SP", "SD", "SB"], detailState.filters.adType)}</select>
+                  <select id="d-style" aria-label="Style"><option value="">Style</option>${options(uniqueStyles, detailState.filters.style)}</select>
+
+                  ${detailState.filtersExpanded ? `
+                    <select id="d-portfolio" aria-label="广告组合"><option value="">广告组合</option>${options(uniquePortfolios, detailState.filters.portfolio)}</select>
+                    <select id="d-status" aria-label="活动状态"><option value="">活动状态</option>${options(["开启", "暂停", "已归档"], detailState.filters.status)}</select>
+                    <select id="d-targeting" aria-label="投放类型"><option value="">投放类型</option>${options(["自动广告", "手动广告"], detailState.filters.targetingType)}</select>
+                  ` : ""}
+
+                  <div class="detail-filter-actions">
+                    <button type="button" id="d-reset-btn">重置</button>
+                    <button type="button" class="primary" id="d-search-btn">搜索</button>
+                    <button type="button" class="detail-collapse-btn" id="d-collapse-btn" title="${detailState.filtersExpanded ? "收起筛选项" : "展开筛选项"}" aria-expanded="${detailState.filtersExpanded}">${detailState.filtersExpanded ? "⌃" : "⌄"}</button>
+                  </div>
+                </div>
+
+                <div class="detail-toolbar">
+                  <button type="button" class="primary ${allowed ? "" : "no-perm"}" id="detail-batch-remove" ${allowed ? "" : 'title="无操作权限：仅创建人、修改人、模板管理员及其上级可操作"'}>移除</button>
+                </div>
+
+                <div class="vxe-wrap detail-table-wrap">
+                  <table class="vxe-table">
+                    <thead>
+                      <tr>
+                        <th style="width:44px;text-align:center">
+                          <input type="checkbox" class="check" id="detail-select-all" ${allPageChecked ? "checked" : ""} ${!pageRows.length ? "disabled" : ""} aria-label="全选当前页" />
+                        </th>
+                        <th style="min-width:140px">店铺</th>
+                        <th style="min-width:260px">广告活动</th>
+                        <th style="min-width:170px">下次执行时间（站点）</th>
+                        <th style="min-width:165px">添加时间</th>
+                        <th style="min-width:120px">添加人</th>
+                        <th class="sticky-col-right" style="width:80px;text-align:center">操作</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${pageRows.map(c => {
+                        const meta = getBindingMeta(c.id, tpl.id) || { addedAt: c.lastApplied || "2026-11-20 10:32:05", addedBy: tpl.creator || "Dylan.Shi" };
+                        const checked = detailState.selectedIds.includes(c.id);
+                        return `
+                          <tr>
+                            <td style="text-align:center">
+                              <input type="checkbox" class="check" data-detail-check="${esc(c.id)}" ${checked ? "checked" : ""} aria-label="选择 ${esc(c.name)}" />
+                            </td>
+                            <td>${esc(c.site.replace(/\s*\/\s*/g, "/"))}</td>
+                            <td>${renderCampaignNameCell(c)}</td>
+                            <td>${esc(nextRunText)}</td>
+                            <td>${esc(meta.addedAt)}</td>
+                            <td>${esc(meta.addedBy)}</td>
+                            <td class="sticky-col-right" style="text-align:center">
+                              <button type="button" class="text ${allowed ? "" : "no-perm"}" data-detail-remove="${esc(c.id)}" ${allowed ? "" : 'title="无操作权限"'}>移除</button>
+                            </td>
+                          </tr>`;
+                      }).join("") || '<tr><td colspan="7" class="empty">暂无数据</td></tr>'}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="detail-pagination">
+                  <span>共 ${total} 条</span>
+                  <div class="detail-pagination-right">
+                    <div class="page-btns">
+                      <button type="button" class="page-num-btn" id="detail-page-prev" ${detailState.page <= 1 ? "disabled" : ""}>‹</button>
+                      ${Array.from({ length: totalPages }, (_, i) => i + 1).map(p => `<button type="button" class="page-num-btn ${p === detailState.page ? "active" : ""}" data-detail-page="${p}">${p}</button>`).join("")}
+                      <button type="button" class="page-num-btn" id="detail-page-next" ${detailState.page >= totalPages ? "disabled" : ""}>›</button>
+                    </div>
+                    <select class="page-size-select" id="detail-page-size" aria-label="每页条数">
+                      <option value="10" ${detailState.pageSize === 10 ? "selected" : ""}>10条/页</option>
+                      <option value="20" ${detailState.pageSize === 20 ? "selected" : ""}>20条/页</option>
+                      <option value="50" ${detailState.pageSize === 50 ? "selected" : ""}>50条/页</option>
+                      <option value="100" ${detailState.pageSize === 100 ? "selected" : ""}>100条/页</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>`;
+
+        bindAppliedDetailEvents(pageRows, tpl, allowed);
+      }
+
+      function bindAppliedDetailEvents(pageRows, tpl, allowed) {
+        $("#detail-close").onclick = () => { detailState.open = false; renderAppliedDetailModal(); };
+        $("#detail-fullscreen").onclick = () => { detailState.fullscreen = !detailState.fullscreen; renderAppliedDetailModal(); };
+        $("#d-collapse-btn").onclick = () => { detailState.filtersExpanded = !detailState.filtersExpanded; renderAppliedDetailModal(); };
+
+        const syncDetailFilters = () => {
+          detailState.filters.match = $("#d-match").value;
+          detailState.filters.q = $("#d-q").value.trim();
+          detailState.filters.store = $("#d-store").value;
+          detailState.filters.adType = $("#d-ad-type").value;
+          detailState.filters.style = $("#d-style").value;
+          if (detailState.filtersExpanded) {
+            detailState.filters.portfolio = $("#d-portfolio").value;
+            detailState.filters.status = $("#d-status").value;
+            detailState.filters.targetingType = $("#d-targeting").value;
+          }
+          detailState.page = 1;
+        };
+        $("#d-search-btn").onclick = () => { syncDetailFilters(); detailState.filters.batchTerms = []; renderAppliedDetailModal(); };
+        $("#d-q").onkeydown = e => { if (e.key === "Enter") { syncDetailFilters(); detailState.filters.batchTerms = []; renderAppliedDetailModal(); } };
+        $("#d-reset-btn").onclick = () => {
+          detailState.filters = { match: "exact", q: "", batchTerms: [], store: "", adType: "", style: "", portfolio: "", status: "", targetingType: "" };
+          detailState.page = 1;
+          renderAppliedDetailModal();
+        };
+        $("#d-batch-btn").onclick = openDetailBatchQueryModal;
+
+        $("#detail-select-all").onchange = e => {
+          pageRows.forEach(c => {
+            if (e.target.checked) { if (!detailState.selectedIds.includes(c.id)) detailState.selectedIds.push(c.id); }
+            else { detailState.selectedIds = detailState.selectedIds.filter(id => id !== c.id); }
+          });
+          renderAppliedDetailModal();
+        };
+        $$("[data-detail-check]").forEach(chk => chk.onchange = () => {
+          const id = chk.dataset.detailCheck;
+          if (chk.checked) { if (!detailState.selectedIds.includes(id)) detailState.selectedIds.push(id); }
+          else { detailState.selectedIds = detailState.selectedIds.filter(x => x !== id); }
+          renderAppliedDetailModal();
+        });
+
+        const executeDetailRemove = targetIds => {
+          const now = nowStr();
+          targetIds.forEach(cid => {
+            const c = campaigns.find(x => x.id === cid);
+            if (c) {
+              c.items = c.items.filter(id => id !== tpl.id);
+              delete bindingMeta[`${c.id}:${tpl.id}`];
+            }
+          });
+          detailState.selectedIds = detailState.selectedIds.filter(id => !targetIds.includes(id));
+          tpl.modifier = currentUser;
+          tpl.updatedAt = now;
+          operationLogs.unshift({
+            name: tpl.name,
+            action: "移除应用广告活动",
+            before: `类型：${tpl.type}`,
+            after: `从应用明细移除 ${targetIds.length} 个广告活动`,
+            time: now,
+            operator: currentUser
+          });
+          renderAppliedDetailModal();
+          render();
+          showToast("移除成功（本地示例）");
+        };
+
+        $("#detail-batch-remove").onclick = () => {
+          if (!allowed) { denyTemplateAction(); return; }
+          if (!detailState.selectedIds.length) { showToast("请选择需要移除的广告活动", "warn"); return; }
+          confirmBox("提示", `确定移除选中的 ${detailState.selectedIds.length} 个广告活动？`, () => executeDetailRemove([...detailState.selectedIds]));
+        };
+        $$("[data-detail-remove]").forEach(btn => btn.onclick = () => {
+          if (!allowed) { denyTemplateAction(); return; }
+          const cid = btn.dataset.detailRemove;
+          confirmBox("提示", "确定移除该广告活动？", () => executeDetailRemove([cid]));
+        });
+
+        $$("[data-detail-page]").forEach(b => b.onclick = () => { detailState.page = Number(b.dataset.detailPage); renderAppliedDetailModal(); });
+        $("#detail-page-prev").onclick = () => { if (detailState.page > 1) { detailState.page--; renderAppliedDetailModal(); } };
+        $("#detail-page-next").onclick = () => { detailState.page++; renderAppliedDetailModal(); };
+        $("#detail-page-size").onchange = e => { detailState.pageSize = Number(e.target.value); detailState.page = 1; renderAppliedDetailModal(); };
+      }
+
+      function openDetailBatchQueryModal() {
+        const layer = document.createElement("div");
+        layer.className = "apply-overlay is-secondary";
+        layer.innerHTML = `<section class="apply-dialog is-batch-modal" role="dialog" aria-modal="true" aria-label="批量查询"><header class="apply-dialog__header"><h2 class="apply-dialog__title">批量查询</h2><button type="button" class="icon-action-btn" data-batch-close>×</button></header><div class="apply-dialog__body"><div style="margin-bottom:8px;color:var(--text);font-size:12px">每行输入一个广告活动名称</div><textarea id="detail-batch-textarea" style="width:100%;height:140px;padding:8px 10px;border:1px solid var(--line-ctrl);border-radius:4px;resize:vertical">${esc(detailState.filters.batchTerms.join("\n"))}</textarea></div><footer class="apply-dialog__footer"><button type="button" data-batch-close>取消</button><button type="button" class="primary" id="detail-batch-apply-btn">确定</button></footer></section>`;
+        document.body.appendChild(layer);
+        $$("[data-batch-close]", layer).forEach(b => b.onclick = () => layer.remove());
+        $("#detail-batch-apply-btn", layer).onclick = () => {
+          const lines = $("#detail-batch-textarea", layer).value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+          detailState.filters.batchTerms = lines;
+          detailState.filters.q = lines.join("，");
+          detailState.page = 1;
+          layer.remove();
+          renderAppliedDetailModal();
         };
       }
 
@@ -1839,7 +2220,7 @@
         document.querySelectorAll("[data-application-log]").forEach(b => b.onclick = showLogs);
         document.querySelectorAll("[data-application-remove]").forEach(b => b.onclick = () => removeApplications([Number(b.dataset.applicationRemove)]));
         document.querySelectorAll("[data-campaign-detail]").forEach(b => b.onclick = () => openCampaignOptimization(Number(b.dataset.campaignDetail)));
-        document.querySelectorAll("[data-app-edit]").forEach(b => b.onclick = () => openApplication(Number(b.dataset.appEdit), true));
+        document.querySelectorAll("[data-app-edit]").forEach(b => b.onclick = () => openAppliedDetail(Number(b.dataset.appEdit)));
         $("#campaign-field").onchange = e => $("#campaign-q").placeholder = e.target.value === "template" ? "请输入模板名称" : "请输入广告活动名称";
         $("#campaign-q").onkeydown = e => { if (e.key === "Enter") searchApplications(); };
         $("#app-list-search").onclick = searchApplications;
@@ -1932,9 +2313,10 @@
         });
       }
 
-      function showLogs() {
+      function showLogs(presetName = "") {
+        const initialName = typeof presetName === "string" ? presetName : "";
         const renderRows = (name, op) => operationLogs.filter(l => (!name || l.name.includes(name)) && (!op || l.operator === op)).map(l => `<tr><td>${esc(l.name)}</td><td>${esc(l.action)}</td><td class="log-diff">${esc(l.before)}</td><td class="log-diff">${esc(l.after)}</td><td>${esc(l.time)}</td><td>${esc(l.operator)}</td></tr>`).join("") || '<tr><td colspan="6" class="empty">暂无操作日志</td></tr>';
-        const d = dialog("操作日志", `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><input id="log-name" style="width:210px" placeholder="请输入模板名称" /><select id="log-op" style="width:150px"><option value="">全部操作人</option>${options(users.map(u => u.name), "")}</select><button class="primary" id="log-search">搜索</button></div><div class="log-table-wrap"><table><thead><tr><th>名称</th><th>操作类型</th><th>操作前</th><th>操作后</th><th>操作时间</th><th>操作人</th></tr></thead><tbody id="log-tbody">${renderRows("", "")}</tbody></table></div>`, '<button data-done>关闭</button>');
+        const d = dialog("操作日志", `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><input id="log-name" style="width:210px" placeholder="请输入模板名称" value="${esc(initialName)}" /><select id="log-op" style="width:150px"><option value="">全部操作人</option>${options(users.map(u => u.name), "")}</select><button class="primary" id="log-search">搜索</button></div><div class="log-table-wrap"><table><thead><tr><th>名称</th><th>操作类型</th><th>操作前</th><th>操作后</th><th>操作时间</th><th>操作人</th></tr></thead><tbody id="log-tbody">${renderRows(initialName, "")}</tbody></table></div>`, '<button data-done>关闭</button>');
         d.querySelector("[data-done]").onclick = () => d.remove();
         d.querySelector("#log-search").onclick = () => {
           const name = d.querySelector("#log-name").value.trim();
@@ -2045,17 +2427,24 @@
           const prevMutex = appliedMutexTemplates(type);
           campaign.items = campaign.items.filter(id => {
             const bound = getTemplateById(id);
-            return !bound || getMutexGroup(bound.type).key !== mutexKey;
+            const keep = !bound || getMutexGroup(bound.type).key !== mutexKey;
+            if (!keep) delete bindingMeta[`${campaign.id}:${id}`];
+            return keep;
           });
           campaign.items.push(template.id);
           campaign.lastApplied = nowStr();
+          setBindingMeta(campaign.id, template.id, currentUser, campaign.lastApplied);
           operationLogs.unshift({
             name: template.name, action: prevMutex.length ? "详情替换互斥模板" : "详情应用模板",
             before: prevMutex.length ? prevMutex.map(x => `${x.type}:${x.name}`).join("、") : "无",
             after: `${campaign.name} → ${template.name}`, time: campaign.lastApplied, operator: currentUser
           });
         } else {
-          campaign.items = campaign.items.filter(id => !templates.some(item => item.id === id && item.type === type));
+          campaign.items = campaign.items.filter(id => {
+            const remove = templates.some(item => item.id === id && item.type === type);
+            if (remove) delete bindingMeta[`${campaign.id}:${id}`];
+            return !remove;
+          });
         }
         selectCampaignOptimizationType(type);
         showToast(template ? "保存成功（本地示例）" : "移除成功（本地示例）");
@@ -2116,20 +2505,26 @@
 
       document.addEventListener("keydown", e => {
         if (e.key !== "Escape") return;
+        if (openRowMenuId !== null) { closeRowMenu(); return; }
         const batchOverlays = $$("body > .apply-overlay");
         if (batchOverlays.length) { batchOverlays[batchOverlays.length - 1].remove(); return; }
+        if ($("#modal-root").innerHTML) { $("#modal-root").innerHTML = ""; return; }
         if (confirmState.open) { confirmState.open = false; renderApplyModals(); return; }
         if (applyState.open) { applyState.open = false; renderApplyModals(); return; }
-        $("#modal-root").innerHTML = "";
+        if (detailState.open) { detailState.open = false; renderAppliedDetailModal(); return; }
         userMenuOpen = false;
         const dd = $("#user-dropdown");
         if (dd) dd.hidden = true;
         if (adminPickerOpen) { adminPickerOpen = false; refreshAdminField(); }
       });
       document.addEventListener("click", e => {
+        if (openRowMenuId !== null && !e.target.closest("#row-action-menu") && !e.target.closest("[data-row-more]")) {
+          closeRowMenu();
+        }
         if (adminPickerOpen && !e.target.closest("#admin-picker")) { adminPickerOpen = false; refreshAdminField(); }
         if (userMenuOpen && !e.target.closest(".user-switch-wrap")) { userMenuOpen = false; const dd = $("#user-dropdown"); if (dd) dd.hidden = true; }
       });
+      window.addEventListener("scroll", () => { if (openRowMenuId !== null) closeRowMenu(); }, true);
 
       installChrome();
       render();
