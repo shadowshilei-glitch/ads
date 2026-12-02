@@ -1,0 +1,2139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>自动化规则 · 管理员与互斥二次确认整合原型 | ADS</title>
+  <style>
+    :root {
+      --blue: #409eff;
+      --blue-hover: #66b1ff;
+      --blue-soft: #ecf5ff;
+      --ink: #303133;
+      --text: #606266;
+      --muted: #909399;
+      --line: #e4e7ed;
+      --line-ctrl: #dcdfe6;
+      --line-light: #ebeef5;
+      --table-header: #f5f7fa;
+      --bg: #f5f7fa;
+      --green: #67c23a;
+      --warning: #e6a23c;
+      --danger: #f56c6c;
+      --font: Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; background: var(--bg); color: var(--ink); font: 13px/1.5 var(--font); }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; border: 1px solid var(--line); border-radius: 4px; background: #fff; padding: 8px 14px; color: var(--text); white-space: nowrap; }
+    button:hover:not(:disabled) { color: var(--blue); border-color: #b3d8ff; background: var(--blue-soft); }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid #a9d2ff; outline-offset: 1px; }
+
+    .primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .primary:hover:not(:disabled) { color: #fff; background: var(--blue-hover); border-color: var(--blue-hover); }
+    .text { border: 0; background: transparent; padding: 4px 7px; color: var(--blue); }
+    .text:hover:not(:disabled) { background: transparent; color: var(--blue-hover); }
+    .danger { color: var(--danger); }
+    .muted { color: var(--muted); }
+    .spacer { flex: 1; }
+    .hidden { display: none !important; }
+
+    input, select {
+      height: 34px; border: 1px solid var(--line-ctrl); color: var(--text); border-radius: 4px;
+      padding: 0 11px; background: #fff; min-width: 0;
+    }
+    input::placeholder { color: #b1b7c2; }
+    input:focus, select:focus { border-color: var(--blue); outline: none; }
+
+    /* 顶部栏与侧边栏 */
+    .top {
+      position: fixed; left: 0; right: 0; top: 0; z-index: 30;
+      height: 64px; background: #fff; border-bottom: 1px solid #eef0f3; display: block;
+    }
+    .real-brand {
+      position: absolute; left: 0; top: 0; width: 64px; height: 64px;
+      display: flex; align-items: center; color: var(--text); text-decoration: none; overflow: hidden; transition: width .2s;
+    }
+    .real-brand img { width: 64px; height: 64px; object-fit: contain; flex: none; }
+    .real-brand b { font-size: 28px; margin-left: 14px; display: none; color: #303133; }
+    .actual-header {
+      height: 64px; margin-left: 64px; padding: 0 16px 0 10px;
+      display: flex; align-items: center; gap: 12px; transition: margin-left .2s;
+    }
+    .hamburger, .fullscreen {
+      padding: 0; border: 0; width: 22px; height: 24px; display: grid; place-items: center;
+      background: none; color: var(--text); border-radius: 0;
+    }
+    .hamburger svg { width: 18px; height: 18px; }
+    .fullscreen { color: var(--ink); margin-right: 8px; }
+    .fullscreen svg { width: 18px; height: 18px; }
+    .hamburger:hover, .fullscreen:hover { background: none; }
+    .crumb { font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .crumb span { font-size: 13px; color: #a8abb2; font-weight: 400; }
+
+    .user-switch-wrap { position: relative; }
+    .user-menu {
+      border: 0; background: none; padding: 0; display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--text);
+    }
+    .user-menu:hover { background: none; color: var(--text); }
+    .user-avatar {
+      height: 36px; width: 36px; border-radius: 50%; display: grid; place-items: center;
+      background: #e1e8ec; color: #6b7884; font-weight: 600;
+    }
+    .user-dropdown {
+      position: absolute; right: 0; top: 44px; z-index: 90; width: 270px; background: #fff;
+      border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 8px 24px #14233924; padding: 8px;
+    }
+    .user-dropdown-head { padding: 6px 10px 8px; border-bottom: 1px solid var(--line-light); font-size: 12px; color: var(--muted); }
+    .user-option {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; border: 0;
+      background: transparent; padding: 8px 10px; border-radius: 4px; text-align: left; font-size: 12px; color: var(--ink);
+    }
+    .user-option:hover { background: var(--blue-soft); color: var(--blue); }
+    .user-option.active { background: var(--blue-soft); color: var(--blue); font-weight: 600; }
+    .user-option small { color: var(--muted); font-weight: 400; }
+
+    .layout { display: block; margin-top: 64px; min-height: calc(100vh - 64px); }
+    aside {
+      position: fixed; left: 0; top: 64px; bottom: 0; z-index: 31; width: 64px;
+      padding: 16px 8px 0; background: #fff; transition: width .2s; border-right: 1px solid #edf0f4; overflow: visible;
+    }
+    .menu-search {
+      height: 32px; border: 1px solid var(--line-ctrl); display: flex; align-items: center;
+      border-radius: 18px; width: 48px; margin-bottom: 18px; overflow: hidden; color: #b7bdc7;
+    }
+    .menu-search > span { font-size: 18px; flex: none; width: 32px; text-align: center; }
+    .menu-search input { border: 0; padding: 0; width: 0; font-size: 12px; height: 28px; outline: none; }
+    .actual-sidebar { display: block; max-height: calc(100vh - 145px); overflow: visible; }
+    .actual-sidebar .nav-group { display: block; width: 100%; position: relative; }
+    .nav-parent {
+      width: 48px; height: 52px; display: flex; align-items: center; justify-content: center;
+      padding: 0; border: 0; background: #fff; border-radius: 4px; color: var(--text); gap: 10px;
+    }
+    .nav-parent > span, .nav-chevron { display: none; }
+    .nav-svg { width: 18px; height: 18px; flex: none; }
+    .nav-parent:hover { background: var(--blue-soft); border: 0; }
+    .current-group > .nav-parent { background: var(--blue); color: #fff; }
+    .nav-children { display: none; }
+
+    .nav-open .real-brand { width: 240px; padding-left: 12px; }
+    .nav-open .real-brand b { display: block; }
+    .nav-open .actual-header { margin-left: 240px; }
+    .nav-open aside { width: 240px; overflow-y: auto; }
+    .nav-open main { margin-left: 240px; width: calc(100% - 240px); }
+    .nav-open .menu-search { width: 224px; }
+    .nav-open .menu-search input { width: 180px; }
+    .nav-open .nav-parent { width: 224px; justify-content: flex-start; padding: 0 14px; }
+    .nav-open .nav-parent > span { display: block; }
+    .nav-open .nav-chevron { display: block; margin-left: auto; font-style: normal; }
+    .nav-open .is-open .nav-chevron { transform: rotate(180deg); }
+    .nav-open .current-group > .nav-parent { background: #fff; color: var(--blue); }
+    .nav-open .is-open > .nav-children { display: block; background: #f7f7f7; padding: 6px; border-radius: 6px; }
+    .nav-children a {
+      display: flex; height: 44px; align-items: center; padding: 0 28px; color: var(--text);
+      text-decoration: none; border-radius: 6px; font-size: 13px;
+    }
+    .nav-children a.current { background: var(--blue); color: #fff; }
+    .nav-children a:hover { background: var(--blue-soft); color: var(--blue); }
+    .nav-children a.current:hover { color: #fff; background: var(--blue); }
+    body:not(.nav-open) .nav-group:hover > .nav-children {
+      display: block; position: absolute; left: 48px; top: 0; background: #fff; min-width: 165px;
+      padding: 5px; z-index: 25; box-shadow: 0 4px 18px #1a355a20; border: 1px solid var(--line-light); border-radius: 4px;
+    }
+    body:not(.nav-open) .nav-children a { height: 40px; padding: 0 18px; }
+    body:not(.nav-open) .nav-children a.current { background: var(--blue-soft); color: var(--blue); }
+
+    main { margin-left: 64px; width: calc(100% - 64px); padding: 12px; transition: margin-left .2s, width .2s; min-width: 0; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 6px; min-height: calc(100vh - 88px); overflow: hidden; }
+    .tabs { display: flex; padding: 0 22px; border-bottom: 1px solid var(--line); height: 50px; gap: 32px; }
+    .tab { border: 0; border-radius: 0; padding: 0; background: none; position: relative; font-size: 14px; color: var(--text); }
+    .tab:hover { background: none; }
+    .tab.selected { color: var(--blue); font-weight: 600; }
+    .tab.selected:after { position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: var(--blue); content: ""; }
+    .body { padding: 16px 20px; }
+
+    /* 筛选栏与主表格 */
+    .filters { display: flex; align-items: center; flex-wrap: wrap; gap: 0; margin-bottom: 18px; }
+    .filters select { margin-right: 10px; height: 34px; }
+    .filters select:first-child { margin-right: 0; border-radius: 4px 0 0 4px; }
+    .filters input { width: 250px; border-radius: 0; height: 34px; }
+    .filters input + .ellipsis { border-left: 0; border-radius: 0 4px 4px 0; margin-right: 10px; height: 34px; padding: 0 10px; }
+    .filters #type, .filters #status { width: 170px; }
+    .filters #search, .filters #advanced { margin-left: 8px; }
+    .extra-filter-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: -8px 0 18px; }
+    .extra-filter-row select, .extra-filter-row input { height: 32px; font-size: 13px; width: 155px; }
+
+    .actions { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+    .action-left { display: flex; gap: 10px; align-items: center; }
+    .menu-wrap { position: relative; }
+    .original-menu {
+      position: absolute; top: 40px; left: 0; z-index: 15; width: 150px; background: #fff;
+      border: 1px solid var(--line); border-radius: 5px; box-shadow: 0 5px 18px #1a355a20; padding: 4px 0;
+    }
+    .original-menu button { width: 100%; text-align: left; border: 0; font-size: 13px; padding: 9px 16px; border-radius: 0; }
+
+    .table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+    table { border-collapse: collapse; width: 100%; font-size: 13px; white-space: nowrap; }
+    th { height: 40px; text-align: left; background: var(--table-header); color: var(--ink); font-weight: 600; padding: 0 14px; border-bottom: 1px solid var(--line-light); }
+    td { height: 52px; padding: 8px 14px; color: var(--text); border-bottom: 1px solid var(--line-light); vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #f8fbff; }
+    .sticky { position: sticky; right: 0; background: #fff; box-shadow: -4px 0 8px #30476608; }
+    thead .sticky { background: var(--table-header); z-index: 2; }
+    tbody tr:hover .sticky { background: #f8fbff; }
+
+    .switch { border: 0 !important; border-radius: 12px; width: 35px; height: 20px; background: var(--line-ctrl); padding: 0; position: relative; display: block; }
+    .switch.on { background: var(--blue); }
+    .switch:after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; background: #fff; border-radius: 50%; transition: left .15s; }
+    .switch.on:after { left: 18px; }
+    .no-perm { opacity: .42; cursor: not-allowed; }
+    .text.no-perm { color: #c0c4cc !important; background: transparent !important; }
+    .footer { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; color: var(--muted); font-size: 12px; flex-wrap: wrap; gap: 10px; }
+    .pagination { display: flex; align-items: center; gap: 10px; }
+    .pagination b { color: var(--blue); }
+    .empty { text-align: center; color: #a4aab5; padding: 52px 12px; }
+    .check { accent-color: var(--blue); width: 15px; height: 15px; vertical-align: middle; cursor: pointer; }
+
+    /* 管理员标签与多选选择器 */
+    .admin-cell { display: flex; flex-wrap: wrap; gap: 4px; max-width: 220px; white-space: normal; }
+    .admin-chip {
+      display: inline-flex; align-items: center; gap: 4px; background: #f0f6ff; border: 1px solid #d9ecff;
+      color: var(--blue); border-radius: 3px; padding: 1px 6px; font-size: 12px; line-height: 1.5;
+    }
+    .admin-chip.is-self { background: #e9f7f3; border-color: #c6ece0; color: #19a987; }
+    .admin-picker { position: relative; }
+    .admin-box {
+      min-height: 32px; border: 1px solid var(--line-ctrl); border-radius: 4px; background: #fff;
+      padding: 3px 28px 3px 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; cursor: text;
+    }
+    .admin-box:focus-within { border-color: var(--blue); outline: 2px solid #a9d2ff; outline-offset: 1px; }
+    .admin-box.readonly { background: #f5f7fa; cursor: default; padding-right: 8px; }
+    .admin-tag {
+      display: inline-flex; align-items: center; gap: 4px; background: var(--blue-soft); border: 1px solid #d9ecff;
+      color: var(--blue); border-radius: 3px; padding: 1px 6px; font-size: 12px; line-height: 20px;
+    }
+    .admin-tag button { border: 0; background: transparent; padding: 0 2px; color: var(--blue); font-size: 13px; line-height: 1; height: auto; }
+    .admin-tag button:hover { color: var(--danger); background: transparent; }
+    .admin-search-input { border: 0 !important; outline: none !important; height: 24px !important; padding: 0 4px !important; flex: 1; min-width: 90px; width: auto !important; background: transparent; }
+    .admin-clear { position: absolute; right: 8px; top: 6px; border: 0; background: transparent; padding: 0 4px; color: #c0c4cc; font-size: 14px; height: 20px; line-height: 20px; }
+    .admin-clear:hover { color: var(--muted); background: transparent; }
+    .admin-menu {
+      position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 45; background: #fff;
+      border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 6px 18px #1a355a20; max-height: 220px; overflow: auto; padding: 4px;
+    }
+    .admin-menu-item {
+      width: 100%; border: 0; background: transparent; display: flex; align-items: center; gap: 8px;
+      padding: 7px 10px; border-radius: 4px; text-align: left; font-size: 12px; color: var(--text);
+    }
+    .admin-menu-item:hover { background: #f5f7fa; color: var(--blue); }
+    .admin-menu-item.selected { background: var(--blue-soft); color: var(--blue); font-weight: 500; }
+    .admin-menu-item input { height: 14px; width: 14px; accent-color: var(--blue); pointer-events: none; }
+    .admin-menu-meta { margin-left: auto; color: var(--muted); font-size: 11px; }
+    .field-hint { margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    /* 模板设置向导与规则抽屉 */
+    .original-steps {
+      height: 96px; background: #fff; border: 1px solid var(--line); border-radius: 5px;
+      display: flex; align-items: flex-start; justify-content: center; padding-top: 20px; margin-bottom: 16px;
+    }
+    .step-item { display: flex; align-items: center; flex-direction: column; gap: 8px; color: #b0b3b8; z-index: 1; font-size: 14px; }
+    .step-item span { width: 24px; height: 24px; border: 2px solid currentColor; background: #fff; border-radius: 50%; display: grid; place-items: center; font-size: 13px; }
+    .step-item b { font-weight: 500; }
+    .step-item.now { color: var(--ink); }
+    .original-steps > i { height: 2px; background: #bfc3c9; width: 46%; margin: 11px -12px 0; }
+    .original-section { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 20px; margin-bottom: 16px; }
+    .original-section:last-of-type { margin-bottom: 80px; }
+    .original-section h3 { margin: 0 0 20px; font-size: 16px; font-weight: 600; }
+    .original-fields { max-width: 520px; }
+    .original-field { margin-bottom: 20px; }
+    .original-field > label { display: block; margin-bottom: 8px; font-size: 13px; color: var(--text); }
+    .req:before { content: "*"; color: var(--danger); margin-right: 4px; }
+    .original-field > input, .original-field > select { width: 100%; height: 32px; }
+    .original-field select:disabled { background: #f5f7fa; color: #a9acb2; }
+    .radio-line { display: flex; gap: 25px; padding: 3px 0 14px; font-size: 13px; color: var(--text); }
+    .radio-line label, .exclude-line { display: flex; align-items: center; gap: 5px; }
+    .radio-line input, .exclude-line input { height: 14px; accent-color: var(--blue); }
+    .date-line { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .date-line input { width: 180px; height: 32px; }
+    .original-fixed-foot {
+      position: fixed; bottom: 0; left: 64px; right: 0; z-index: 5; background: #fff;
+      border-top: 1px solid #f0f1f5; padding: 14px 20px; display: flex; justify-content: space-between;
+    }
+    .nav-open .original-fixed-foot { left: 240px; }
+    .original-fixed-foot .right { display: flex; gap: 10px; }
+    .original-frequency { display: flex; align-items: center; gap: 10px; color: var(--text); margin: 22px 0 16px; font-size: 13px; }
+    .original-frequency select { height: 32px; min-width: 100px; }
+    .original-frequency span { color: var(--muted); }
+    .original-alert { padding: 14px 18px; background: #f4f4f5; border-radius: 4px; color: var(--muted); line-height: 1.8; font-size: 13px; }
+    .readonly input, .readonly select, .readonly .radio-line { pointer-events: none; }
+
+    .exact-rule { border: 1px solid var(--line); border-radius: 6px; background: #fff; overflow: hidden; margin-bottom: 12px; font-size: 13px; }
+    .recall-header { padding: 12px 16px; border-bottom: 1px solid var(--line-light); height: 54px; display: flex; align-items: center; justify-content: space-between; }
+    .recall-title { display: flex; align-items: center; gap: 12px; }
+    .recall-title > span:first-child { font-size: 15px; color: var(--ink); font-weight: 600; }
+    .recall-target { font-size: 13px; color: var(--muted); }
+    .recall-actions { display: flex; align-items: center; gap: 10px; }
+    .recall-actions button { padding: 0; border: 0; background: none; color: var(--muted); display: grid; place-items: center; height: 28px; width: 22px; }
+    .recall-actions svg { width: 14px; height: 14px; }
+    .recall-body { padding: 16px; display: flex; flex-direction: column; gap: 18px; }
+    .recall-row { display: grid; grid-template-columns: 240px 240px 32px minmax(0, 1fr); gap: 14px; align-items: center; }
+    .recall-summary, .recall-range { border-left: 2px solid #79bbff; padding-left: 12px; line-height: 1.6; min-width: 0; }
+    .recall-name { font-weight: 600; color: var(--ink); }
+    .recall-description, .recall-caption { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+    .recall-or { display: flex; align-items: center; justify-content: center; font-size: 12px; width: 24px; height: 24px; border: 1px solid #d9ecff; border-radius: 4px; background: var(--blue-soft); color: var(--blue); }
+    .recall-conditions { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .recall-condition { background: #f4f4f5; border-radius: 6px; padding: 8px 14px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+    .recall-add { width: 100%; padding: 0 12px; height: 33px; color: var(--blue); background: var(--blue-soft); border: 1px solid #b3d8ff; border-radius: 4px; font-size: 13px; }
+    .saved-rules:empty { display: none; }
+
+    /* 抽屉规则编辑器 */
+    .drawer-backdrop { position: fixed; inset: 0; background: #0006; z-index: 40; }
+    .rule-drawer { position: absolute; top: 0; right: 0; bottom: 0; left: 64px; background: #fff; display: flex; flex-direction: column; box-shadow: -2px 0 12px #0001; }
+    .nav-open .rule-drawer { left: 240px; }
+    .rule-drawer > header { display: flex; align-items: center; justify-content: space-between; padding: 20px; font-size: 16px; border-bottom: 1px solid var(--line-light); }
+    .close { font-size: 22px; border: 0; padding: 0 4px; background: transparent; color: #a3a9b4; }
+    .drawer-scroll { overflow: auto; flex: 1; padding: 20px 20px 35px; }
+    .rule-basics { display: flex; gap: 24px; margin-bottom: 18px; flex-wrap: wrap; }
+    .rule-basics > div { width: 320px; }
+    .rule-basics label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .rule-basics input, .rule-basics select { height: 32px; width: 100%; }
+    .original-block { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 15px; }
+    .block-heading { height: 52px; border-bottom: 1px solid var(--line-light); display: flex; align-items: center; padding: 10px 16px; }
+    .block-body { border-left: 2px solid var(--blue); margin: 18px; padding: 0 12px 2px; }
+    .block-body > label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 13px; }
+    .original-action { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 16px; font-size: 13px; }
+    .original-action select { width: 170px; height: 32px; }
+    .original-action select.mode { width: 95px; }
+    .original-action input[type=number] { height: 32px; width: 140px; }
+    .original-action .sync { color: var(--blue); font-size: 12px; display: flex; align-items: center; gap: 5px; }
+    .sync input, .original-range input[type=checkbox] { height: 14px; accent-color: var(--blue); }
+    .original-action .destination { width: 280px; }
+    .original-range { display: flex; gap: 9px; align-items: center; margin-bottom: 15px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+    .original-range select { width: 180px; height: 32px; }
+    .original-range select.exclude { width: 80px; }
+    .original-range label { display: flex; align-items: center; gap: 5px; }
+    .original-condition-group { border: 1px solid #e7ebf2; background: #f7f9ff; border-radius: 7px; padding: 8px 16px 16px; margin-top: 12px; }
+    .group-delete { display: flex; justify-content: flex-end; margin-bottom: 10px; }
+    .original-condition { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .original-condition .and { width: 25px; text-align: center; color: var(--muted); }
+    .original-condition select { height: 32px; width: 200px; }
+    .original-condition select.operator { width: 110px; }
+    .original-condition input { width: 160px; height: 32px; }
+    .group-or { text-align: center; color: #9ba9bc; font-size: 11px; margin: 6px 0; }
+    .add-condition { margin-left: 35px; background: var(--blue-soft); color: var(--blue); border-color: #d9ecff; padding: 6px 14px; font-size: 12px; }
+    .add-block { width: 100%; color: var(--blue); background: var(--blue-soft); border-color: #b3d8ff; height: 34px; padding: 5px; }
+    .rule-drawer > footer { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-top: 1px solid var(--line-light); }
+
+    /* 应用管理 & 广告活动详情联动 */
+    .app-list-filters { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .app-list-filters > select { flex: 1; min-width: 110px; max-width: 240px; }
+    .app-query-group { display: flex; align-items: center; flex: 1.35; max-width: 420px; min-width: 260px; }
+    .app-query-group > * { height: 32px; border-radius: 0; margin-left: -1px; }
+    .app-query-group select:first-child { width: 96px; margin-left: 0; border-radius: 4px 0 0 4px; }
+    .app-query-group select:nth-child(2) { width: 72px; }
+    .app-query-group input { flex: 1; min-width: 0; }
+    .app-query-group button { padding: 0 10px; border-radius: 0 4px 4px 0; }
+    .app-search-actions { display: flex; gap: 8px; margin-left: auto; }
+    .app-search-actions button, .app-list-actions button { height: 32px; }
+    .app-more-filters { margin: -8px 0 14px; }
+    .app-list-actions { margin-bottom: 10px; display: flex; gap: 8px; }
+    .app-list-actions .app-danger { color: var(--danger); border-color: #fab6b6; background: #fef0f0; }
+    .app-list-wrap { overflow: auto; max-height: calc(100vh - 250px); }
+    .app-list-table { min-width: 1920px; table-layout: fixed; }
+    .app-campaign-name, .app-row-actions { display: flex; align-items: center; gap: 6px; }
+    .app-campaign-name button { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .app-ad-type {
+      flex: none; border: 1px solid #f8e6d1; border-radius: 14px; background: #fdf6ec;
+      color: var(--warning); font-size: 11px; padding: 2px 8px;
+    }
+    .app-ad-type.sb { background: #ecf5ff; border-color: #d9ecff; color: var(--blue); }
+    .app-ad-type.sd { background: #f0f9eb; border-color: #e1f3d8; color: var(--green); }
+    .app-row-actions { gap: 12px; }
+    .app-row-actions button { padding: 2px; }
+    .app-row-actions svg { width: 14px; height: 14px; display: block; }
+
+    .campaign-overview, .campaign-detail { background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+    .campaign-overview { padding: 18px 20px; margin-bottom: 10px; }
+    .campaign-name { display: flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 500; }
+    .campaign-facts { display: flex; align-items: center; flex-wrap: wrap; gap: 28px; margin-top: 10px; padding: 12px; border-radius: 4px; background: #f3f5f8; color: var(--text); }
+    .campaign-tabs { display: flex; gap: 32px; align-items: center; overflow: auto; white-space: nowrap; border-bottom: 1px solid var(--line-ctrl); padding: 0 18px; }
+    .campaign-tabs span { display: flex; align-items: center; height: 42px; color: var(--text); }
+    .campaign-tabs .current { color: var(--blue); border-bottom: 2px solid var(--blue); font-weight: 600; }
+    .campaign-optimization { display: grid; grid-template-columns: 150px minmax(0, 1fr); min-height: 540px; }
+    .campaign-type-menu { padding: 14px 12px; border-right: 1px solid var(--line-light); }
+    .campaign-type-menu button { border: 0; display: flex; align-items: center; gap: 8px; width: 100%; height: 34px; padding: 0 12px; text-align: left; margin-bottom: 4px; font-size: 13px; color: var(--ink); }
+    .campaign-type-menu button.selected, .campaign-type-menu button:hover { color: var(--blue); background: var(--blue-soft); }
+    .campaign-type-menu button i { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #b9bec8; }
+    .campaign-type-menu button i.applied { background: var(--green); }
+    .campaign-type-menu button.selected i { background: var(--blue); }
+    .campaign-type-content { padding: 0 20px 24px; min-width: 0; }
+    .campaign-type-heading { display: flex; align-items: center; justify-content: space-between; min-height: 60px; border-bottom: 1px solid var(--line-ctrl); }
+    .campaign-type-heading h2 { font-size: 16px; margin: 0; }
+    .campaign-remove { padding: 4px; border: 0; color: var(--muted); }
+    .campaign-remove svg { height: 14px; width: 14px; }
+    .campaign-template-select { padding: 20px 0; border-bottom: 1px solid var(--line-ctrl); }
+    .campaign-template-select h3 { font-size: 13px; margin: 0 0 14px; }
+    .campaign-template-modes, .campaign-template-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .campaign-template-modes { gap: 28px; margin-bottom: 14px; }
+    .campaign-template-modes input { height: auto; vertical-align: middle; accent-color: var(--blue); }
+    .campaign-template-actions select { width: min(360px, 75%); height: 32px; }
+    #campaign-template-form > .original-section { border: 0; border-radius: 0; padding: 20px 0 0; margin: 0; }
+    #campaign-template-form .readonly input, #campaign-template-form .readonly select { background: #f3f5f8; color: #a8abb2; }
+
+    /* 原有确认与日志弹窗 */
+    .original-modal-layer { position: fixed; inset: 0; z-index: 70; background: #0006; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .original-modal { width: 920px; max-width: 96vw; background: #fff; border-radius: 5px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; }
+    .original-modal > header { padding: 16px 20px; border-bottom: 1px solid var(--line-light); display: flex; justify-content: space-between; align-items: center; font-size: 16px; }
+    .original-modal-body { padding: 16px 20px; overflow: auto; }
+    .original-modal > footer { padding: 12px 20px; border-top: 1px solid var(--line-light); display: flex; justify-content: flex-end; gap: 10px; }
+    .confirm-modal { width: 460px; }
+    .confirm-modal p { font-size: 14px; line-height: 1.75; color: var(--text); margin: 4px 0; }
+    .log-table-wrap { max-height: 420px; overflow: auto; border: 1px solid var(--line-light); border-radius: 4px; }
+    .log-diff { white-space: normal; min-width: 180px; max-width: 300px; line-height: 1.6; }
+
+    /* 简洁版：应用广告活动弹窗 & 二次确认弹窗 */
+    .apply-overlay {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 45;
+      display: flex; align-items: flex-start; justify-content: center; padding: 5vh 16px; overflow: auto;
+    }
+    .apply-overlay.is-secondary { z-index: 65; align-items: center; padding: 16px; }
+    .apply-dialog {
+      background: #fff; border-radius: 4px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+      width: min(1240px, 94vw); max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .apply-dialog.is-fullscreen { width: 98vw; height: 95vh; max-height: 95vh; }
+    .apply-dialog.is-confirm-modal { width: min(860px, 92vw); max-height: 88vh; }
+    .apply-dialog.is-batch-modal { width: min(440px, 92vw); }
+    .apply-dialog__header {
+      padding: 16px 20px; border-bottom: 1px solid var(--line-light);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .apply-dialog__title { font-size: 16px; font-weight: 500; color: var(--ink); margin: 0; }
+    .dialog-header-icons { display: flex; align-items: center; gap: 8px; }
+    .icon-action-btn {
+      width: 26px; height: 26px; border: 0; border-radius: 4px; background: transparent;
+      color: var(--muted); display: grid; place-items: center; font-size: 16px; padding: 0;
+    }
+    .icon-action-btn:hover { background: #f2f4f8; color: var(--blue); }
+    .apply-dialog__body { padding: 16px 20px; overflow: auto; flex: 1; }
+    .apply-dialog__footer {
+      padding: 12px 20px; border-top: 1px solid var(--line-light);
+      display: flex; align-items: center; justify-content: flex-end; gap: 10px; background: #fff;
+    }
+
+    .apply-split { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+    .apply-pane { min-width: 0; display: flex; flex-direction: column; }
+    .apply-filter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .combined-query {
+      display: flex; align-items: center; border: 1px solid var(--line-ctrl); border-radius: 4px;
+      height: 32px; background: #fff; overflow: hidden;
+    }
+    .combined-query select { border: 0; border-right: 1px solid var(--line-ctrl); border-radius: 0; height: 30px; width: 62px; padding: 0 4px 0 8px; flex: none; }
+    .combined-query input { border: 0; border-radius: 0; height: 30px; flex: 1; min-width: 0; padding: 0 8px; }
+    .combined-query .batch-btn { border: 0; border-left: 1px solid var(--line-ctrl); background: #fff; color: var(--text); height: 30px; width: 30px; flex: none; display: grid; place-items: center; padding: 0; border-radius: 0; }
+    .combined-query .batch-btn:hover { color: var(--blue); background: var(--blue-soft); }
+    .apply-filter-grid > select { height: 32px; }
+    .filter-actions-cell { display: flex; align-items: center; gap: 8px; }
+    .filter-actions-cell button { height: 32px; padding: 0 14px; }
+
+    .vxe-wrap { border: 1px solid var(--line-light); overflow: auto; background: #fff; }
+    .left-table-box { max-height: 380px; }
+    .right-table-box { max-height: 492px; min-height: 340px; }
+    .vxe-table { width: 100%; border-collapse: collapse; font-size: 13px; white-space: nowrap; }
+    .vxe-table th {
+      height: 36px; background: var(--table-header); color: var(--ink); font-weight: 600;
+      text-align: left; padding: 0 12px; border-bottom: 1px solid var(--line-light); border-right: 1px solid var(--line-light);
+      position: sticky; top: 0; z-index: 2;
+    }
+    .vxe-table td {
+      height: 48px; padding: 6px 12px; color: var(--text);
+      border-bottom: 1px solid var(--line-light); border-right: 1px solid #f2f4f8; vertical-align: middle;
+    }
+    .vxe-table th:last-child, .vxe-table td:last-child { border-right: 0; }
+    .vxe-table tbody tr:hover td { background: #f5f9ff; }
+    .sticky-col-right { position: sticky; right: 0; background: #fff; z-index: 1; box-shadow: -4px 0 8px rgba(0, 0, 0, 0.04); }
+    .vxe-table th.sticky-col-right { background: var(--table-header); z-index: 3; }
+    .vxe-table tbody tr:hover td.sticky-col-right { background: #f5f9ff; }
+
+    .selected-header { height: 32px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .selected-title { font-size: 14px; color: var(--ink); }
+
+    .el-pagination { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; font-size: 13px; color: var(--text); }
+    .page-btns { display: inline-flex; align-items: center; gap: 4px; }
+    .page-num-btn { min-width: 28px; height: 28px; padding: 0 6px; border: 0; background: transparent; border-radius: 4px; color: var(--text); }
+    .page-num-btn:hover:not(:disabled) { color: var(--blue); background: transparent; }
+    .page-num-btn.active { color: var(--blue); font-weight: 700; }
+    .page-size-select { height: 28px; padding: 0 8px; font-size: 12px; width: 94px; }
+
+    /* 状态圆点与简洁模板单元格 */
+    .status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex: none; background: #c0c4cc; }
+    .status-dot.enabled { background: var(--green); }
+    .status-dot.paused { background: #c0c4cc; }
+    .campaign-name-cell { display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 220px; }
+    .campaign-link { color: var(--blue); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tpl-cell { display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 190px; }
+    .tpl-name-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-size: 13px; }
+    .vxe-check-staged { display: inline-block; width: 15px; height: 15px; border-radius: 2px; background: #dcdfe6; border: 1px solid #c8ccd4; vertical-align: middle; cursor: not-allowed; }
+
+    /* 二次确认顶部与单选 */
+    .confirm-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; font-size: 13px; color: var(--text); }
+    .confirm-batch-links { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+    .confirm-batch-sep { color: var(--line-ctrl); }
+    .radio-choice-group { display: inline-flex; align-items: center; gap: 12px; }
+    .radio-choice { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-size: 13px; color: var(--text); }
+    .radio-choice input { accent-color: var(--blue); margin: 0; cursor: pointer; height: auto; }
+
+    /* 非模态 Toast 提示 */
+    .toast-stack { position: fixed; top: 22px; left: 50%; transform: translateX(-50%); z-index: 220; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast-item {
+      min-width: 260px; max-width: 560px; padding: 10px 18px; border-radius: 4px;
+      background: #f0f9eb; border: 1px solid #e1f3d8; color: #529b2e;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14); font-size: 13px; display: flex; align-items: center; gap: 8px; pointer-events: auto;
+    }
+    .toast-item.warn { background: #fef0f0; border-color: #fbc4c4; color: var(--danger); }
+    .toast-item.info { background: #edf5ff; border-color: #d9ecff; color: #2b7bd6; }
+
+    @media (max-width: 960px) {
+      main { padding: 10px; }
+      .body { padding: 12px; }
+      .filters input { width: 170px; }
+      .filters #type, .filters #status { width: 150px; }
+      .rule-drawer { left: 0; }
+      .original-fixed-foot { left: 64px; }
+      .campaign-optimization { grid-template-columns: 1fr; }
+      .apply-split { grid-template-columns: 1fr; }
+      .apply-filter-grid { grid-template-columns: 1fr 1fr; }
+      .apply-dialog { width: 98vw; max-height: 94vh; }
+      .apply-dialog__body { padding: 12px; }
+    }
+    @media (max-width: 600px) {
+      .apply-filter-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="ads-ui">
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol fill="none" viewBox="0 0 32 32" id="icon-ads-automation-active">
+      <defs><linearGradient id="icon-ads-automation-active_a" x1=".5" x2=".5" y1=".075" y2="1"><stop offset="0%" stop-color="#fff" stop-opacity="0"></stop><stop offset="100%" stop-color="#fff" stop-opacity=".5"></stop></linearGradient></defs>
+      <path fill="url(#icon-ads-automation-active_a)" fill-rule="evenodd" d="M16 26h5a6 6 0 0 0 6-6V9h-5v11a6 6 0 0 1-6 6"></path>
+      <path fill="#fff" fill-rule="evenodd" d="M6 9v16h15q2.071 0 3.536-1.464Q26 22.07 26 20V7H4V5h24v15q0 2.9-2.05 4.95T21 27H4V9z"></path>
+      <path fill="#fff" fill-rule="evenodd" d="M20 15h-1v-2h5v2h-4M15 13v-1h2v4h-2v-3M9 15H8v-2h9v2H9M9 21H8v-2h3v2H9M13 19v-1h2v4h-2v-3M16 21h-1v-2h9v2h-8"></path>
+    </symbol>
+    <symbol fill="none" viewBox="0 0 32 32" id="icon-ads-data-center">
+      <defs><linearGradient id="icon-ads-data-center_a" x1=".5" x2=".5" y1=".075" y2="1"><stop offset="0%" stop-color="#007fff" stop-opacity="0"></stop><stop offset="100%" stop-color="#007fff" stop-opacity=".5"></stop></linearGradient></defs>
+      <path fill="url(#icon-ads-data-center_a)" fill-rule="evenodd" d="M16 26h5a6 6 0 0 0 6-6V9h-5v11a6 6 0 0 1-6 6"></path>
+      <path fill="#303133" fill-rule="evenodd" d="M6 9v16h15q2.071 0 3.536-1.464Q26 22.07 26 20V7H4V5h24v15q0 2.9-2.05 4.95T21 27H4V9z"></path>
+      <path fill="#409eff" fill-rule="evenodd" d="m22.767 11.32.681-.733 1.465 1.361-.68.733-6.33 6.812-4.648-4.619-3.988 4.768-.642.767-1.534-1.284.642-.767 5.387-6.438 4.726 4.696z"></path>
+    </symbol>
+    <symbol fill="none" viewBox="0 0 32 32" id="icon-ads-menu">
+      <defs><linearGradient id="icon-ads-menu_a" x1=".5" x2=".5" y1=".075" y2="1"><stop offset="0%" stop-color="#007fff" stop-opacity="0"></stop><stop offset="100%" stop-color="#007fff" stop-opacity=".5"></stop></linearGradient></defs>
+      <path fill="url(#icon-ads-menu_a)" fill-rule="evenodd" d="M16 26h5a6 6 0 0 0 6-6V9h-5v11a6 6 0 0 1-6 6"></path>
+      <path fill="#303133" fill-rule="evenodd" d="M6 9v16h15q2.071 0 3.536-1.464Q26 22.07 26 20V7H4V5h24v15q0 2.9-2.05 4.95T21 27H4V9z"></path>
+      <path fill="#409eff" d="M12.352 11.216 15.916 20h-2.16l-.672-1.776H9.76L9.112 20h-2.04l3.468-8.784zm.084 5.292-1.044-2.736-.996 2.736zm7.584-5.292q1.284 0 2.328.516t1.65 1.506.606 2.358-.606 2.364-1.644 1.518T20.02 20h-3.168v-8.784zm-.228 7.056q1.308 0 1.98-.696t.672-1.98q0-1.272-.678-1.962t-1.974-.69h-.888v5.328z"></path>
+    </symbol>
+    <symbol fill="none" viewBox="0 0 32 32" id="icon-home-menu">
+      <defs><linearGradient id="icon-home-menu_a" x1=".5" x2=".5" y1=".075" y2="1"><stop offset="0%" stop-color="#007fff" stop-opacity="0"></stop><stop offset="100%" stop-color="#007fff" stop-opacity=".5"></stop></linearGradient></defs>
+      <path fill="url(#icon-home-menu_a)" fill-rule="evenodd" d="M15 26h5a6 6 0 0 0 6-6v-8h-5v8a6 6 0 0 1-6 6"></path>
+      <path fill="#303133" fill-rule="evenodd" d="M5 24V11.48l11-7.7 11 7.7V21q0 2.9-2.05 4.95T20 28H5v-2h15q2.071 0 3.536-1.464Q25 23.07 25 21v-8.48l-9-6.3-9 6.3V24z"></path>
+      <path fill="#409eff" fill-rule="evenodd" d="M9 22h6v2H9z"></path>
+    </symbol>
+    <symbol fill="none" viewBox="0 0 32 32" id="icon-keywords-menu">
+      <defs><linearGradient id="icon-keywords-menu_a" x1=".5" x2=".5" y1=".075" y2="1"><stop offset="0%" stop-color="#007fff" stop-opacity="0"></stop><stop offset="100%" stop-color="#007fff" stop-opacity=".5"></stop></linearGradient></defs>
+      <path fill="url(#icon-keywords-menu_a)" d="M16 26h5a6 6 0 0 0 6-6V9h-5v11a6 6 0 0 1-6 6"></path>
+      <path fill="#303133" fill-rule="evenodd" d="M6 9v16h15a5 5 0 0 0 5-5V7H4V5h24v15a7 7 0 0 1-7 7H4V9z"></path>
+      <path fill="#409eff" d="M8 12h7v2H8zm0 5h6v2H8z"></path>
+      <path fill="#409eff" fill-rule="evenodd" d="M19 11a6 6 0 1 0 3.473 10.894l1.82 1.82 1.414-1.414-1.82-1.82A6 6 0 0 0 19 11m-4 6a4 4 0 1 1 8 0 4 4 0 0 1-8 0"></path>
+    </symbol>
+  </svg>
+
+  <header class="top"></header>
+  <div class="layout">
+    <aside></aside>
+    <main></main>
+  </div>
+  <div id="modal-root"></div>
+  <div class="toast-stack" id="toast-root" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const logoData = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBmaWxsPSJub25lIiB2ZXJzaW9uPSIxLjEiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48Zz48ZyBzdHlsZT0ib3BhY2l0eTowOyI+PHBhdGggZD0iTTAsMzIuNUwwLDcuNUMwLDMuMzU3ODY0MSwzLjM1Nzg2NDEsMCw3LjUsMEwzMi41LDBDMzYuNjQyMTM2LDAsNDAsMy4zNTc4NjQxLDQwLDcuNUw0MCwzMi41QzQwLDM2LjY0MjEzNiwzNi42NDIxMzYsNDAsMzIuNSw0MEw3LjUsNDBDMy4zNTc4NjQxLDQwLDAsMzYuNjQyMTM2LDAsMzIuNVoiIGZpbGw9IiNGNUY3RkEiIGZpbGwtb3BhY2l0eT0iMSIvPjwvZz48Zz48ZyB0cmFuc2Zvcm09Im1hdHJpeCgtMC44NjU3MTYxNTkzNDM3MTk1LC0wLjUwMDUzNTMwOTMxNDcyNzgsLTAuNDk5NDY0ODY5NDk5MjA2NTQsMC44NjYzMzQxNDAzMDA3NTA3LDQ2Ljk0MTE5OTkyNjY5Nzg5LDEyLjU5MDY1NjI4MzE0OTA4NykiPjxwYXRoIGQ9Ik0yNi42ODE4NTQ3NDgwNDY4NzQsOC4zMjI2NDUxODczNzc5M0MyNC42MTEyMDA2NDgwNDY4NzUsOC4zMjI2NDUxODczNzc5MywyMi45MzI2MDQwNzQ1MzY4NzYsMTAuMDAxMjQxNjg3Mzc3OTI5LDIyLjkzMjYwNDA3NDUzNjg3NiwxMi4wNzE4OTUzODczNzc5M0wyMi45MzE4NTQyNDgwNDY4NzUsMTIuMDcxODk1Mzg3Mzc3OTNMMjIuOTMxODU0MjQ4MDQ2ODc1LDMyLjI3MTk1OTE4NzM3NzkzTDIyLjkzMjYwNDA3NDUzNjg3NiwzMi4yNzE5NTkxODczNzc5M0MyMi45MzI2MDQwNzQ1MzY4NzYsMzQuMzQyNjA5MTg3Mzc3OTMsMjQuNjExMjAwNjQ4MDQ2ODc1LDM2LjAyMTIxMDE4NzM3NzkzLDI2LjY4MTg1NDc0ODA0Njg3NCwzNi4wMjEyMTAxODczNzc5M0MyOC43NTI1MDgxNDgwNDY4NzUsMzYuMDIxMjEwMTg3Mzc3OTMsMzAuNDMxMTA1MTQ4MDQ2ODc1LDM0LjM0MjYwOTE4NzM3NzkzLDMwLjQzMTEwNTE0ODA0Njg3NSwzMi4yNzE5NTkxODczNzc5M0wzMC40MzE4NTUyNDgwNDY4NzYsMzIuMjcxOTU5MTg3Mzc3OTNMMzAuNDMxODU1MjQ4MDQ2ODc2LDEyLjA3MTg5NTM4NzM3NzkzTDMwLjQzMTEwNTE0ODA0Njg3NSwxMi4wNzE4OTUzODczNzc5M0MzMC40MzExMDUxNDgwNDY4NzUsMTAuMDAxMjQxNjg3Mzc3OTI5LDI4Ljc1MjUwODE0ODA0Njg3NSw4LjMyMjY0NTE4NzM3NzkzLDI2LjY4MTg1NDc0ODA0Njg3NCw4LjMyMjY0NTE4NzM3NzkzWiIgZmlsbC1ydWxlPSJldmVub2RkIiBmaWxsPSIjNDA5RUZGIiBmaWxsLW9wYWNpdHk9IjEiLz48L2c+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMC44NjU3MTYxNTkzNDM3MTk1LC0wLjUwMDUzNTMwOTMxNDcyNzgsMC40OTk0NjQ4Njk0OTkyMDY1NCwwLjg2NjMzNDE0MDMwMDc1MDcsLTIuNDUyMzUxNzQ2Njc4OTE0NCw3LjQ2NTk0MzM2MDA3NjcyMTUpIj48cGF0aCBkPSJNMTYuNDQzMzkwMzkyNTc4MTI0LDguMzIyNjQ1MTg3Mzc3OTNDMTQuMzcyNzM2MjkyNTc4MTI1LDguMzIyNjQ1MTg3Mzc3OTMsMTIuNjk0MTM5NzE5MDY4MTI2LDEwLjAwMTI0MTY4NzM3NzkyOSwxMi42OTQxMzk3MTkwNjgxMjYsMTIuMDcxODk1Mzg3Mzc3OTNMMTIuNjkzMzg5ODkyNTc4MTI1LDEyLjA3MTg5NTM4NzM3NzkzTDEyLjY5MzM4OTg5MjU3ODEyNSwyMi4xNzE5MjcxODczNzc5MzJMMTIuNjk0MTM5NzE5MDY4MTI2LDIyLjE3MTkyNzE4NzM3NzkzMkMxMi42OTQxMzk3MTkwNjgxMjYsMjQuMjQyNTgwMTg3Mzc3OTMyLDE0LjM3MjczNjI5MjU3ODEyNSwyNS45MjExNzcxODczNzc5MywxNi40NDMzOTAzOTI1NzgxMjQsMjUuOTIxMTc3MTg3Mzc3OTNDMTguNTE0MDQzNzkyNTc4MTI1LDI1LjkyMTE3NzE4NzM3NzkzLDIwLjE5MjY0MDc5MjU3ODEyNSwyNC4yNDI1ODAxODczNzc5MzIsMjAuMTkyNjQwNzkyNTc4MTI1LDIyLjE3MTkyNzE4NzM3NzkzMkwyMC4xOTMzOTA4OTI1NzgxMjYsMjIuMTcxOTI3MTg3Mzc3OTMyTDIwLjE5MzM5MDg5MjU3ODEyNiwxMi4wNzE4OTUzODczNzc5M0wyMC4xOTI2NDA3OTI1NzgxMjUsMTIuMDcxODk1Mzg3Mzc3OTNDMjAuMTkyNjQwNzkyNTc4MTI1LDEwLjAwMTI0MTY4NzM3NzkyOSwxOC41MTQwNDM3OTI1NzgxMjUsOC4zMjI2NDUxODczNzc5MywxNi40NDMzOTAzOTI1NzgxMjQsOC4zMjI2NDUxODczNzc5M1oiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZmlsbD0iIzFFRTlCNyIgZmlsbC1vcGFjaXR5PSIxIi8+PC9nPjxnPjxwYXRoIGQ9Ik0xNi43MjY4NDQ1ODI0MjE4NzYsMzAuNjI2MDgyMzg3Mzc3OTNDMTYuODU2ODQ0MzgyNDIxODc2LDMwLjI0NDIwNzM4NzM3NzkzLDE2Ljk5NDk2OTU4MjQyMTg3NCwyOS44NTQyMDc5ODczNzc5MywxNy4xMzMwOTQ1ODI0MjE4NzYsMjkuNDY0MjA3Njg3Mzc3OTNMMTkuNzI0OTY5ODgyNDIxODc0LDI5LjQ2NDIwNzY4NzM3NzkzQzE5Ljg3MTIxOTY4MjQyMTg3NCwyOS44NjIzMzIzODczNzc5MywyMC4wMDkzNDQ1ODI0MjE4NzUsMzAuMjQ0MjA3Mzg3Mzc3OTMsMjAuMTM5MzQ0NjgyNDIxODc1LDMwLjYyNjA4MjM4NzM3NzkzTDIyLjI0MzcxOTU4MjQyMTg3NSwzMC42MjYwODIzODczNzc5M0wxOS45NTI0NjkzODI0MjE4NzQsMjQuNzI3MzMyODI3Mzc3OTNMMTYuOTYyNDY5NTgyNDIxODc1LDI0LjcyNzMzMjgyNzM3NzkzTDE0LjY4NzQ2OTQ4MjQyMTg3NSwzMC42MjYwODIzODczNzc5M0wxNi43MjY4NDQ1ODI0MjE4NzYsMzAuNjI2MDgyMzg3Mzc3OTNaTTE3LjU5NjIxOTU4MjQyMTg3NCwyOC4xOTY3MDc2ODczNzc5M0MxNy44NzI0Njk2ODI0MjE4NzYsMjcuNDQ5MjA3NTg3Mzc3OTMsMTguMTQ4NzE5NTgyNDIxODc2LDI2LjcwMTcwNzM4NzM3NzkzLDE4LjQzMzA5NDQ4MjQyMTg3NSwyNS45NjIzMzI0ODczNzc5MjhDMTguNzA5MzQ0MzgyNDIxODc1LDI2LjcwMTcwNzM4NzM3NzkzLDE4Ljk5MzcxOTU4MjQyMTg3NSwyNy40NDkyMDc1ODczNzc5MywxOS4yNjE4NDQ2ODI0MjE4NzQsMjguMTk2NzA3Njg3Mzc3OTNMMTcuNTk2MjE5NTgyNDIxODc0LDI4LjE5NjcwNzY4NzM3NzkzWk0yNS4zNTU1OTQ0ODI0MjE4NzUsMjQuNjM3OTU3NDUzMzc3OTNDMjQuNjg5MzQ0NDgyNDIxODczLDI0LjYzNzk1NzQ1MzM3NzkzLDIzLjcyMjQ3MDI4MjQyMTg3NCwyNC42Mzc5NTc0NTMzNzc5MywyMi43NTU1OTQyODI0MjE4NzUsMjQuNzE5MjA3NTI3Mzc3OTNDMjIuODM2ODQ0NDgyNDIxODc0LDI2LjYyODU4MjY4NzM3NzkzLDIyLjgzNjg0NDQ4MjQyMTg3NCwyOC42MjczMzI2ODczNzc5MywyMi43NTU1OTQyODI0MjE4NzUsMzAuNjE3OTU4MDg3Mzc3OTNDMjMuNzcxMjE5MjgyNDIxODc1LDMwLjYyNjA4MjM4NzM3NzkzLDI0Ljc4Njg0NDQ4MjQyMTg3NywzMC42MjYwODIzODczNzc5MywyNS43Mzc0Njk0ODI0MjE4NzYsMzAuNjI2MDgyMzg3Mzc3OTNDMjguMTY2ODQ1NDgyNDIxODc3LDMwLjYyNjA4MjM4NzM3NzkzLDI5LjM2MTIxOTQ4MjQyMTg3MywyOS40MTU0NTc2ODczNzc5MywyOS4zNjEyMTk0ODI0MjE4NzMsMjcuNjM2MDgyNjg3Mzc3OTNDMjkuMzYxMjE5NDgyNDIxODczLDI1Ljg2NDgzMjY4NzM3NzkzLDI4LjUzMjQ2OTQ4MjQyMTg3NCwyNC42Mzc5NTc0NTMzNzc5MywyNS4zNTU1OTQ0ODI0MjE4NzUsMjQuNjM3OTU3NDUzMzc3OTNaTTI0Ljc4Njg0NDQ4MjQyMTg3NywyOS4wMDkyMDc2ODczNzc5M0wyNC43ODY4NDQ0ODI0MjE4NzcsMjYuMzAzNTgyMzg3Mzc3OTNDMjUuMTc2ODQ1NDgyNDIxODc1LDI2LjI1NDgzMjc4NzM3NzkzLDI1LjU3NDk3MDQ4MjQyMTg3NSwyNi4yNTQ4MzI3ODczNzc5MywyNS45NjQ5Njk0ODI0MjE4NzUsMjYuMjU0ODMyNzg3Mzc3OTNDMjcuMDM3NDcwNDgyNDIxODc0LDI2LjI1NDgzMjc4NzM3NzkzLDI3LjIyNDM0NjQ4MjQyMTg3NSwyNi45NTM1ODI3ODczNzc5MywyNy4yMjQzNDY0ODI0MjE4NzUsMjcuNjM2MDgyNjg3Mzc3OTNDMjcuMjI0MzQ2NDgyNDIxODc1LDI4LjMzNDgzMjM4NzM3NzkzLDI3LjA3ODA5NDQ4MjQyMTg3NSwyOS4wMDkyMDc2ODczNzc5MywyNS45NjQ5Njk0ODI0MjE4NzUsMjkuMDA5MjA3Njg3Mzc3OTNMMjQuNzg2ODQ0NDgyNDIxODc3LDI5LjAwOTIwNzY4NzM3NzkzWk0zMS45NDQ5Njk0ODI0MjE4NzUsMzAuNTc3MzMyNDg3Mzc3OTNDMzIuMzgzNzIwNDgyNDIxODgsMzAuNjY2NzA3NDg3Mzc3OTMsMzIuOTkzMDk1NDgyNDIxODgsMzAuNzA3MzMyNTg3Mzc3OTMsMzMuNzczMDk0NDgyNDIxODc1LDMwLjcwNzMzMjU4NzM3NzkzQzM1Ljk1MDU5MzQ4MjQyMTg4LDMwLjcwNzMzMjU4NzM3NzkzLDM3LjExMjQ3MDQ4MjQyMTg4LDMwLjEzMDQ1NzM4NzM3NzkzLDM3LjExMjQ3MDQ4MjQyMTg4LDI4LjU3MDQ1Nzg4NzM3NzkzQzM3LjExMjQ3MDQ4MjQyMTg4LDI3LjQ5Nzk1NzY4NzM3NzkzLDM2LjE1MzcyMDQ4MjQyMTg3NSwyNi45Njk4MzI2ODczNzc5MywzMy44Mjk5Njk0ODI0MjE4NywyNi45Njk4MzI2ODczNzc5M0MzMi44NzEyMTk0ODI0MjE4OCwyNi45Njk4MzI2ODczNzc5MywzMi4zOTE4NDM0ODI0MjE4NzYsMjYuNzkxMDgyNTg3Mzc3OTMsMzIuMzkxODQzNDgyNDIxODc2LDI2LjUzOTIwNzY4NzM3NzkyOEMzMi4zOTE4NDM0ODI0MjE4NzYsMjYuMzE5ODMyNDg3Mzc3OTMsMzIuNTc4NzIwNDgyNDIxODcsMjYuMTQxMDgyNDg3Mzc3OTMsMzMuNjk5OTcwNDgyNDIxODc1LDI2LjE0MTA4MjQ4NzM3NzkzQzM0LjQ5NjIxOTQ4MjQyMTg4LDI2LjE0MTA4MjQ4NzM3NzkzLDM1Ljg0NDk3MDQ4MjQyMTg3LDI2LjQ0OTgzMjU4NzM3NzkzLDM2LjQyOTk2OTQ4MjQyMTg3NSwyNi45MjEwODI2ODczNzc5M0MzNi42MTY4NDY0ODI0MjE4OCwyNi4zNzY3MDc1ODczNzc5MywzNi43NDY4NDU0ODI0MjE4NzUsMjUuOTYyMzMyNDg3Mzc3OTI4LDM3LjAwNjg0MzQ4MjQyMTg3LDI1LjM2OTIwNzQ5NzM3NzkzQzM2LjA1NjIyMTQ4MjQyMTg3NiwyNC44NzM1ODIzNjczNzc5MjgsMzQuODA0OTY5NDgyNDIxODc1LDI0LjU2NDgzMjY4NzM3NzkzLDMzLjY2NzQ2OTQ4MjQyMTg4LDI0LjU2NDgzMjY4NzM3NzkzQzMxLjg4ODA5MzQ4MjQyMTg3NiwyNC41NjQ4MzI2ODczNzc5MywzMC4zOTMwOTQ0ODI0MjE4NzMsMjUuMTQ5ODMyNjA3Mzc3OTMsMzAuMzkzMDk0NDgyNDIxODczLDI2LjcwMTcwNzM4NzM3NzkzQzMwLjM5MzA5NDQ4MjQyMTg3MywyNy43MzM1ODI0ODczNzc5MywzMS4zNDM3MTk0ODI0MjE4NzUsMjguMTY0MjA3NDg3Mzc3OTMsMzMuNTQ1NTk1NDgyNDIxODc0LDI4LjE2NDIwNzQ4NzM3NzkzQzM0LjYxODA5NTQ4MjQyMTg4LDI4LjE2NDIwNzQ4NzM3NzkzLDM1LjA1Njg0NDQ4MjQyMTg4LDI4LjM1OTIwNzU4NzM3NzkzLDM1LjA1Njg0NDQ4MjQyMTg4LDI4LjY1OTgzMjk4NzM3NzkzQzM1LjA1Njg0NDQ4MjQyMTg4LDI4Ljc5Nzk1NzM4NzM3NzkzLDM0LjgzNzQ3MTQ4MjQyMTg3NiwyOS4wMzM1ODI2ODczNzc5MywzMy44Mjk5Njk0ODI0MjE4NywyOS4wMzM1ODI2ODczNzc5M0MzMi45OTMwOTU0ODI0MjE4OCwyOS4wMzM1ODI2ODczNzc5MywzMS44NjM3MTk0ODI0MjE4NzUsMjguNzg5ODMzMDg3Mzc3OTMsMzEuMDY3NDcwNDgyNDIxODc1LDI4LjMyNjcwNzg4NzM3NzkzQzMwLjgzOTk2OTQ4MjQyMTg3NSwyOC45NTIzMzI5ODczNzc5MywzMC42Mjg3MTk0ODI0MjE4NzUsMjkuMzc0ODMyNTg3Mzc3OTMsMzAuMjU0OTcwNDgyNDIxODc1LDI5LjkyNzMzMjg4NzM3NzkzQzMwLjkzNzQ2OTQ4MjQyMTg3NSwzMC4yNzY3MDc2ODczNzc5MywzMS40OTgwOTQ0ODI0MjE4NzcsMzAuNDg3OTU3OTg3Mzc3OTMsMzEuOTQ0OTY5NDgyNDIxODc1LDMwLjU3NzMzMjQ4NzM3NzkzWiIgZmlsbD0iIzMwMzEzMyIgZmlsbC1vcGFjaXR5PSIxIi8+PC9nPjxnPjxwYXRoIGQ9Ik0xNC43NDQxOTQ2MjY0MjE4NzUsMTAuMDAwNDYzNDg3Mzc3OTNDMTYuNDY5MzYwMDgyNDIxODc2LDEwLjAwMDQ2MzQ4NzM3NzkzLDE3Ljg2ODE2OTk4MjQyMTg3NSw4LjYwMjQ4NDQ4NzM3NzkyOSwxNy44NjkxOTQ0ODI0MjE4NzUsNi44NzczMTk1NzQzNTU5M0MxNy44NzAyMDYwODI0MjE4NzMsOC41ODAzNzQ2ODczNzc5MywxOS4yMzQ2OTM5ODI0MjE4NzQsOS45NjkwMzQ2ODczNzc5MywyMC45Mzc0Njk0ODI0MjE4NzUsOS45OTk5NDg0ODczNzc5M0wyMC45Mzc0Njk0ODI0MjE4NzUsMTAuMDAwOTc4NDg3Mzc3OTNDMTkuMjM1MzIyNDgyNDIxODc1LDEwLjAzMTg4MTA4NzM3NzkzLDE3Ljg3MTA4NzA4MjQyMTg3MywxMS40MTk1NjYxODczNzc5MywxNy44NjkxOTYxODI0MjE4NzQsMTMuMTIxOTkyMDg3Mzc3OTNDMTcuODY3Mjc5MDgyNDIxODc0LDExLjM5NzQ1ODU4NzM3NzkzLDE2LjQ2ODcyOTg4MjQyMTg3NiwxMC4wMDA0NjM0ODczNzc5MywxNC43NDQxOTQ2MjY0MjE4NzUsMTAuMDAwNDYzNDg3Mzc3OTNaTTE0LjY4NzQ2OTQ4MjQyMTg3NSwxMC4wMDA5Nzg0ODczNzc5M0MxNC43MDYzNzU5MTc0MjE4NzUsMTAuMDAwNjM1MTg3Mzc3OTMsMTQuNzI1Mjg1MDc1NDIxODc0LDEwLjAwMDQ2MzQ4NzM3NzkzLDE0Ljc0NDE5NDYyNjQyMTg3NSwxMC4wMDA0NjM0ODczNzc5M0MxNC43MjUyODUwNzU0MjE4NzQsMTAuMDAwNDYzNDg3Mzc3OTMsMTQuNzA2Mzc1OTE3NDIxODc1LDEwLjAwMDI5MTc4NzM3NzkyOSwxNC42ODc0Njk0ODI0MjE4NzUsOS45OTk5NDg0ODczNzc5M0wxNC42ODc0Njk0ODI0MjE4NzUsMTAuMDAwOTc4NDg3Mzc3OTNaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMSIvPjwvZz48L2c+PC9nPjwvc3ZnPg==";
+
+      const types = ["分时预算", "分时竞价", "预算优化", "广告活动优化", "商品优化", "投放优化", "广告位优化", "搜索词优化"];
+      const actions = {
+        "广告活动优化": ["提高预算", "降低预算", "暂停"],
+        "商品优化": ["暂停", "开启"],
+        "投放优化": ["降低竞价", "提高竞价", "暂停"],
+        "广告位优化": ["提高广告位竞价比例", "降低广告位竞价比例"],
+        "搜索词优化": ["添加到否定投放"]
+      };
+      const metrics = ["点击量", "广告订单量", "曝光量", "广告花费", "广告销售额", "ACOS", "ROAS", "点击率", "转化率", "点击成本"];
+      const productMetrics = ["MSKU FBA可售", "SKC FBA可售", "Style FBA可售", "MSKU可售天数", "SKC可售天数", "Style可售天数"];
+
+      // 互斥规则引擎：分时预算与预算优化视为同一互斥类型，其余各自类型内互斥
+      function getMutexGroup(type) {
+        if (type === "分时预算" || type === "预算优化") {
+          return { key: "budget_group", label: "分时预算 / 预算优化", isBudgetGroup: true };
+        }
+        return { key: "type_" + type, label: type, isBudgetGroup: false };
+      }
+
+      // 组织架构与飞书用户（用于管理员及上下级权限校验）
+      const users = [
+        { name: "Dylan.Shi", role: "广告运营", manager: "Alex.Chen" },
+        { name: "Lisa.Wang", role: "广告运营", manager: "Alex.Chen" },
+        { name: "Alex.Chen", role: "广告主管", manager: null },
+        { name: "Mia.Zhou", role: "鞋类运营", manager: "Grace.Lin" },
+        { name: "Kevin.Li", role: "广告运营", manager: "Grace.Lin" },
+        { name: "Grace.Lin", role: "业务总监", manager: null }
+      ];
+      let currentUser = "Dylan.Shi";
+      let userMenuOpen = false;
+
+      function getUserObj(name) { return users.find(u => u.name === name) || null; }
+      function isSuperiorOf(user, target) {
+        if (!user || !target || user === target) return false;
+        const visited = new Set([target]);
+        let cur = getUserObj(target);
+        while (cur && cur.manager) {
+          if (cur.manager === user) return true;
+          if (visited.has(cur.manager)) break;
+          visited.add(cur.manager);
+          cur = getUserObj(cur.manager);
+        }
+        return false;
+      }
+
+      // 统一权限公式：创建人 / 修改人 / 模板管理员 及其飞书上级
+      function canOperateTemplate(t, user = currentUser) {
+        if (!t) return true;
+        if (t.creator === user || isSuperiorOf(user, t.creator)) return true;
+        if (t.modifier === user || isSuperiorOf(user, t.modifier)) return true;
+        return Array.isArray(t.admins) && t.admins.includes(user);
+      }
+      function canConfirmPending(t, user = currentUser) {
+        if (!t) return false;
+        return canOperateTemplate(t, user);
+      }
+      function getPermReason(t, user = currentUser) {
+        if (!t) return "";
+        const reasons = [];
+        if (t.creator === user) reasons.push("创建人");
+        else if (isSuperiorOf(user, t.creator)) reasons.push("创建人上级");
+        if (t.modifier === user) reasons.push("修改人");
+        else if (isSuperiorOf(user, t.modifier)) reasons.push("修改人上级");
+        if (Array.isArray(t.admins) && t.admins.includes(user)) reasons.push("管理员");
+        return reasons.length ? reasons.join("、") : "无权限";
+      }
+
+      const $ = (s, root = document) => root.querySelector(s);
+      const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+      const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+      const options = (a, v) => a.map(x => `<option value="${esc(x)}" ${x === v ? "selected" : ""}>${esc(x)}</option>`).join("");
+      function nowStr() {
+        const d = new Date();
+        const p = n => String(n).padStart(2, "0");
+        return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+      }
+      function formatAdmins(admins) { return admins && admins.length ? admins.join("、") : "—"; }
+
+      function showToast(s, tone = "success") {
+        const root = $("#toast-root");
+        const el = document.createElement("div");
+        el.className = `toast-item ${tone === "warn" ? "warn" : tone === "info" ? "info" : ""}`;
+        el.innerHTML = `<span>${tone === "warn" ? "!" : tone === "info" ? "i" : "✓"}</span><span>${esc(s)}</span>`;
+        root.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }
+      function denyTemplateAction() { showToast("无操作权限：仅创建人、修改人、模板管理员及其上级可操作", "warn"); }
+
+      // 模板示例数据（覆盖全部 8 种拆分类型）
+      let templates = [
+        { id: 8, name: "新品预算管控 · 预算优化", type: "预算优化", sub: "", site: "US", on: true, rules: 1, creator: "Dylan.Shi", createdAt: "2026-11-13 15:10:00", modifier: "Dylan.Shi", updatedAt: "2026-11-26 14:10:00", admins: ["Lisa.Wang"], execution: "人工确认" },
+        { id: 6, name: "夜间预算分配 · 分时预算", type: "分时预算", sub: "", site: "US", on: true, rules: 1, creator: "Mia.Zhou", createdAt: "2026-11-12 10:00:00", modifier: "Mia.Zhou", updatedAt: "2026-11-24 16:40:00", admins: ["Dylan.Shi"], execution: "自动执行" },
+        { id: 9, name: "US清仓预算上限控制", type: "预算优化", sub: "", site: "US", on: false, rules: 1, creator: "Lisa.Wang", createdAt: "2026-11-14 09:20:00", modifier: "Lisa.Wang", updatedAt: "2026-11-22 18:00:00", admins: ["Dylan.Shi"], execution: "自动执行" },
+        { id: 2, name: "高花费无转化 · 降低关键词竞价", type: "投放优化", sub: "投放-关键词", site: "US", on: true, rules: 2, creator: "Dylan.Shi", createdAt: "2026-11-10 10:15:00", modifier: "Dylan.Shi", updatedAt: "2026-11-20 09:45:00", admins: ["Mia.Zhou", "Kevin.Li"], execution: "人工确认" },
+        { id: 3, name: "低效搜索词 · 精准否定", type: "搜索词优化", sub: "搜索词-词", site: "US", on: true, rules: 1, creator: "Mia.Zhou", createdAt: "2026-11-11 11:00:00", modifier: "Mia.Zhou", updatedAt: "2026-11-25 11:20:00", admins: [], execution: "人工确认" },
+        { id: 10, name: "US自动否词规则V2", type: "搜索词优化", sub: "搜索词-词", site: "US", on: false, rules: 1, creator: "Dylan.Shi", createdAt: "2026-11-15 11:30:00", modifier: "Dylan.Shi", updatedAt: "2026-11-25 15:00:00", admins: ["Lisa.Wang"], execution: "自动执行" },
+        { id: 4, name: "顶部广告位效率优化", type: "广告位优化", sub: "", site: "US", on: false, rules: 1, creator: "Lisa.Wang", createdAt: "2026-11-11 14:20:00", modifier: "Lisa.Wang", updatedAt: "2026-11-21 10:00:00", admins: ["Dylan.Shi"], execution: "自动执行" },
+        { id: 5, name: "成熟款预算扩量", type: "广告活动优化", sub: "", site: "US", on: true, rules: 1, creator: "Dylan.Shi", createdAt: "2026-11-12 09:05:00", modifier: "Alex.Chen", updatedAt: "2026-11-23 16:40:00", admins: [], execution: "自动执行" },
+        { id: 1, name: "库存缺口开启暂停 · 示例", type: "商品优化", sub: "", site: "CA", on: true, rules: 2, creator: "Dylan.Shi", createdAt: "2026-11-10 09:30:00", modifier: "Dylan.Shi", updatedAt: "2026-11-10 09:30:00", admins: ["Lisa.Wang"], execution: "自动执行" },
+        { id: 7, name: "夜间分时竞价 · 示例", type: "分时竞价", sub: "", site: "CA", on: true, rules: 1, creator: "Kevin.Li", createdAt: "2026-11-13 08:45:00", modifier: "Kevin.Li", updatedAt: "2026-11-13 08:45:00", admins: [], execution: "自动执行" }
+      ];
+
+      // 12 条广告活动（10 条 US + 2 条 CA），支撑分页、筛选、互斥冲突演示
+      let campaigns = [
+        { id: "cmp-1", name: "SP · 春季女鞋 · 手动关键词", adType: "SP", site: "US / demo-store", budget: "$25.00", style: "WALK-ARCH-001", portfolio: "Women Walking", status: "开启", targetingType: "手动广告", lastApplied: "2026-11-24 10:00:00", items: [6, 2, 3] },
+        { id: "cmp-2", name: "SP · 男鞋核心款 · 自动投放", adType: "SP", site: "US / demo-store", budget: "$30.00", style: "RUN-FLEX-008", portfolio: "Men Running", status: "开启", targetingType: "自动广告", lastApplied: "2026-11-23 15:20:00", items: [9, 4] },
+        { id: "cmp-3", name: "SP · 舒适乐福鞋 · 精准词", adType: "SP", site: "US / demo-store", budget: "$20.00", style: "LOAF-SLIP-003", portfolio: "Men Loafers", status: "开启", targetingType: "手动广告", lastApplied: "2026-11-22 11:10:00", items: [2, 5] },
+        { id: "cmp-4", name: "SP · 夏季平底凉鞋 · 广泛词", adType: "SP", site: "US / demo-store", budget: "$18.00", style: "SAND-FLAT-012", portfolio: "Women Sandals", status: "开启", targetingType: "手动广告", lastApplied: "2026-11-21 09:40:00", items: [4] },
+        { id: "cmp-5", name: "SB · 品牌视频 · 女款短靴", adType: "SB", site: "US / demo-store", budget: "$45.00", style: "BOOT-ANKL-005", portfolio: "Women Boots", status: "开启", targetingType: "手动广告", lastApplied: "2026-11-20 14:30:00", items: [6, 3] },
+        { id: "cmp-6", name: "SP · 运动健步鞋 · 自动捡漏", adType: "SP", site: "US / demo-store", budget: "$15.00", style: "WALK-CLOUD-002", portfolio: "Women Walking", status: "开启", targetingType: "自动广告", lastApplied: "2026-11-19 16:00:00", items: [] },
+        { id: "cmp-7", name: "SP · 户外徒步靴 · 商品投放", adType: "SP", site: "US / demo-store", budget: "$28.00", style: "HIKE-TRAIL-009", portfolio: "Men Outdoor", status: "开启", targetingType: "手动广告", lastApplied: "2026-11-18 12:15:00", items: [9, 5] },
+        { id: "cmp-8", name: "SD · 浏览再营销 · 休闲板鞋", adType: "SD", site: "US / demo-store", budget: "$22.50", style: "SNEAK-LOW-004", portfolio: "Unisex Sneakers", status: "开启", targetingType: "手动广告", lastApplied: "2026-11-17 17:05:00", items: [] },
+        { id: "cmp-9", name: "SP · 清仓老款高跟鞋 · 自动", adType: "SP", site: "US / demo-store", budget: "$12.00", style: "PUMP-CLS-011", portfolio: "Women Pumps", status: "暂停", targetingType: "自动广告", lastApplied: "2026-11-16 08:50:00", items: [6] },
+        { id: "cmp-10", name: "SP · 品牌词防守 · 精准投放", adType: "SP", site: "US / demo-store", budget: "$35.00", style: "WALK-ARCH-001", portfolio: "Brand Defense", status: "开启", targetingType: "手动广告", lastApplied: "2026-11-15 10:25:00", items: [8, 2] },
+        { id: "cmp-11", name: "SP · 女靴 · 手动商品投放", adType: "SP", site: "CA / demo-store", budget: "$20.00", style: "BOOT-ANKL-005", portfolio: "Women Boots", status: "开启", targetingType: "手动广告", lastApplied: "2026-11-14 09:30:00", items: [1, 7] },
+        { id: "cmp-12", name: "SP · 加拿大男靴 · 自动投放", adType: "SP", site: "CA / demo-store", budget: "$16.00", style: "HIKE-TRAIL-009", portfolio: "Men Outdoor", status: "开启", targetingType: "自动广告", lastApplied: "2026-11-13 14:10:00", items: [1] }
+      ];
+
+      let operationLogs = [
+        { name: "高花费无转化 · 降低关键词竞价", action: "修改", before: "管理员：无；状态：进行中", after: "管理员：Mia.Zhou、Kevin.Li；状态：进行中", time: "2026-11-10 10:15:00", operator: "Dylan.Shi" },
+        { name: "顶部广告位效率优化", action: "修改", before: "管理员：无", after: "管理员：Dylan.Shi", time: "2026-11-11 14:20:00", operator: "Lisa.Wang" },
+        { name: "夜间预算分配 · 分时预算", action: "新增", before: "—", after: "类型：分时预算；适用站点：US；管理员：Dylan.Shi", time: "2026-11-12 10:00:00", operator: "Mia.Zhou" }
+      ];
+
+      function getTemplateById(id) { return templates.find(t => t.id === id) || null; }
+      function getAppliedCount(templateId) { return campaigns.filter(c => c.items.includes(templateId)).length; }
+      function getAllConflictTemplates(campaign, currentTemplate) {
+        if (!currentTemplate) return [];
+        const groupKey = getMutexGroup(currentTemplate.type).key;
+        return campaign.items
+          .map(getTemplateById)
+          .filter(t => t && t.id !== currentTemplate.id && getMutexGroup(t.type).key === groupKey);
+      }
+      function getConflictTemplate(campaign, currentTemplate) {
+        const list = getAllConflictTemplates(campaign, currentTemplate);
+        return list.length ? list[0] : null;
+      }
+
+      // 简洁单元格：仅状态圆点颜色 + 模板名称
+      function renderDotTemplateCell(tplObj, prefixTitle = "") {
+        if (!tplObj) return `<span style="color:#c0c4cc">-</span>`;
+        const isOn = tplObj.on;
+        const statusLabel = isOn ? "进行中" : "已暂停";
+        const tip = `${prefixTitle ? prefixTitle + "｜" : ""}类型：${tplObj.type}｜状态：${statusLabel}｜名称：${tplObj.name}`;
+        return `
+          <div class="tpl-cell" title="${esc(tip)}">
+            <span class="status-dot ${isOn ? "enabled" : "paused"}"></span>
+            <span class="tpl-name-text">${esc(tplObj.name)}</span>
+          </div>
+        `;
+      }
+      function renderMutexTemplateCell(campaign, currentTemplate) {
+        const conflict = getConflictTemplate(campaign, currentTemplate);
+        if (conflict) return renderDotTemplateCell(conflict);
+        if (currentTemplate && campaign.items.includes(currentTemplate.id)) {
+          return renderDotTemplateCell(currentTemplate, "当前模板");
+        }
+        return `<span style="color:#c0c4cc">-</span>`;
+      }
+      function renderCampaignNameCell(c) {
+        const dotCls = c.status === "开启" ? "enabled" : "paused";
+        const adCls = c.adType === "SB" ? "sb" : c.adType === "SD" ? "sd" : "";
+        const cleanName = c.name.replace(/^(SP|SB|SD) · /, "");
+        return `
+          <div class="campaign-name-cell">
+            <span class="status-dot ${dotCls}" title="活动状态：${esc(c.status)}"></span>
+            <span class="app-ad-type ${adCls}">${esc(c.adType)}</span>
+            <span class="campaign-link" title="${esc(c.name)}">${esc(cleanName)}</span>
+          </div>
+        `;
+      }
+
+      let state = { tab: "templates", q: "", type: "", status: "", site: "", personType: "creator", person: "", extraOpen: false, menu: false, pendingOwner: "" };
+      let draft = null, readOnly = false, page = "list", ruleDraft = null, ruleIndex = -1;
+      let campaignView = null;
+      let adminPickerOpen = false, adminQuery = "";
+
+      // 弹窗1（应用广告活动）与弹窗2（二次确认）状态
+      const applyState = {
+        open: false,
+        view: false,
+        fullscreen: false,
+        templateId: null,
+        selectedIds: [],
+        page: 1,
+        pageSize: 10,
+        filters: { match: "contains", q: "", batchTerms: [], store: "", adType: "", style: "", portfolio: "", status: "", targetingType: "" }
+      };
+      const confirmState = {
+        open: false,
+        decisions: {}
+      };
+
+      const rootMain = document.querySelector("main");
+      const baseShell = () => `
+        <section class="panel">
+          <nav class="tabs">
+            <button class="tab ${state.tab === "applications" ? "selected" : ""}" data-tab="applications">应用管理</button>
+            <button class="tab ${state.tab === "templates" ? "selected" : ""}" data-tab="templates">规则模板</button>
+            <button class="tab ${state.tab === "pending" ? "selected" : ""}" data-tab="pending">待确认优化</button>
+          </nav>
+          <div class="body" id="body"></div>
+        </section>`;
+
+      function render() {
+        page = "list";
+        if (campaignView) $(".crumb").innerHTML = "效率工具 <span>/ 自动化规则</span>";
+        campaignView = null;
+        rootMain.innerHTML = baseShell();
+        document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+          state.tab = b.dataset.tab;
+          state.q = ""; state.type = ""; state.status = ""; state.site = ""; state.person = ""; state.menu = false;
+          render();
+        });
+        if (state.tab === "templates") listTemplates();
+        else if (state.tab === "applications") listApplications();
+        else listPending();
+      }
+
+      function filterUI() {
+        const userNames = users.map(u => u.name);
+        return `
+          <div class="filters">
+            <select style="width:80px"><option>包含</option><option>等于</option></select>
+            <input id="q" placeholder="请输入模板名称" value="${esc(state.q)}" />
+            <button class="ellipsis">...</button>
+            <select id="type"><option value="">请选择类型</option>${options(types, state.type)}</select>
+            <select id="status"><option value="">请选择状态</option>${options(["进行中", "已暂停"], state.status)}</select>
+            <span class="spacer"></span>
+            <button id="reset">重置</button>
+            <button class="primary" id="search">搜索</button>
+            <button id="advanced" aria-expanded="${state.extraOpen}" title="更多筛选">⌄</button>
+          </div>
+          <div id="extra-filters" ${state.extraOpen ? "" : "hidden"}>
+            <div class="extra-filter-row">
+              <select id="filter-site" aria-label="适用站点"><option value="">全部适用站点</option>${options(["US", "CA", "DE", "UK", "FR"], state.site)}</select>
+              <select id="filter-person-type" aria-label="人员维度">
+                <option value="creator" ${state.personType === "creator" ? "selected" : ""}>创建人</option>
+                <option value="modifier" ${state.personType === "modifier" ? "selected" : ""}>修改人</option>
+                <option value="admin" ${state.personType === "admin" ? "selected" : ""}>管理员</option>
+              </select>
+              <select id="filter-person" aria-label="人员筛选"><option value="">全部人员</option>${options(userNames, state.person)}</select>
+              <input type="date" aria-label="开始日期" />
+              <input type="date" aria-label="结束日期" />
+            </div>
+          </div>`;
+      }
+
+      function bindFilter() {
+        $("#search").onclick = () => {
+          state.q = $("#q").value;
+          state.type = $("#type").value;
+          state.status = $("#status").value;
+          state.site = $("#filter-site").value;
+          state.personType = $("#filter-person-type").value;
+          state.person = $("#filter-person").value;
+          listTemplates();
+        };
+        $("#reset").onclick = () => {
+          state.q = ""; state.type = ""; state.status = ""; state.site = ""; state.personType = "creator"; state.person = "";
+          listTemplates();
+        };
+        $("#q").onkeydown = e => { if (e.key === "Enter") $("#search").click(); };
+        $("#advanced").onclick = () => {
+          state.extraOpen = !state.extraOpen;
+          $("#extra-filters").hidden = !state.extraOpen;
+          $("#advanced").setAttribute("aria-expanded", String(state.extraOpen));
+        };
+      }
+
+      function renderAdminCell(admins) {
+        if (!admins || !admins.length) return '<span class="muted">—</span>';
+        return `<div class="admin-cell" title="${esc(admins.join("、"))}">${admins.map(a => `<span class="admin-chip ${a === currentUser ? "is-self" : ""}">${esc(a)}</span>`).join("")}</div>`;
+      }
+
+      function listTemplates() {
+        const rows = templates.filter(t => {
+          if (state.q && !t.name.toLowerCase().includes(state.q.toLowerCase())) return false;
+          if (state.type && t.type !== state.type) return false;
+          if (state.status && state.status !== (t.on ? "进行中" : "已暂停")) return false;
+          if (state.site && t.site !== state.site) return false;
+          if (state.person) {
+            if (state.personType === "creator" && t.creator !== state.person) return false;
+            if (state.personType === "modifier" && t.modifier !== state.person) return false;
+            if (state.personType === "admin" && !(t.admins || []).includes(state.person)) return false;
+          }
+          return true;
+        });
+
+        $("#body").innerHTML = filterUI() + `
+          <div class="actions">
+            <div class="menu-wrap">
+              <button class="primary" id="add">添加 ﹀</button>
+              ${state.menu ? `<div class="original-menu">${["分时预算", "分时竞价", ...types.slice(3), "预算优化"].map(t => `<button data-new="${t}">${t}</button>`).join("")}</div>` : ""}
+            </div>
+            <button id="logs">操作日志</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>状态</th><th>模板名称</th><th>类型</th><th>状态</th><th>有效时间</th><th>适用站点</th><th>已应用活动</th><th>管理员</th><th>创建人</th><th>创建时间</th><th>修改人</th><th>修改时间</th><th class="sticky">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(t => {
+                  const allowed = canOperateTemplate(t);
+                  const reason = getPermReason(t);
+                  const denyTitle = "无操作权限：仅创建人、修改人、模板管理员及其上级可操作";
+                  const permCls = allowed ? "" : "no-perm";
+                  const permAttr = allowed ? `title="当前权限来源：${esc(reason)}"` : `title="${denyTitle}" aria-disabled="true"`;
+                  const count = getAppliedCount(t.id);
+                  return `
+                    <tr>
+                      <td><button class="switch ${t.on ? "on" : ""} ${permCls}" data-toggle="${t.id}" ${permAttr} aria-label="${t.on ? "暂停" : "开启"}${esc(t.name)}"></button></td>
+                      <td style="color:var(--ink)">${esc(t.name)}</td>
+                      <td>${esc(t.type)}</td>
+                      <td>${t.on ? "进行中" : "已暂停"}</td>
+                      <td>—</td>
+                      <td>${esc(t.site)}</td>
+                      <td><button class="text" data-count="${t.id}">${count}</button></td>
+                      <td>${renderAdminCell(t.admins)}</td>
+                      <td>${esc(t.creator || "—")}</td>
+                      <td>${esc(t.createdAt)}</td>
+                      <td>${esc(t.modifier || "—")}</td>
+                      <td>${esc(t.updatedAt)}</td>
+                      <td class="sticky">
+                        <button class="text ${permCls}" data-edit="${t.id}" ${permAttr}>编辑</button>
+                        <button class="text ${permCls}" data-apply="${t.id}" ${permAttr}>应用</button>
+                        <button class="text" data-view="${t.id}">查看</button>
+                        <button class="text" data-copy="${t.id}">复制</button>
+                        <button class="text danger ${permCls}" data-delete="${t.id}" ${permAttr}>删除</button>
+                      </td>
+                    </tr>`;
+                }).join("") || '<tr><td colspan="13" class="empty">暂无数据</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+          <div class="footer">
+            <span>共 ${rows.length} 条（当前账号：${esc(currentUser)}）</span>
+            <span class="pagination">〈　<b>1</b>　〉　<select style="height:28px"><option>100条/页</option></select></span>
+          </div>`;
+
+        bindFilter();
+        $("#add").onclick = () => { state.menu = !state.menu; listTemplates(); };
+        $("#logs").onclick = showLogs;
+        document.querySelectorAll("[data-new]").forEach(b => b.onclick = () => openTemplate(b.dataset.new));
+        document.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => {
+          const t = getTemplateById(Number(b.dataset.edit));
+          if (!canOperateTemplate(t)) { denyTemplateAction(); return; }
+          openTemplate(null, t.id, false);
+        });
+        document.querySelectorAll("[data-view]").forEach(b => b.onclick = () => openTemplate(null, Number(b.dataset.view), true));
+        document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => openTemplate(null, Number(b.dataset.copy), false, true));
+        document.querySelectorAll("[data-apply]").forEach(b => b.onclick = () => {
+          const t = getTemplateById(Number(b.dataset.apply));
+          if (!canOperateTemplate(t)) { denyTemplateAction(); return; }
+          openApplication(t.id, false);
+        });
+        document.querySelectorAll("[data-count]").forEach(b => b.onclick = () => openApplication(Number(b.dataset.count), true));
+        document.querySelectorAll("[data-delete]").forEach(b => b.onclick = () => {
+          const t = getTemplateById(Number(b.dataset.delete));
+          if (!canOperateTemplate(t)) { denyTemplateAction(); return; }
+          confirmBox("提示", `确定删除模板「${t.name}」？（将同步移除已应用广告活动绑定）`, () => {
+            templates = templates.filter(x => x.id !== t.id);
+            campaigns.forEach(c => { c.items = c.items.filter(id => id !== t.id); });
+            operationLogs.unshift({ name: t.name, action: "删除", before: `类型：${t.type}；管理员：${formatAdmins(t.admins)}`, after: "已逻辑删除", time: nowStr(), operator: currentUser });
+            listTemplates();
+            showToast("删除成功（本地示例）");
+          });
+        });
+        document.querySelectorAll("[data-toggle]").forEach(b => b.onclick = () => {
+          const t = getTemplateById(Number(b.dataset.toggle));
+          if (!canOperateTemplate(t)) { denyTemplateAction(); return; }
+          confirmBox("提示", "确定" + (t.on ? "暂停" : "开启") + "此模板？", () => {
+            const prev = t.on ? "进行中" : "已暂停";
+            t.on = !t.on;
+            t.modifier = currentUser;
+            t.updatedAt = nowStr();
+            operationLogs.unshift({ name: t.name, action: "状态变更", before: "状态：" + prev, after: "状态：" + (t.on ? "进行中" : "已暂停"), time: t.updatedAt, operator: currentUser });
+            listTemplates();
+            showToast("操作成功（本地示例）");
+          });
+        });
+      }
+
+      // 模板设置页（新增/编辑/查看/复制）及管理员字段
+      function defaultBlock(type) {
+        return { action: (actions[type] || ["提高预算"])[0], mode: "按%", amount: "", limit: "", sync: true, range: "昨天", excludeOn: false, exclude: "3", scope: "MSKU", position: "搜索结果顶部（首页）", negative: "精准否定", destination: "搜索词所属的广告组", groups: [[{ metric: "点击量", op: ">=", value: "10.00" }, { metric: "广告订单量", op: "<=", value: "20.00" }]] };
+      }
+      function makeRule(type, sub) {
+        return { name: "", object: sub || ({ "商品优化": "商品", "广告活动优化": "广告活动", "广告位优化": "广告位", "搜索词优化": "搜索词-词", "投放优化": "投放-关键词" }[type] || "广告活动"), blocks: [defaultBlock(type)] };
+      }
+
+      function openTemplate(type, id, view = false, copy = false) {
+        const t = id ? getTemplateById(id) : null;
+        draft = {
+          id: copy ? null : t?.id,
+          type: type || t.type,
+          name: copy ? (t.name + "-复制") : (t?.name || ""),
+          site: t?.site || "",
+          notification: t?.notification || "不通知",
+          execution: t?.execution || "",
+          admins: copy ? [] : structuredClone(t?.admins || []),
+          frequency: t?.frequency || "每周",
+          week: t?.week || "周一",
+          dateMode: t?.dateMode || "任何日期",
+          excludeDate: false,
+          start: "",
+          end: "",
+          rules: t?.originalRules ? structuredClone(t.originalRules) : []
+        };
+        readOnly = view;
+        adminPickerOpen = false;
+        adminQuery = "";
+        state.menu = false;
+        page = "template";
+        if (t && !draft.rules.length) {
+          const r = makeRule(draft.type, t.sub);
+          r.name = t.name;
+          r.blocks[0].amount = "10";
+          if (draft.type === "商品优化") {
+            r.name = "库存不足-暂停";
+            r.blocks[0].action = "暂停";
+            r.blocks[0].groups = [[{ metric: "MSKU FBA可售", op: "<=", value: "3" }]];
+            const r2 = structuredClone(r);
+            r2.name = "库存恢复-开启";
+            r2.blocks[0].action = "开启";
+            r2.blocks[0].groups[0][0].op = ">=";
+            draft.rules = [r, r2];
+          } else {
+            draft.rules = [r];
+          }
+        }
+        templatePage();
+      }
+
+      function stepsHTML(current = 1) {
+        return `<div class="original-steps"><div class="step-item ${current === 1 ? "now" : ""}"><span>1</span><b>模板设置</b></div><i></i><div class="step-item ${current === 2 ? "now" : ""}"><span>2</span><b>应用对象</b></div></div>`;
+      }
+
+      function renderAdminFieldHTML() {
+        const selected = draft.admins || [];
+        if (readOnly) {
+          return `<div class="original-field"><label>管理员</label><div class="admin-box readonly">${selected.length ? selected.map(a => `<span class="admin-tag">${esc(a)}</span>`).join("") : '<span class="muted">—</span>'}</div><div class="field-hint">除创建人、修改人及其上级外，被设为管理员的成员也可对该模板执行编辑、启停、应用、删除及待确认任务确认。</div></div>`;
+        }
+        const q = adminQuery.trim().toLowerCase();
+        const filtered = users.filter(u => !q || u.name.toLowerCase().includes(q) || u.role.includes(q));
+        return `<div class="original-field"><label>管理员</label><div class="admin-picker" id="admin-picker"><div class="admin-box" id="admin-box">${selected.map(a => `<span class="admin-tag">${esc(a)}<button type="button" data-remove-admin="${esc(a)}" aria-label="移除管理员${esc(a)}">×</button></span>`).join("")}<input class="admin-search-input" id="admin-search" value="${esc(adminQuery)}" placeholder="${selected.length ? "继续搜索添加成员" : "请选择管理员（支持搜索，可多选）"}" autocomplete="off" /></div>${selected.length ? '<button type="button" class="admin-clear" id="admin-clear" title="清空管理员" aria-label="清空管理员">×</button>' : ""}${adminPickerOpen ? `<div class="admin-menu" id="admin-menu">${filtered.length ? filtered.map(u => {
+          const checked = selected.includes(u.name);
+          return `<button type="button" class="admin-menu-item ${checked ? "selected" : ""}" data-pick-admin="${esc(u.name)}"><input type="checkbox" ${checked ? "checked" : ""} tabindex="-1" /><span>${esc(u.name)}</span><span class="admin-menu-meta">${esc(u.role)}${u.manager ? " · 上级 " + esc(u.manager) : ""}</span></button>`;
+        }).join("") : '<div class="muted" style="padding:10px;text-align:center;font-size:12px">无匹配飞书成员</div>'}</div>` : ""}</div><div class="field-hint">选填。除创建人、修改人及其上级外，被设为管理员的成员也可对该模板执行编辑、启停、应用、删除及待确认任务确认。</div></div>`;
+      }
+
+      function refreshAdminField() {
+        const container = document.getElementById("admin-field-slot");
+        if (!container) return;
+        container.innerHTML = renderAdminFieldHTML();
+        bindAdminFieldEvents();
+      }
+
+      function bindAdminFieldEvents() {
+        if (readOnly) return;
+        const box = document.getElementById("admin-box");
+        const search = document.getElementById("admin-search");
+        if (!box || !search) return;
+        box.onclick = e => {
+          if (e.target.closest("[data-remove-admin]")) return;
+          adminPickerOpen = true;
+          refreshAdminField();
+          const nextSearch = document.getElementById("admin-search");
+          if (nextSearch) { nextSearch.focus(); nextSearch.setSelectionRange(nextSearch.value.length, nextSearch.value.length); }
+        };
+        search.onfocus = () => {
+          if (!adminPickerOpen) {
+            adminPickerOpen = true;
+            refreshAdminField();
+            const nextSearch = document.getElementById("admin-search");
+            if (nextSearch) { nextSearch.focus(); nextSearch.setSelectionRange(nextSearch.value.length, nextSearch.value.length); }
+          }
+        };
+        search.oninput = e => {
+          adminQuery = e.target.value;
+          adminPickerOpen = true;
+          refreshAdminField();
+          const nextSearch = document.getElementById("admin-search");
+          if (nextSearch) { nextSearch.focus(); nextSearch.setSelectionRange(nextSearch.value.length, nextSearch.value.length); }
+        };
+        document.querySelectorAll("[data-remove-admin]").forEach(btn => btn.onclick = e => {
+          e.stopPropagation();
+          const name = btn.dataset.removeAdmin;
+          draft.admins = (draft.admins || []).filter(x => x !== name);
+          refreshAdminField();
+        });
+        document.querySelectorAll("[data-pick-admin]").forEach(btn => btn.onclick = e => {
+          e.stopPropagation();
+          const name = btn.dataset.pickAdmin;
+          const list = draft.admins || (draft.admins = []);
+          const idx = list.indexOf(name);
+          if (idx >= 0) list.splice(idx, 1); else list.push(name);
+          refreshAdminField();
+        });
+        const clearBtn = document.getElementById("admin-clear");
+        if (clearBtn) clearBtn.onclick = e => {
+          e.stopPropagation();
+          draft.admins = [];
+          adminQuery = "";
+          refreshAdminField();
+        };
+      }
+
+      const pencilSvg = '<svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="m199 672.6 194 112 224-388-193.9-112-224 388.1zm-23.8 60.2L208 881.1l145-45.7zM455 229.2l194 112 56.7-98-194-112zM104.3 708.8l384-665 304.8 176-384 665h.1l-248.4 78.3zm384 254.3v-64h448v64z"/></svg>';
+      const trashSvg = '<svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="M160 256H96a32 32 0 0 1 0-64h256V96a32 32 0 0 1 32-32h256a32 32 0 0 1 32 32v96h256a32 32 0 1 1 0 64h-64v672a32 32 0 0 1-32 32H192a32 32 0 0 1-32-32zm448-64v-64H416v64zM224 896h576V256H224zm192-128a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32m192 0a32 32 0 0 1-32-32V416a32 32 0 0 1 64 0v320a32 32 0 0 1-32 32"/></svg>';
+
+      function humanNumber(v) { return v !== "" && Number.isFinite(Number(v)) ? String(Number(v)) : v; }
+      function blockDescription(b, object) {
+        if (draft.type === "商品优化") return "按" + b.scope + (b.action === "开启" ? "启用" : "暂停");
+        if (draft.type === "搜索词优化") return (object === "搜索词-ASIN" ? "" : b.negative + " ") + b.destination;
+        let text = "";
+        if (/提高|降低/.test(b.action)) {
+          text = (b.action.startsWith("提高") ? "提高 " : "降低 ") + humanNumber(b.amount) + (draft.type === "广告位优化" ? "" : b.mode === "按%" ? "%" : "");
+          if (b.limit !== "") text += " " + (b.action.startsWith("提高") ? "最高不超过 " : "最低不低于 ") + humanNumber(b.limit);
+          if (b.sync && draft.type !== "广告位优化") text += " 同步修改基准" + (draft.type === "广告活动优化" ? "预算" : "竞价");
+          if (draft.type === "广告位优化") text += " " + b.position;
+        }
+        return text;
+      }
+      function renderSavedRule(r, i) {
+        return `<article class="exact-rule"><div class="recall-header"><div class="recall-title"><span>${esc(r.name)}</span><span class="recall-target">执行对象：${esc(r.object)}</span></div>${!readOnly ? `<div class="recall-actions"><button data-rule-edit="${i}" aria-label="编辑规则${esc(r.name)}" title="编辑">${pencilSvg}</button><button data-rule-delete="${i}" aria-label="删除规则${esc(r.name)}" title="删除">${trashSvg}</button></div>` : ""}</div><div class="recall-body">${r.blocks.map(b => `<div class="recall-row"><div class="recall-summary"><div class="recall-name">${draft.type === "商品优化" ? esc(b.scope) : esc(b.action)}</div><div class="recall-description">${esc(blockDescription(b, r.object))}</div></div><div class="recall-range"><div>计算${b.range === "昨天" ? "1" : b.range.replace(/[^0-9]/g, "")}天数据</div><div class="recall-caption">${esc(b.range + (b.excludeOn ? "，排除近" + b.exclude + "天" : ""))}</div></div><span class="recall-or">或</span><div class="recall-conditions">${b.groups.map(g => `<div class="recall-condition">${g.map(c => esc(c.metric) + esc(c.op) + esc(humanNumber(c.value))).join(" 且 ")}</div>`).join("")}</div></div>`).join("")}</div></article>`;
+      }
+
+      function renderStandaloneTemplate() {
+        const existingSiteDisabled = Boolean(draft.id) && !readOnly;
+        rootMain.innerHTML = stepsHTML() + `
+          <section class="original-section">
+            <h3>基础信息</h3>
+            <div class="original-fields ${readOnly ? "readonly" : ""}">
+              <div class="original-field"><label class="req">自动化类型</label><select disabled><option>${esc(draft.type)}</option></select></div>
+              <div class="original-field"><label class="req">模板名称</label><input id="template-name" placeholder="请输入" value="${esc(draft.name)}" /></div>
+              <div class="original-field">
+                <label class="req">有效日期</label>
+                <div class="radio-line">
+                  <label><input type="radio" name="valid" value="任何日期" ${draft.dateMode === "任何日期" ? "checked" : ""} /> 任何日期</label>
+                  <label><input type="radio" name="valid" value="指定日期" ${draft.dateMode === "指定日期" ? "checked" : ""} /> 指定日期</label>
+                </div>
+                ${draft.dateMode === "指定日期" ? `<div class="date-line"><input type="date" id="start" value="${esc(draft.start)}" /> 至 <input type="date" id="end" value="${esc(draft.end)}" /></div>` : ""}
+                <label class="exclude-line"><input type="checkbox" id="exclude-date" ${draft.excludeDate ? "checked" : ""} /> 排除日期</label>
+              </div>
+              <div class="original-field"><label class="req">适用站点</label><select id="template-site" ${existingSiteDisabled ? "disabled" : ""}><option value="">请选择</option>${options(["US", "CA", "DE", "UK", "FR"], draft.site)}</select></div>
+              <div class="original-field"><label class="req">结果通知</label><select id="notification" style="width:194px">${options(["不通知", "有错误时通知", "执行完通知"], draft.notification)}</select>${draft.notification !== "不通知" ? `<select style="margin-top:10px"><option>请选择通知人</option>${options(users.map(u => u.name), currentUser)}</select>` : ""}</div>
+              <div class="original-field"><label>执行方式</label><select id="execution"><option value="">请选择</option>${options(["自动执行", "人工确认"], draft.execution)}</select></div>
+              <div id="admin-field-slot">${renderAdminFieldHTML()}</div>
+            </div>
+          </section>
+          <section class="original-section">
+            <h3>规则设置</h3>
+            <div class="saved-rules">${draft.rules.map(renderSavedRule).join("")}</div>
+            ${!readOnly ? '<button class="' + (draft.rules.length ? "recall-add" : "primary") + '" id="add-rule">' + (draft.rules.length ? "＋添加" : "添加 ﹀") + "</button>" : ""}
+            <div class="original-frequency">优化频率　<select id="frequency">${options(["每天", "每周", "每月"], draft.frequency)}</select>${draft.frequency !== "每天" ? `<select id="frequency-day">${options(draft.frequency === "每周" ? ["周一", "周二", "周三", "周四", "周五", "周六", "周日"] : Array.from({ length: 31 }, (_, i) => String(i + 1)), draft.week)}</select>` : ""}<span>固定站点时间03:30执行</span></div>
+            <div class="original-alert">说明：<br>1、当同一广告同时命中了多条不同执行操作的规则时，仅执行优先级最高的操作：“暂停”&gt;“添加到否定投放”&gt;“降低价格&gt;提高价格=广告位竞价”；<br>2、当同一广告命中2个及以上相同执行操作的规则时，仅执行调整幅度最大的那一条规则；<br>3、同一广告同时设置分时调价与自动规则调价时，勾选同步修改基准预算/竞价可作用于后续分时基准值。</div>
+          </section>
+          <div class="original-fixed-foot">
+            <button id="cancel-template">取消</button>
+            <div class="right">${!readOnly ? '<button id="save-only">保存暂不应用</button><button class="primary" id="save-apply">保存并应用</button>' : ""}</div>
+          </div>`;
+
+        $(".crumb").innerHTML = "效率工具 / 优化规则 <span>/ " + (readOnly ? "查看优化规则" : (draft.id ? "编辑优化规则" : "创建优化规则")) + "</span>";
+        $("#cancel-template").onclick = () => { draft = null; $(".crumb").innerHTML = "效率工具 <span>/ 自动化规则</span>"; render(); };
+        bindAdminFieldEvents();
+        if (readOnly) return;
+        $("#template-name").oninput = e => draft.name = e.target.value;
+        $("#template-site").onchange = e => draft.site = e.target.value;
+        $("#notification").onchange = e => { draft.notification = e.target.value; templatePage(); };
+        $("#execution").onchange = e => draft.execution = e.target.value;
+        document.querySelectorAll("[name=valid]").forEach(e => e.onchange = () => { draft.dateMode = e.value; templatePage(); });
+        $("#exclude-date").onchange = e => { draft.excludeDate = e.target.checked; templatePage(); };
+        if ($("#start")) $("#start").onchange = e => draft.start = e.target.value;
+        if ($("#end")) $("#end").onchange = e => draft.end = e.target.value;
+        $("#frequency").onchange = e => { draft.frequency = e.target.value; draft.week = draft.frequency === "每月" ? "1" : "周一"; templatePage(); };
+        if ($("#frequency-day")) $("#frequency-day").onchange = e => draft.week = e.target.value;
+        $("#add-rule").onclick = () => openRule();
+        document.querySelectorAll("[data-rule-edit]").forEach(b => b.onclick = () => openRule(Number(b.dataset.ruleEdit)));
+        document.querySelectorAll("[data-rule-delete]").forEach(b => b.onclick = () => confirmBox("提示", "确定删除此规则？", () => { draft.rules.splice(Number(b.dataset.ruleDelete), 1); templatePage(); }));
+        $("#save-only").onclick = () => saveTemplate(false);
+        $("#save-apply").onclick = () => saveTemplate(true);
+      }
+
+      let templatePage = function () {
+        renderStandaloneTemplate();
+        if (campaignView) mountCampaignOptimization([...rootMain.querySelectorAll(":scope > .original-section")]);
+      };
+
+      function objectOptions() {
+        return draft.type === "投放优化" ? ["投放-关键词", "投放-商品投放", "投放-受众", "投放-自动投放"]
+          : draft.type === "搜索词优化" ? ["搜索词-词", "搜索词-ASIN"]
+          : draft.type === "商品优化" ? ["商品"]
+          : draft.type === "广告位优化" ? ["广告位"]
+          : ["广告活动"];
+      }
+      function openRule(i = -1) {
+        ruleIndex = i;
+        ruleDraft = i >= 0 ? structuredClone(draft.rules[i]) : makeRule(draft.type, objectOptions()[0]);
+        drawRule();
+      }
+      function drawRule() {
+        const type = draft.type;
+        const metricsForType = type === "商品优化" ? [...productMetrics, ...metrics] : metrics;
+        $("#modal-root").innerHTML = `<div class="drawer-backdrop"><section class="rule-drawer" role="dialog" aria-modal="true" aria-label="新增规则"><header><span>${ruleIndex >= 0 ? "编辑" : "新增"}规则：${esc(ruleDraft.name || "未命名规则")}</span><button class="close" id="rule-close">×</button></header><div class="drawer-scroll"><div class="rule-basics"><div><label class="req">规则名称</label><input id="rule-name" placeholder="请输入规则名称" value="${esc(ruleDraft.name)}" /></div><div><label class="req">执行对象</label><select id="rule-object" ${objectOptions().length === 1 ? "disabled" : ""}>${options(objectOptions(), ruleDraft.object)}</select></div></div>${ruleDraft.blocks.map((b, i) => `<div class="original-block"><div class="block-heading"><b>规则${i + 1}</b><span class="spacer"></span><button class="text" data-copy-block="${i}" title="复制规则">▢</button><button class="text danger" data-remove-block="${i}" ${ruleDraft.blocks.length === 1 ? "disabled" : ""} title="删除规则">⌫</button></div><div class="block-body"><label>执行操作</label><div class="original-action">${type === "商品优化" ? `<select data-block="${i}" data-key="scope">${options(["MSKU", "SKC", "Style"], b.scope)}</select><span>执行</span>` : ""}<select data-action="${i}">${options(actions[type] || ["提高预算", "降低预算", "暂停"], b.action)}</select>${/提高|降低/.test(b.action) && type !== "广告位优化" ? `<select class="mode" data-block="${i}" data-key="mode">${options(["按%", "按金额"], b.mode)}</select><input type="number" data-block="${i}" data-key="amount" value="${esc(b.amount)}" placeholder="请输入" /><span>${b.mode === "按%" ? "%" : ""}</span><span>${b.action.startsWith("提高") ? "最高不超过" : "最低不低于"}</span><input type="number" data-block="${i}" data-key="limit" value="${esc(b.limit)}" placeholder="限制值" /><label class="sync"><input type="checkbox" data-sync="${i}" ${b.sync ? "checked" : ""} /> 同步修改基准${type === "广告活动优化" ? "预算" : "竞价"}</label>` : ""}${type === "广告位优化" ? `<select data-block="${i}" data-key="position">${options(["搜索结果顶部（首页）", "商品页面"], b.position)}</select><input type="number" data-block="${i}" data-key="amount" value="${esc(b.amount)}" placeholder="请输入" /><span>个百分点</span>` : ""}${type === "搜索词优化" ? `${ruleDraft.object !== "搜索词-ASIN" ? `<select data-block="${i}" data-key="negative">${options(["精准否定", "词组否定"], b.negative)}</select>` : ""}<span>否定到</span><select class="destination" data-block="${i}" data-key="destination">${options(["搜索词所属的广告组", "搜索词所属的广告活动的全部广告组", "指定广告组"], b.destination)}</select>${b.destination === "指定广告组" ? `<button data-target="${i}">选择广告组</button><span>${esc(b.target || "")}</span>` : ""}` : ""}</div><label class="req">数据范围</label><div class="original-range"><select data-block="${i}" data-key="range">${options(["昨天", "过去3天", "过去5天", "过去7天", "过去10天", "过去14天", "过去21天", "过去30天", "过去60天", "过去90天"], b.range)}</select><label><input type="checkbox" data-exclude="${i}" ${b.excludeOn ? "checked" : ""} /> 排除近</label><select class="exclude" data-block="${i}" data-key="exclude" ${b.excludeOn ? "" : "disabled"}><option value="">请选择</option>${options(["1", "2", "3", "5", "7"], b.excludeOn ? b.exclude : "")}</select><span>天</span></div><label>指标条件</label>${b.groups.map((g, j) => `${j ? '<div class="group-or">或</div>' : ""}<div class="original-condition-group"><div class="group-delete"><button class="text danger" data-remove-group="${i}:${j}" ${b.groups.length === 1 ? "disabled" : ""}>删除分组</button></div>${g.map((c, k) => `<div class="original-condition"><span class="and">${k ? "&" : ""}</span><select data-cond="${i}:${j}:${k}" data-key="metric">${options(metricsForType, c.metric)}</select><select class="operator" data-cond="${i}:${j}:${k}" data-key="op">${options([">=", "<=", ">", "<", "="], c.op)}</select><input type="number" data-cond="${i}:${j}:${k}" data-key="value" value="${esc(c.value)}" /><button class="text danger" data-remove-cond="${i}:${j}:${k}" ${g.length === 1 ? "disabled" : ""}>删除条件</button></div>`).join("")}<button class="add-condition" data-add-cond="${i}:${j}">新增条件</button></div>`).join("")}<button data-add-group="${i}" style="margin-top:12px">新增条件组</button></div></div>`).join("")}<button class="add-block" id="add-block">＋添加规则</button></div><footer><button id="rule-cancel">取消</button><span class="spacer"></span><button id="rule-clear">清空</button><button class="primary" id="rule-confirm">确定</button></footer></section></div>`;
+
+        $("#rule-close").onclick = $("#rule-cancel").onclick = () => $("#modal-root").innerHTML = "";
+        $("#rule-name").oninput = e => {
+          ruleDraft.name = e.target.value;
+          document.querySelector(".rule-drawer > header > span").textContent = (ruleIndex >= 0 ? "编辑" : "新增") + "规则：" + (ruleDraft.name || "未命名规则");
+        };
+        $("#rule-object").onchange = e => { ruleDraft.object = e.target.value; ruleDraft.blocks = [defaultBlock(type)]; drawRule(); };
+        document.querySelectorAll("[data-block]").forEach(e => e.onchange = () => { ruleDraft.blocks[+e.dataset.block][e.dataset.key] = e.value; if (["mode", "destination"].includes(e.dataset.key)) drawRule(); });
+        document.querySelectorAll("[data-action]").forEach(e => e.onchange = () => { ruleDraft.blocks[+e.dataset.action].action = e.value; drawRule(); });
+        document.querySelectorAll("[data-sync]").forEach(e => e.onchange = () => ruleDraft.blocks[+e.dataset.sync].sync = e.checked);
+        document.querySelectorAll("[data-exclude]").forEach(e => e.onchange = () => { ruleDraft.blocks[+e.dataset.exclude].excludeOn = e.checked; drawRule(); });
+        document.querySelectorAll("[data-cond]").forEach(e => e.onchange = () => { const [i, j, k] = e.dataset.cond.split(":"); ruleDraft.blocks[i].groups[j][k][e.dataset.key] = e.value; });
+        document.querySelectorAll("[data-copy-block]").forEach(e => e.onclick = () => { ruleDraft.blocks.push(structuredClone(ruleDraft.blocks[+e.dataset.copyBlock])); drawRule(); });
+        document.querySelectorAll("[data-remove-block]").forEach(e => e.onclick = () => { ruleDraft.blocks.splice(+e.dataset.removeBlock, 1); drawRule(); });
+        document.querySelectorAll("[data-add-group]").forEach(e => e.onclick = () => { ruleDraft.blocks[+e.dataset.addGroup].groups.push([{ metric: "点击量", op: ">=", value: "10.00" }]); drawRule(); });
+        document.querySelectorAll("[data-remove-group]").forEach(e => e.onclick = () => { const [i, j] = e.dataset.removeGroup.split(":"); ruleDraft.blocks[i].groups.splice(+j, 1); drawRule(); });
+        document.querySelectorAll("[data-add-cond]").forEach(e => e.onclick = () => { const [i, j] = e.dataset.addCond.split(":"); ruleDraft.blocks[i].groups[j].push({ metric: "点击量", op: ">=", value: "10.00" }); drawRule(); });
+        document.querySelectorAll("[data-remove-cond]").forEach(e => e.onclick = () => { const [i, j, k] = e.dataset.removeCond.split(":"); ruleDraft.blocks[i].groups[j].splice(+k, 1); drawRule(); });
+        document.querySelectorAll("[data-target]").forEach(e => e.onclick = () => { ruleDraft.blocks[+e.dataset.target].target = "演示店铺 / 演示广告组"; drawRule(); });
+        document.querySelectorAll("input[data-block], input[data-cond]").forEach(e => e.oninput = e.onchange);
+        $("#add-block").onclick = () => { ruleDraft.blocks.push(defaultBlock(type)); drawRule(); };
+        $("#rule-clear").onclick = () => { ruleDraft = makeRule(type, objectOptions()[0]); drawRule(); };
+        $("#rule-confirm").onclick = () => {
+          document.querySelectorAll("[data-block]").forEach(e => ruleDraft.blocks[+e.dataset.block][e.dataset.key] = e.value);
+          document.querySelectorAll("[data-cond]").forEach(e => { const [i, j, k] = e.dataset.cond.split(":"); ruleDraft.blocks[i].groups[j][k][e.dataset.key] = e.value; });
+          if (!ruleDraft.name.trim()) { showToast("规则名称未填写，请填写后再确定", "warn"); $("#rule-name").focus(); return; }
+          if (ruleDraft.blocks.some(b => (/提高|降低/.test(b.action) && (!b.amount || Number(b.amount) <= 0)) || b.groups.some(g => g.some(c => c.value === "")) || (b.excludeOn && !b.exclude) || (b.destination === "指定广告组" && !b.target))) {
+            showToast("有未填写完整的规则，请补充完整", "warn"); return;
+          }
+          if (ruleIndex < 0) draft.rules.push(structuredClone(ruleDraft));
+          else draft.rules[ruleIndex] = structuredClone(ruleDraft);
+          $("#modal-root").innerHTML = "";
+          templatePage();
+        };
+      }
+
+      function saveTemplate(apply) {
+        if (!draft.name.trim() || !draft.site || !draft.execution) { showToast("模板名称、适用站点、执行方式未填写，请完善", "warn"); return; }
+        if (!draft.rules.length) { showToast("请至少设置一个规则", "warn"); return; }
+        if (draft.dateMode === "指定日期" && (!draft.start || !draft.end)) { showToast("请填写完整有效日期", "warn"); return; }
+        if (templates.some(t => t.id !== draft.id && t.name === draft.name)) { showToast("模板名已存在，请进行修改", "warn"); return; }
+        let t = draft.id ? getTemplateById(draft.id) : null;
+        if (t && !canOperateTemplate(t)) { denyTemplateAction(); return; }
+        const now = nowStr();
+        const isNew = !t;
+        const prevSnapshot = t ? `类型：${t.type}；管理员：${formatAdmins(t.admins)}；规则数：${t.rules || 1}` : "—";
+        if (!t) {
+          t = { id: Date.now(), on: true, creator: currentUser, createdAt: now };
+          templates.unshift(t);
+        }
+        Object.assign(t, {
+          name: draft.name, type: draft.type, site: draft.site, execution: draft.execution,
+          notification: draft.notification, admins: structuredClone(draft.admins || []),
+          frequency: draft.frequency, week: draft.week, dateMode: draft.dateMode,
+          originalRules: structuredClone(draft.rules), rules: draft.rules.length,
+          modifier: currentUser, updatedAt: now, sub: draft.rules[0]?.object || ""
+        });
+        operationLogs.unshift({
+          name: t.name, action: isNew ? "新增" : "修改", before: prevSnapshot,
+          after: `类型：${t.type}；管理员：${formatAdmins(t.admins)}；规则数：${t.rules}`,
+          time: now, operator: currentUser
+        });
+
+        if (campaignView) {
+          const campaign = campaigns[campaignView.index];
+          const conflicts = getAllConflictTemplates(campaign, t);
+          if (conflicts.length) {
+            confirmBox("提示", `当前广告活动已应用「${conflicts.map(x => `${x.type}：${x.name}`).join("、")}」，确认后将替换为当前模板？`, () => saveCampaignBinding(t.id));
+          } else {
+            saveCampaignBinding(t.id);
+          }
+          return;
+        }
+
+        showToast("模板保存成功（本地示例）");
+        if (apply) {
+          rootMain.innerHTML = stepsHTML(2) + '<section class="original-section"><h3>应用对象</h3><button class="primary" id="choose-campaigns">选择广告活动</button></section>';
+          $("#choose-campaigns").onclick = () => openApplication(t.id, false);
+          openApplication(t.id, false);
+        } else {
+          draft = null;
+          render();
+        }
+      }
+
+      function dialog(title, body, foot, cls = "") {
+        const layer = document.createElement("div");
+        layer.className = "original-modal-layer";
+        layer.innerHTML = `<section class="original-modal ${cls}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><header><span>${esc(title)}</span><button class="close" data-close>×</button></header><div class="original-modal-body">${body}</div><footer>${foot}</footer></section>`;
+        $("#modal-root").appendChild(layer);
+        layer.querySelector("[data-close]").onclick = () => layer.remove();
+        return layer;
+      }
+      function confirmBox(title, text, fn) {
+        const d = dialog(title, `<p>${esc(text)}</p>`, '<button data-cancel>取消</button><button class="primary" data-confirm>确定</button>', "confirm-modal");
+        d.querySelector("[data-cancel]").onclick = () => d.remove();
+        d.querySelector("[data-confirm]").onclick = () => { d.remove(); fn(); };
+      }
+
+      // 升级后的弹窗1：「应用广告活动」（简洁线上风格 + 补齐互斥列）与弹窗2：「已存在同类模板确认」
+      function openApplication(id, view = false) {
+        const t = getTemplateById(id);
+        if (!t) return;
+        if (!view && !canOperateTemplate(t)) { denyTemplateAction(); return; }
+        applyState.open = true;
+        applyState.view = view;
+        applyState.templateId = id;
+        applyState.page = 1;
+        applyState.filters = { match: "contains", q: "", batchTerms: [], store: "", adType: "", style: "", portfolio: "", status: "", targetingType: "" };
+        applyState.selectedIds = campaigns.filter(c => c.items.includes(id)).map(c => c.id);
+        confirmState.open = false;
+        confirmState.decisions = {};
+        renderApplyModals();
+      }
+
+      function getFilteredCandidates() {
+        const tpl = getTemplateById(applyState.templateId);
+        const f = applyState.filters;
+        return campaigns.filter(c => {
+          const siteCode = c.site.split(" / ")[0];
+          if (tpl && siteCode !== tpl.site) return false;
+          if (f.batchTerms.length) {
+            const hit = f.batchTerms.some(term => f.match === "exact" ? c.name === term : c.name.toLowerCase().includes(term.toLowerCase()));
+            if (!hit) return false;
+          } else if (f.q) {
+            const qLower = f.q.toLowerCase();
+            const match = f.match === "exact" ? c.name.toLowerCase() === qLower : c.name.toLowerCase().includes(qLower);
+            if (!match) return false;
+          }
+          if (f.store && c.site !== f.store) return false;
+          if (f.adType && c.adType !== f.adType) return false;
+          if (f.style && c.style !== f.style) return false;
+          if (f.portfolio && c.portfolio !== f.portfolio) return false;
+          if (f.status && c.status !== f.status) return false;
+          if (f.targetingType && c.targetingType !== f.targetingType) return false;
+          return true;
+        });
+      }
+
+      function renderApplyModals() {
+        const root = $("#modal-root");
+        if (!applyState.open) { root.innerHTML = ""; return; }
+        const tpl = getTemplateById(applyState.templateId);
+        if (!tpl) { applyState.open = false; root.innerHTML = ""; return; }
+        const mutexGroup = getMutexGroup(tpl.type);
+        const candidates = getFilteredCandidates();
+        const total = candidates.length;
+        const totalPages = Math.max(1, Math.ceil(total / applyState.pageSize));
+        if (applyState.page > totalPages) applyState.page = totalPages;
+        const startIdx = (applyState.page - 1) * applyState.pageSize;
+        const pageRows = candidates.slice(startIdx, startIdx + applyState.pageSize);
+        const stagedCampaigns = applyState.selectedIds.map(id => campaigns.find(c => c.id === id)).filter(Boolean);
+
+        const siteMatches = campaigns.filter(c => c.site.split(" / ")[0] === tpl.site);
+        const uniqueStores = [...new Set(siteMatches.map(c => c.site))];
+        const uniqueStyles = [...new Set(siteMatches.map(c => c.style))];
+        const uniquePortfolios = [...new Set(siteMatches.map(c => c.portfolio))];
+
+        const selectableOnPage = pageRows.filter(c => !applyState.selectedIds.includes(c.id));
+        const allPageSelected = pageRows.length > 0 && selectableOnPage.length === 0;
+
+        root.innerHTML = `
+          <div class="apply-overlay" id="apply-overlay">
+            <section class="apply-dialog ${applyState.fullscreen ? "is-fullscreen" : ""}" role="dialog" aria-modal="true" aria-label="${applyState.view ? "应用广告活动明细" : "应用广告活动"}">
+              <header class="apply-dialog__header">
+                <h2 class="apply-dialog__title">${applyState.view ? "应用广告活动明细" : "应用广告活动"}</h2>
+                <div class="dialog-header-icons">
+                  <button type="button" class="icon-action-btn" id="apply-fullscreen" title="全屏切换" aria-label="全屏切换">⛶</button>
+                  <button type="button" class="icon-action-btn" id="apply-close" title="关闭此对话框" aria-label="关闭此对话框">×</button>
+                </div>
+              </header>
+
+              <div class="apply-dialog__body">
+                <div class="apply-split">
+                  <div class="apply-pane">
+                    <div class="apply-filter-grid">
+                      <div class="combined-query">
+                        <select id="f-match" aria-label="匹配方式">
+                          <option value="contains" ${applyState.filters.match === "contains" ? "selected" : ""}>包含</option>
+                          <option value="exact" ${applyState.filters.match === "exact" ? "selected" : ""}>等于</option>
+                        </select>
+                        <input id="f-q" placeholder="请输入广告活动名称" value="${esc(applyState.filters.q)}" />
+                        <button type="button" class="batch-btn" id="f-batch-btn" title="批量输入广告活动名称">...</button>
+                      </div>
+                      <select id="f-store" aria-label="店铺"><option value="">请选择店铺</option>${options(uniqueStores, applyState.filters.store)}</select>
+                      <select id="f-ad-type" aria-label="活动类型"><option value="">请选择活动类型</option>${options(["SP", "SD", "SB"], applyState.filters.adType)}</select>
+                      <select id="f-style" aria-label="Style"><option value="">Style</option>${options(uniqueStyles, applyState.filters.style)}</select>
+                      <select id="f-portfolio" aria-label="广告组合"><option value="">广告组合</option>${options(uniquePortfolios, applyState.filters.portfolio)}</select>
+                      <select id="f-status" aria-label="活动状态"><option value="">活动状态</option>${options(["开启", "暂停", "已归档"], applyState.filters.status)}</select>
+                      <select id="f-targeting" aria-label="投放类型"><option value="">投放类型</option>${options(["自动广告", "手动广告"], applyState.filters.targetingType)}</select>
+                      <div class="filter-actions-cell">
+                        <button type="button" class="primary" id="f-search-btn">查询</button>
+                        <button type="button" id="f-reset-btn">重置</button>
+                      </div>
+                    </div>
+
+                    <div class="vxe-wrap left-table-box">
+                      <table class="vxe-table">
+                        <thead>
+                          <tr>
+                            <th style="width:44px;text-align:center">
+                              <input type="checkbox" class="check" id="left-select-all" ${allPageSelected ? "checked" : ""} ${applyState.view || !selectableOnPage.length ? "disabled" : ""} aria-label="全选当前页" />
+                            </th>
+                            <th style="min-width:210px">广告活动</th>
+                            <th style="width:128px">店铺</th>
+                            <th style="width:76px">预算</th>
+                            <th style="min-width:190px" title="同类型规则互斥（绿点=进行中，灰点=已暂停）">${esc(mutexGroup.label)}</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          ${pageRows.map(c => {
+                            const isStaged = applyState.selectedIds.includes(c.id);
+                            return `
+                              <tr>
+                                <td style="text-align:center">
+                                  ${isStaged
+                                    ? '<span class="vxe-check-staged" title="已加入右侧已选列表"></span>'
+                                    : `<input type="checkbox" class="check" data-pick-campaign="${esc(c.id)}" ${applyState.view ? "disabled" : ""} aria-label="选择 ${esc(c.name)}" />`
+                                  }
+                                </td>
+                                <td>${renderCampaignNameCell(c)}</td>
+                                <td>${esc(c.site)}</td>
+                                <td>${esc(c.budget)}</td>
+                                <td>${renderMutexTemplateCell(c, tpl)}</td>
+                              </tr>`;
+                          }).join("") || '<tr><td colspan="5" class="empty">暂无数据</td></tr>'}
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="el-pagination">
+                      <span>共 ${total} 条</span>
+                      <div class="page-btns">
+                        <button type="button" class="page-num-btn" id="page-prev" ${applyState.page <= 1 ? "disabled" : ""}>‹</button>
+                        ${Array.from({ length: totalPages }, (_, i) => i + 1).map(p => `<button type="button" class="page-num-btn ${p === applyState.page ? "active" : ""}" data-page-num="${p}">${p}</button>`).join("")}
+                        <button type="button" class="page-num-btn" id="page-next" ${applyState.page >= totalPages ? "disabled" : ""}>›</button>
+                      </div>
+                      <select class="page-size-select" id="page-size-select" aria-label="每页条数">
+                        <option value="10" ${applyState.pageSize === 10 ? "selected" : ""}>10条/页</option>
+                        <option value="20" ${applyState.pageSize === 20 ? "selected" : ""}>20条/页</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="apply-pane">
+                    <div class="selected-header">
+                      <span class="selected-title">已选列表</span>
+                      <button type="button" class="text" id="remove-all-selected" ${applyState.view || !stagedCampaigns.length ? "disabled" : ""}>全部移除</button>
+                    </div>
+
+                    <div class="vxe-wrap right-table-box">
+                      <table class="vxe-table">
+                        <thead>
+                          <tr>
+                            <th style="min-width:210px">广告活动</th>
+                            <th style="width:128px">店铺</th>
+                            <th style="width:76px">预算</th>
+                            <th style="min-width:190px" title="同类型规则互斥（绿点=进行中，灰点=已暂停）">${esc(mutexGroup.label)}</th>
+                            <th class="sticky-col-right" style="width:72px;text-align:center">操作</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          ${stagedCampaigns.map(c => `
+                            <tr>
+                              <td>${renderCampaignNameCell(c)}</td>
+                              <td>${esc(c.site)}</td>
+                              <td>${esc(c.budget)}</td>
+                              <td>${renderMutexTemplateCell(c, tpl)}</td>
+                              <td class="sticky-col-right" style="text-align:center">
+                                <button type="button" class="text" data-unpick-campaign="${esc(c.id)}" ${applyState.view ? "disabled" : ""}>移除</button>
+                              </td>
+                            </tr>
+                          `).join("") || '<tr><td colspan="5" class="empty">暂无数据</td></tr>'}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="apply-dialog__footer">
+                ${applyState.view
+                  ? '<button type="button" class="primary" id="apply-cancel">关闭</button>'
+                  : '<button type="button" id="apply-cancel">取消</button><button type="button" class="primary" id="apply-confirm">确定</button>'
+                }
+              </footer>
+            </section>
+          </div>
+          ${confirmState.open ? renderSecondConfirmHTML(tpl, stagedCampaigns) : ""}
+        `;
+
+        bindApplyModalEvents(pageRows, stagedCampaigns, tpl);
+        if (confirmState.open) bindSecondConfirmEvents(tpl, stagedCampaigns);
+      }
+
+      function renderSecondConfirmHTML(tpl, stagedCampaigns) {
+        const mutexGroup = getMutexGroup(tpl.type);
+        const conflicts = [];
+        const cleans = [];
+        stagedCampaigns.forEach(c => {
+          const conflict = getConflictTemplate(c, tpl);
+          if (conflict) conflicts.push({ campaign: c, conflict });
+          else cleans.push(c);
+        });
+        conflicts.forEach(({ campaign }) => {
+          if (!confirmState.decisions[campaign.id]) confirmState.decisions[campaign.id] = "exclude";
+        });
+
+        return `
+          <div class="apply-overlay is-secondary" id="confirm-overlay">
+            <section class="apply-dialog is-confirm-modal" role="dialog" aria-modal="true" aria-label="已存在同类模板确认">
+              <header class="apply-dialog__header">
+                <h2 class="apply-dialog__title">已存在同类模板确认</h2>
+                <div class="dialog-header-icons">
+                  <button type="button" class="icon-action-btn" id="confirm-close" title="关闭" aria-label="关闭">×</button>
+                </div>
+              </header>
+              <div class="apply-dialog__body">
+                <div class="confirm-top-bar">
+                  <span>以下 ${conflicts.length} 个广告活动已存在「${esc(mutexGroup.label)}」模板，请选择排除或直接替换${cleans.length ? `（其余 ${cleans.length} 个无冲突活动将直接应用）` : ""}：</span>
+                  <span class="confirm-batch-links">
+                    <button type="button" class="text" id="batch-exclude-btn">全部排除</button>
+                    <span class="confirm-batch-sep">|</span>
+                    <button type="button" class="text" id="batch-replace-btn">全部替换</button>
+                  </span>
+                </div>
+
+                <div class="vxe-wrap" style="max-height:360px">
+                  <table class="vxe-table">
+                    <thead>
+                      <tr>
+                        <th style="min-width:210px">广告活动</th>
+                        <th style="width:128px">店铺</th>
+                        <th style="width:76px">预算</th>
+                        <th style="min-width:190px">${esc(mutexGroup.label)}</th>
+                        <th class="sticky-col-right" style="width:136px">处理方式</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${conflicts.map(({ campaign, conflict }) => {
+                        const choice = confirmState.decisions[campaign.id] || "exclude";
+                        const radioName = `decision-${campaign.id}`;
+                        return `
+                          <tr>
+                            <td>${renderCampaignNameCell(campaign)}</td>
+                            <td>${esc(campaign.site)}</td>
+                            <td>${esc(campaign.budget)}</td>
+                            <td>${renderDotTemplateCell(conflict)}</td>
+                            <td class="sticky-col-right">
+                              <div class="radio-choice-group">
+                                <label class="radio-choice"><input type="radio" name="${esc(radioName)}" value="exclude" ${choice === "exclude" ? "checked" : ""} data-decide="${esc(campaign.id)}" /><span>排除</span></label>
+                                <label class="radio-choice"><input type="radio" name="${esc(radioName)}" value="replace" ${choice === "replace" ? "checked" : ""} data-decide="${esc(campaign.id)}" /><span>替换</span></label>
+                              </div>
+                            </td>
+                          </tr>`;
+                      }).join("")}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <footer class="apply-dialog__footer">
+                <button type="button" id="confirm-back">取消</button>
+                <button type="button" class="primary" id="confirm-execute">确定</button>
+              </footer>
+            </section>
+          </div>`;
+      }
+
+      function bindApplyModalEvents(pageRows, stagedCampaigns, tpl) {
+        $("#apply-close").onclick = $("#apply-cancel").onclick = () => {
+          applyState.open = false;
+          confirmState.open = false;
+          renderApplyModals();
+        };
+        $("#apply-fullscreen").onclick = () => { applyState.fullscreen = !applyState.fullscreen; renderApplyModals(); };
+
+        const syncFiltersFromDOM = () => {
+          applyState.filters.match = $("#f-match").value;
+          applyState.filters.q = $("#f-q").value.trim();
+          applyState.filters.store = $("#f-store").value;
+          applyState.filters.adType = $("#f-ad-type").value;
+          applyState.filters.style = $("#f-style").value;
+          applyState.filters.portfolio = $("#f-portfolio").value;
+          applyState.filters.status = $("#f-status").value;
+          applyState.filters.targetingType = $("#f-targeting").value;
+          applyState.page = 1;
+        };
+        $("#f-search-btn").onclick = () => { syncFiltersFromDOM(); applyState.filters.batchTerms = []; renderApplyModals(); };
+        $("#f-q").onkeydown = e => { if (e.key === "Enter") { syncFiltersFromDOM(); applyState.filters.batchTerms = []; renderApplyModals(); } };
+        $("#f-reset-btn").onclick = () => {
+          applyState.filters = { match: "contains", q: "", batchTerms: [], store: "", adType: "", style: "", portfolio: "", status: "", targetingType: "" };
+          applyState.page = 1;
+          renderApplyModals();
+        };
+        $("#f-batch-btn").onclick = openBatchQueryModal;
+
+        if (!applyState.view) {
+          $$("[data-pick-campaign]").forEach(chk => chk.onchange = () => {
+            const id = chk.dataset.pickCampaign;
+            if (chk.checked && !applyState.selectedIds.includes(id)) applyState.selectedIds.push(id);
+            renderApplyModals();
+          });
+          $("#left-select-all").onchange = e => {
+            if (!e.target.checked) return;
+            pageRows.forEach(c => { if (!applyState.selectedIds.includes(c.id)) applyState.selectedIds.push(c.id); });
+            renderApplyModals();
+          };
+          $$("[data-unpick-campaign]").forEach(btn => btn.onclick = () => {
+            const id = btn.dataset.unpickCampaign;
+            applyState.selectedIds = applyState.selectedIds.filter(x => x !== id);
+            delete confirmState.decisions[id];
+            renderApplyModals();
+          });
+          $("#remove-all-selected").onclick = () => {
+            applyState.selectedIds = [];
+            confirmState.decisions = {};
+            renderApplyModals();
+          };
+        }
+
+        $$("[data-page-num]").forEach(btn => btn.onclick = () => { applyState.page = Number(btn.dataset.pageNum); renderApplyModals(); });
+        $("#page-prev").onclick = () => { if (applyState.page > 1) { applyState.page--; renderApplyModals(); } };
+        $("#page-next").onclick = () => { applyState.page++; renderApplyModals(); };
+        $("#page-size-select").onchange = e => { applyState.pageSize = Number(e.target.value); applyState.page = 1; renderApplyModals(); };
+
+        if ($("#apply-confirm")) {
+          $("#apply-confirm").onclick = () => {
+            const hadOriginalBound = campaigns.some(c => c.items.includes(tpl.id));
+            if (!stagedCampaigns.length && !hadOriginalBound) {
+              showToast("请至少选择一个广告活动", "warn");
+              return;
+            }
+            const conflicts = stagedCampaigns.filter(c => getConflictTemplate(c, tpl));
+            if (!conflicts.length) {
+              commitApplyChanges(tpl, stagedCampaigns, {});
+              return;
+            }
+            confirmState.decisions = {};
+            conflicts.forEach(c => { confirmState.decisions[c.id] = "exclude"; });
+            confirmState.open = true;
+            renderApplyModals();
+          };
+        }
+      }
+
+      function bindSecondConfirmEvents(tpl, stagedCampaigns) {
+        const closeSecond = () => { confirmState.open = false; renderApplyModals(); };
+        $("#confirm-close").onclick = $("#confirm-back").onclick = closeSecond;
+        $$("[data-decide]").forEach(radio => radio.onchange = () => { confirmState.decisions[radio.dataset.decide] = radio.value; });
+        $("#batch-exclude-btn").onclick = () => {
+          stagedCampaigns.forEach(c => { if (getConflictTemplate(c, tpl)) confirmState.decisions[c.id] = "exclude"; });
+          renderApplyModals();
+        };
+        $("#batch-replace-btn").onclick = () => {
+          stagedCampaigns.forEach(c => { if (getConflictTemplate(c, tpl)) confirmState.decisions[c.id] = "replace"; });
+          renderApplyModals();
+        };
+        $("#confirm-execute").onclick = () => {
+          const conflicts = stagedCampaigns.filter(c => getConflictTemplate(c, tpl));
+          const cleanCount = stagedCampaigns.length - conflicts.length;
+          const replaceCount = conflicts.filter(c => confirmState.decisions[c.id] === "replace").length;
+          const unboundCount = campaigns.filter(c => c.items.includes(tpl.id) && !applyState.selectedIds.includes(c.id)).length;
+          if (cleanCount + replaceCount + unboundCount === 0) {
+            showToast("当前全部活动均已排除，请至少将一项设为「替换」或返回调整", "warn");
+            return;
+          }
+          commitApplyChanges(tpl, stagedCampaigns, confirmState.decisions);
+        };
+      }
+
+      function commitApplyChanges(tpl, stagedCampaigns, decisions) {
+        const now = nowStr();
+        const mutexGroupKey = getMutexGroup(tpl.type).key;
+        let addedCount = 0, replacedCount = 0, excludedCount = 0, removedCount = 0;
+        const replaceNotes = [];
+
+        // 取消勾选解绑原有活动
+        campaigns.forEach(c => {
+          if (c.items.includes(tpl.id) && !applyState.selectedIds.includes(c.id)) {
+            c.items = c.items.filter(id => id !== tpl.id);
+            removedCount++;
+          }
+        });
+
+        stagedCampaigns.forEach(c => {
+          const conflicts = getAllConflictTemplates(c, tpl);
+          if (conflicts.length) {
+            const decision = decisions[c.id] || "exclude";
+            if (decision === "exclude") { excludedCount++; return; }
+            const conflictNames = conflicts.map(x => `${x.type}:${x.name}`).join("、");
+            c.items = c.items.filter(id => {
+              const boundTpl = getTemplateById(id);
+              return !boundTpl || getMutexGroup(boundTpl.type).key !== mutexGroupKey;
+            });
+            if (!c.items.includes(tpl.id)) c.items.push(tpl.id);
+            c.lastApplied = now;
+            replacedCount++;
+            replaceNotes.push(`${c.name}（替换 ${conflictNames}）`);
+          } else {
+            if (!c.items.includes(tpl.id)) {
+              c.items.push(tpl.id);
+              c.lastApplied = now;
+              addedCount++;
+            }
+          }
+        });
+
+        if (addedCount || replacedCount || removedCount) {
+          tpl.modifier = currentUser;
+          tpl.updatedAt = now;
+        }
+        operationLogs.unshift({
+          name: tpl.name,
+          action: replacedCount ? "应用并替换互斥模板" : "应用广告活动",
+          before: `类型：${tpl.type}`,
+          after: `新增 ${addedCount} 个，替换 ${replacedCount} 个，解绑 ${removedCount} 个，排除 ${excludedCount} 个${replaceNotes.length ? "；" + replaceNotes.slice(0, 2).join("；") : ""}`,
+          time: now,
+          operator: currentUser
+        });
+
+        applyState.open = false;
+        confirmState.open = false;
+        draft = null;
+        renderApplyModals();
+        render();
+
+        const parts = [];
+        if (addedCount) parts.push(`新增 ${addedCount} 个`);
+        if (replacedCount) parts.push(`替换 ${replacedCount} 个`);
+        if (removedCount) parts.push(`解绑 ${removedCount} 个`);
+        if (excludedCount) parts.push(`排除 ${excludedCount} 个`);
+        showToast(`操作成功：${parts.join("，") || "无变更"}`);
+      }
+
+      function openBatchQueryModal() {
+        const layer = document.createElement("div");
+        layer.className = "apply-overlay is-secondary";
+        layer.innerHTML = `<section class="apply-dialog is-batch-modal" role="dialog" aria-modal="true" aria-label="批量查询"><header class="apply-dialog__header"><h2 class="apply-dialog__title">批量查询</h2><button type="button" class="icon-action-btn" data-batch-close>×</button></header><div class="apply-dialog__body"><div style="margin-bottom:8px;color:var(--text);font-size:12px">每行输入一个广告活动名称</div><textarea id="batch-textarea" style="width:100%;height:140px;padding:8px 10px;border:1px solid var(--line-ctrl);border-radius:4px;resize:vertical">${esc(applyState.filters.batchTerms.join("\n"))}</textarea></div><footer class="apply-dialog__footer"><button type="button" data-batch-close>取消</button><button type="button" class="primary" id="batch-apply-btn">确定</button></footer></section>`;
+        document.body.appendChild(layer);
+        $$("[data-batch-close]", layer).forEach(b => b.onclick = () => layer.remove());
+        $("#batch-apply-btn", layer).onclick = () => {
+          const lines = $("#batch-textarea", layer).value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+          applyState.filters.batchTerms = lines;
+          applyState.filters.q = lines.join("，");
+          applyState.page = 1;
+          layer.remove();
+          renderApplyModals();
+        };
+      }
+
+      // 应用管理 Tab（使用简洁的 ● 模板名称 展示，覆盖全部 8 种类型）
+      function listApplications() {
+        const appTypes = ["分时预算", "预算优化", "分时竞价", "广告活动优化", "商品优化", "投放优化", "广告位优化", "搜索词优化"];
+        const campaignTemplates = c => c.items.map(getTemplateById).filter(Boolean);
+        const filterOptions = (label, values) => '<option value="">' + label + "</option>" + options([...new Set(values.filter(Boolean))]);
+        const siteLabel = c => c.site.replace(/\s*\/\s*/g, "/");
+        const logIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20H5V4h13v8M8 8h7M8 11h4M8 14h2"/><circle cx="16" cy="17" r="4"/><path d="M16 15v2l1.5 1"/></svg>';
+
+        $("#body").innerHTML = `
+          <div class="app-list-filters">
+            <div class="app-query-group">
+              <select id="campaign-field" aria-label="查询字段"><option value="campaign">广告活动</option><option value="template">模板名称</option></select>
+              <select id="campaign-match" aria-label="匹配方式"><option value="contains">包含</option><option value="exact">等于</option></select>
+              <input id="campaign-q" placeholder="请输入广告活动名称" />
+              <button id="campaign-batch" aria-label="批量查询">...</button>
+            </div>
+            <select id="campaign-store" aria-label="店铺">${filterOptions("请选择店铺", campaigns.map(siteLabel))}</select>
+            <select id="campaign-style" aria-label="Style">${filterOptions("请选择Style", campaigns.map(c => c.style))}</select>
+            <select id="campaign-portfolio" aria-label="广告组合">${filterOptions("请选择广告组合", campaigns.map(c => c.portfolio))}</select>
+            <div class="app-search-actions">
+              <button id="app-list-reset">重置</button>
+              <button id="app-list-search" class="primary">搜索</button>
+              <button id="app-more" aria-label="更多筛选" aria-expanded="false">⌄</button>
+            </div>
+          </div>
+          <div class="app-more-filters" id="app-more-filters" hidden>
+            <select id="campaign-type" aria-label="自动化类型">${filterOptions("请选择自动化类型", appTypes)}</select>
+          </div>
+          <div class="app-list-actions">
+            <button class="app-danger" id="remove-apps">移除</button>
+            <button id="app-logs">操作日志</button>
+          </div>
+          <div class="table-wrap app-list-wrap">
+            <table class="app-list-table">
+              <colgroup><col style="width:40px"><col style="width:140px"><col style="width:240px">${appTypes.map(() => '<col style="width:190px">').join("")}<col style="width:165px"><col style="width:82px"></colgroup>
+              <thead>
+                <tr>
+                  <th><input class="check" id="select-app-all" type="checkbox" aria-label="全选" /></th>
+                  <th>站点</th>
+                  <th>广告活动</th>
+                  ${appTypes.map(type => `<th>${esc(type)}</th>`).join("")}
+                  <th>最近应用时间</th>
+                  <th class="sticky">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${campaigns.map((c, i) => {
+                  const entries = campaignTemplates(c);
+                  const cleanName = c.name.replace(/^(SP|SB|SD) · /, "");
+                  const adCls = c.adType === "SB" ? "sb" : c.adType === "SD" ? "sd" : "";
+                  return `
+                    <tr data-campaign="${i}">
+                      <td><input class="check" type="checkbox" data-app-check="${i}" aria-label="选择${esc(cleanName)}" /></td>
+                      <td>${esc(siteLabel(c))}</td>
+                      <td>
+                        <div class="app-campaign-name">
+                          <span class="status-dot ${c.status === "开启" ? "enabled" : "paused"}"></span>
+                          <span class="app-ad-type ${adCls}">${esc(c.adType)}</span>
+                          <button type="button" class="text" data-campaign-detail="${i}" title="${esc(cleanName)}">${esc(cleanName)}</button>
+                        </div>
+                      </td>
+                      ${appTypes.map(type => {
+                        const hit = entries.find(t => t.type === type);
+                        if (!hit) return '<td><span style="color:#c0c4cc">-</span></td>';
+                        return `<td><button type="button" class="text" style="padding:0;color:var(--text)" data-app-edit="${hit.id}">${renderDotTemplateCell(hit)}</button></td>`;
+                      }).join("")}
+                      <td>${esc(c.lastApplied)}</td>
+                      <td class="sticky"><div class="app-row-actions"><button type="button" class="text" data-application-log="${i}" title="操作日志">${logIcon}</button><button type="button" class="text danger" data-application-remove="${i}" title="移除">${trashSvg}</button></div></td>
+                    </tr>`;
+                }).join("")}
+                <tr id="app-empty" hidden><td colspan="${appTypes.length + 5}" class="empty">暂无数据</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="footer" id="app-list-count">共 ${campaigns.length} 条</div>`;
+
+        function searchApplications() {
+          const values = $("#campaign-q").value.split(/[,，\n]+/).map(v => v.trim()).filter(Boolean);
+          const exact = $("#campaign-match").value === "exact";
+          const searchTemplate = $("#campaign-field").value === "template";
+          let visible = 0;
+          document.querySelectorAll("[data-campaign]").forEach(row => {
+            const c = campaigns[Number(row.dataset.campaign)];
+            const entries = campaignTemplates(c);
+            const names = searchTemplate ? entries.map(t => t.name) : [c.name, c.name.replace(/^(SP|SB|SD) · /, "")];
+            const matchName = !values.length || values.some(v => names.some(n => exact ? n === v : n.toLowerCase().includes(v.toLowerCase())));
+            const store = $("#campaign-store").value, style = $("#campaign-style").value, portfolio = $("#campaign-portfolio").value, type = $("#campaign-type").value;
+            row.hidden = !(matchName && (!store || siteLabel(c) === store) && (!style || c.style === style) && (!portfolio || c.portfolio === portfolio) && (!type || entries.some(t => t.type === type)));
+            row.querySelector("input").checked = false;
+            if (!row.hidden) visible++;
+          });
+          $("#select-app-all").checked = false;
+          $("#app-empty").hidden = visible > 0;
+          $("#app-list-count").textContent = "共 " + visible + " 条";
+        }
+
+        function removeApplications(rows) {
+          if (!rows.length) { showToast("请选择需要移除的应用对象", "warn"); return; }
+          const d = dialog("移除", `<div class="original-field"><label>自动化类型</label><select id="remove-type">${options(appTypes)}</select></div>`, '<button id="remove-cancel">取消</button><button class="primary" id="remove-confirm">确定</button>', "confirm-modal");
+          d.querySelector("#remove-cancel").onclick = () => d.remove();
+          d.querySelector("#remove-confirm").onclick = () => {
+            const type = d.querySelector("#remove-type").value;
+            confirmBox("提示", "确定移除选中活动的" + type + "模板？", () => {
+              rows.forEach(idx => {
+                const c = campaigns[idx];
+                c.items = c.items.filter(id => { const t = getTemplateById(id); return !t || t.type !== type; });
+              });
+              $("#modal-root").innerHTML = "";
+              listApplications();
+              showToast("移除成功（本地示例）");
+            });
+          };
+        }
+
+        $("#app-logs").onclick = showLogs;
+        document.querySelectorAll("[data-application-log]").forEach(b => b.onclick = showLogs);
+        document.querySelectorAll("[data-application-remove]").forEach(b => b.onclick = () => removeApplications([Number(b.dataset.applicationRemove)]));
+        document.querySelectorAll("[data-campaign-detail]").forEach(b => b.onclick = () => openCampaignOptimization(Number(b.dataset.campaignDetail)));
+        document.querySelectorAll("[data-app-edit]").forEach(b => b.onclick = () => openApplication(Number(b.dataset.appEdit), true));
+        $("#campaign-field").onchange = e => $("#campaign-q").placeholder = e.target.value === "template" ? "请输入模板名称" : "请输入广告活动名称";
+        $("#campaign-q").onkeydown = e => { if (e.key === "Enter") searchApplications(); };
+        $("#app-list-search").onclick = searchApplications;
+        $("#app-list-reset").onclick = listApplications;
+        $("#app-more").onclick = e => {
+          const f = $("#app-more-filters");
+          f.hidden = !f.hidden;
+          e.currentTarget.setAttribute("aria-expanded", String(!f.hidden));
+        };
+        $("#campaign-batch").onclick = () => {
+          const d = dialog("批量查询", '<textarea id="app-batch-values" rows="5" style="width:100%;padding:8px;border:1px solid var(--line-ctrl);border-radius:4px" placeholder="每行输入一个名称"></textarea>', '<button id="app-batch-cancel">取消</button><button class="primary" id="app-batch-apply">确定</button>', "confirm-modal");
+          d.querySelector("#app-batch-values").value = $("#campaign-q").value.split(/[,，]+/).join("\n");
+          d.querySelector("#app-batch-cancel").onclick = () => d.remove();
+          d.querySelector("#app-batch-apply").onclick = () => {
+            $("#campaign-q").value = d.querySelector("#app-batch-values").value.split(/\r?\n/).map(v => v.trim()).filter(Boolean).join("，");
+            d.remove();
+            searchApplications();
+          };
+        };
+        $("#select-app-all").onchange = e => document.querySelectorAll("[data-campaign]:not([hidden]) [data-app-check]").forEach(i => i.checked = e.target.checked);
+        $("#remove-apps").onclick = () => removeApplications([...document.querySelectorAll("[data-app-check]:checked")].map(i => Number(i.dataset.appCheck)));
+      }
+
+      // 待确认优化 Tab（含管理员列、负责人筛选、统一权限校验）
+      function listPending() {
+        const pendingRows = templates.filter(t => t.execution === "人工确认" && (!state.pendingOwner || t.creator === state.pendingOwner || t.modifier === state.pendingOwner || (t.admins || []).includes(state.pendingOwner)));
+        $("#body").innerHTML = `
+          <div class="filters">
+            <select><option>广告活动</option><option>模板名称</option></select>
+            <select style="width:80px"><option>包含</option></select>
+            <input placeholder="请输入广告活动名称" />
+            <select><option>状态</option><option>待确认</option></select>
+            <select id="pending-owner" aria-label="负责人或管理员"><option value="">全部负责人/管理员</option>${options(users.map(u => u.name), state.pendingOwner)}</select>
+            <input type="date" value="2026-11-20" />
+            <input type="date" value="2026-12-02" />
+            <button class="primary" id="pending-search">搜索</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th><input type="checkbox" class="check" /></th>
+                  <th>模板名</th><th>模板类型</th><th>状态</th><th>负责人</th><th>管理员</th><th>待确认执行数</th><th>已确认执行数</th><th>执行成功数</th><th>执行失败数</th><th>失效数</th><th>生成时间</th><th>有效时间</th><th class="sticky">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${pendingRows.map((t, i) => {
+                  const allowed = canConfirmPending(t);
+                  const noPermTip = `仅创建人/修改人/模板管理员及其上级可确认，模板名：${t.name}，无确认权限`;
+                  return `
+                    <tr>
+                      <td><input class="check" type="checkbox" ${allowed ? "" : `disabled title="${esc(noPermTip)}"`} /></td>
+                      <td>${esc(t.name)}</td>
+                      <td>${esc(t.type)}</td>
+                      <td>待确认</td>
+                      <td>${esc(t.creator)}</td>
+                      <td>${renderAdminCell(t.admins)}</td>
+                      <td>${[18, 12, 7, 5][i] || 6}</td>
+                      <td>0</td><td>0</td><td>0</td><td>0</td>
+                      <td>2026-12-02 03:30:12</td><td>2026-12-02 03:30:00</td>
+                      <td class="sticky">
+                        <button class="text ${allowed ? "" : "no-perm"}" data-confirm-task="${t.id}" ${allowed ? "" : `title="${esc(noPermTip)}"`}>确认</button>
+                        <button class="text" data-task-detail="${t.id}">明细</button>
+                      </td>
+                    </tr>`;
+                }).join("") || '<tr><td colspan="14" class="empty">暂无待确认任务</td></tr>'}
+              </tbody>
+            </table>
+          </div>`;
+
+        $("#pending-search").onclick = () => { state.pendingOwner = $("#pending-owner").value; listPending(); };
+        document.querySelectorAll("[data-confirm-task]").forEach(b => b.onclick = () => {
+          const t = getTemplateById(Number(b.dataset.confirmTask));
+          if (!canConfirmPending(t)) {
+            showToast(`仅创建人/修改人/模板管理员及其上级可确认，模板名：${t.name}，无确认权限`, "warn");
+            return;
+          }
+          confirmBox("提示", "确定确认执行？", () => showToast("确认成功，提交到Amazon的执行结果请稍后查看（本地示例）"));
+        });
+        document.querySelectorAll("[data-task-detail]").forEach(b => b.onclick = () => {
+          const t = getTemplateById(Number(b.dataset.taskDetail));
+          const allowed = canConfirmPending(t);
+          const d = dialog("明细（" + t.name + "）", `<div class="field-hint" style="margin:0 0 10px">负责人：${esc(t.creator)} ｜ 修改人：${esc(t.modifier)} ｜ 管理员：${esc(formatAdmins(t.admins))} ｜ 当前账号权限：${allowed ? "可确认" : "仅查看"}</div><div class="table-wrap"><table><thead><tr><th>具体执行对象</th><th>执行操作</th><th>数据范围</th><th>条件</th><th>执行前</th><th>执行后</th><th>执行状态</th></tr></thead><tbody><tr><td>演示对象</td><td>${esc((actions[t.type] || ["调整"])[0])}</td><td>过去7天</td><td>点击量&gt;=10</td><td>启用</td><td>待执行</td><td>待确认</td></tr></tbody></table></div>`, `<button class="${allowed ? "primary" : "no-perm"}" id="detail-confirm">确认执行</button><button data-done>关闭</button>`);
+          d.querySelector("[data-done]").onclick = () => d.remove();
+          d.querySelector("#detail-confirm").onclick = () => {
+            if (!allowed) { showToast(`仅创建人/修改人/模板管理员及其上级可确认，模板名：${t.name}，无确认权限`, "warn"); return; }
+            d.remove();
+            confirmBox("提示", "确定确认执行？", () => showToast("确认成功，提交到Amazon的执行结果请稍后查看（本地示例）"));
+          };
+        });
+      }
+
+      function showLogs() {
+        const renderRows = (name, op) => operationLogs.filter(l => (!name || l.name.includes(name)) && (!op || l.operator === op)).map(l => `<tr><td>${esc(l.name)}</td><td>${esc(l.action)}</td><td class="log-diff">${esc(l.before)}</td><td class="log-diff">${esc(l.after)}</td><td>${esc(l.time)}</td><td>${esc(l.operator)}</td></tr>`).join("") || '<tr><td colspan="6" class="empty">暂无操作日志</td></tr>';
+        const d = dialog("操作日志", `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px"><input id="log-name" style="width:210px" placeholder="请输入模板名称" /><select id="log-op" style="width:150px"><option value="">全部操作人</option>${options(users.map(u => u.name), "")}</select><button class="primary" id="log-search">搜索</button></div><div class="log-table-wrap"><table><thead><tr><th>名称</th><th>操作类型</th><th>操作前</th><th>操作后</th><th>操作时间</th><th>操作人</th></tr></thead><tbody id="log-tbody">${renderRows("", "")}</tbody></table></div>`, '<button data-done>关闭</button>');
+        d.querySelector("[data-done]").onclick = () => d.remove();
+        d.querySelector("#log-search").onclick = () => {
+          const name = d.querySelector("#log-name").value.trim();
+          const op = d.querySelector("#log-op").value;
+          d.querySelector("#log-tbody").innerHTML = renderRows(name, op);
+        };
+      }
+
+      // 广告活动详情 → 自动优化（同步支持管理员过滤与同规则互斥替换）
+      const campaignOptimizationTypes = ["分时预算", "预算优化", "分时竞价", ...types.slice(3)];
+      function openCampaignOptimization(index) {
+        if (!campaigns[index]) return;
+        campaignView = { index, type: "分时预算", mode: "existing", templateId: null };
+        selectCampaignOptimizationType(campaignView.type);
+        window.scrollTo(0, 0);
+      }
+      function appliedCampaignTemplate(type) {
+        const campaign = campaigns[campaignView.index];
+        return templates.find(t => campaign.items.includes(t.id) && t.type === type);
+      }
+      function appliedMutexTemplates(type) {
+        const campaign = campaigns[campaignView.index];
+        const key = getMutexGroup(type).key;
+        return campaign.items.map(getTemplateById).filter(t => t && getMutexGroup(t.type).key === key);
+      }
+      function selectCampaignOptimizationType(type) {
+        campaignView.type = type;
+        campaignView.mode = "existing";
+        campaignView.templateId = appliedCampaignTemplate(type)?.id ?? null;
+        renderCampaignTemplate();
+      }
+      function renderCampaignTemplate() {
+        const { type, mode, templateId, index } = campaignView;
+        if (mode === "existing" && templateId !== null) { openTemplate(null, templateId, true); return; }
+        if (mode === "new") { openTemplate(type); draft.site = campaigns[index].site.split(" / ")[0]; templatePage(); return; }
+        draft = null;
+        mountCampaignOptimization([]);
+      }
+      function mountCampaignOptimization(formSections) {
+        const { index, type, mode, templateId } = campaignView;
+        const campaign = campaigns[index];
+        const site = campaign.site.split(" / ")[0];
+        const eligible = templates.filter(t => t.type === type && (t.site === site || t.id === templateId) && (canOperateTemplate(t) || t.id === templateId));
+        const applied = appliedCampaignTemplate(type);
+        const mutexBound = appliedMutexTemplates(type);
+        $(".crumb").innerHTML = "广告管理 <span>/ 广告活动详情</span>";
+        rootMain.innerHTML = `
+          <section class="campaign-overview">
+            <div class="campaign-name"><span class="app-ad-type">${esc(campaign.adType)}</span>${esc(campaign.name.replace(/^(SP|SB|SD) · /, ""))}</div>
+            <div class="campaign-facts"><span>状态：${esc(campaign.status)}</span><span>预算：${esc(campaign.budget)}/日</span><span>投放方式：${esc(campaign.targetingType)}</span></div>
+          </section>
+          <section class="campaign-detail">
+            <div class="campaign-tabs"><span>广告组</span><span>竞价调整</span><span>商品&amp;广告</span><span>投放</span><span>否定投放</span><span>用户搜索词</span><span class="current">自动优化</span><span>操作日志</span></div>
+            <div class="campaign-optimization">
+              <nav class="campaign-type-menu" aria-label="自动优化类型">
+                ${campaignOptimizationTypes.map((item, i) => `<button type="button" data-optimization-type="${i}" class="${item === type ? "selected" : ""}"><i class="${appliedCampaignTemplate(item) ? "applied" : ""}"></i>${esc(item)}</button>`).join("")}
+              </nav>
+              <div class="campaign-type-content">
+                <div class="campaign-type-heading"><h2>${esc(type)}</h2>${applied ? `<button id="campaign-remove-template" type="button" class="campaign-remove" title="移除模板">${trashSvg}</button>` : ""}</div>
+                <section class="campaign-template-select">
+                  <h3>选择模板</h3>
+                  <div class="campaign-template-modes">
+                    <label><input type="radio" name="campaign-template-mode" value="new" ${mode === "new" ? "checked" : ""} /> 新建模板</label>
+                    <label><input type="radio" name="campaign-template-mode" value="existing" ${mode === "existing" ? "checked" : ""} /> 使用已有模板</label>
+                  </div>
+                  <div class="campaign-template-actions">
+                    ${mode === "existing" ? `<select id="campaign-template"><option value="">请选择</option>${eligible.map(t => `<option value="${t.id}" ${t.id === templateId ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select>` : ""}
+                    <button class="primary" id="campaign-save" ${mode === "existing" && templateId === null ? "disabled" : ""}>保存</button>
+                  </div>
+                  ${mode === "existing" ? `<div class="field-hint">仅显示当前账号（${esc(currentUser)}）有操作权限的模板（创建人/修改人/管理员及其上级）。</div>` : ""}
+                </section>
+                <div id="campaign-template-form"></div>
+              </div>
+            </div>
+          </section>`;
+        $("#campaign-template-form").append(...formSections);
+        document.querySelectorAll("[data-optimization-type]").forEach(b => b.onclick = () => selectCampaignOptimizationType(campaignOptimizationTypes[Number(b.dataset.optimizationType)]));
+        document.querySelectorAll('[name="campaign-template-mode"]').forEach(r => r.onchange = () => {
+          campaignView.mode = r.value;
+          campaignView.templateId = appliedCampaignTemplate(type)?.id ?? null;
+          renderCampaignTemplate();
+        });
+        if ($("#campaign-template")) {
+          $("#campaign-template").onchange = e => {
+            campaignView.templateId = e.target.value ? Number(e.target.value) : null;
+            renderCampaignTemplate();
+          };
+        }
+        $("#campaign-save").onclick = () => {
+          if (mode === "new") { saveTemplate(false); return; }
+          const otherConflicts = mutexBound.filter(t => t.id !== templateId);
+          if (otherConflicts.length) {
+            confirmBox("已存在同类模板确认", `当前广告活动已应用「${otherConflicts.map(x => `${x.type}：${x.name}`).join("、")}」，确认后将替换为当前模板？`, () => saveCampaignBinding(templateId));
+          } else {
+            saveCampaignBinding(templateId);
+          }
+        };
+        if ($("#campaign-remove-template")) {
+          $("#campaign-remove-template").onclick = () => confirmBox("提示", "确认移除当前类型的模板？", () => saveCampaignBinding(null));
+        }
+      }
+      function saveCampaignBinding(templateId) {
+        const campaign = campaigns[campaignView.index];
+        const type = campaignView.type;
+        const mutexKey = getMutexGroup(type).key;
+        const template = templates.find(item => item.id === templateId && item.type === type);
+        if (template) {
+          const prevMutex = appliedMutexTemplates(type);
+          campaign.items = campaign.items.filter(id => {
+            const bound = getTemplateById(id);
+            return !bound || getMutexGroup(bound.type).key !== mutexKey;
+          });
+          campaign.items.push(template.id);
+          campaign.lastApplied = nowStr();
+          operationLogs.unshift({
+            name: template.name, action: prevMutex.length ? "详情替换互斥模板" : "详情应用模板",
+            before: prevMutex.length ? prevMutex.map(x => `${x.type}:${x.name}`).join("、") : "无",
+            after: `${campaign.name} → ${template.name}`, time: campaign.lastApplied, operator: currentUser
+          });
+        } else {
+          campaign.items = campaign.items.filter(id => !templates.some(item => item.id === id && item.type === type));
+        }
+        selectCampaignOptimizationType(type);
+        showToast(template ? "保存成功（本地示例）" : "移除成功（本地示例）");
+      }
+
+      // 侧栏、顶栏与账号切换
+      let navCollapsed = true;
+      const navGroups = [
+        { name: "首页", icon: "icon-home-menu", href: "#" },
+        { name: "广告管理", icon: "icon-ads-menu", children: [["全部广告", "#"], ["AI通知", "#"]] },
+        { name: "效率工具", icon: "icon-ads-automation-active", open: true, children: [["自动化规则", "#"], ["风控配置", "#"], ["一键回溯", "#"]] },
+        { name: "数据中心", icon: "icon-ads-data-center", children: [["广告分析", "#"], ["下载中心", "#"], ["自定义报告", "#"]] },
+        { name: "关键词", icon: "icon-keywords-menu", children: [["关键词资产", "#"]] }
+      ];
+      function navIcon(id) { return `<svg class="nav-svg" aria-hidden="true"><use href="#${id}"></use></svg>`; }
+      function renderSidebar() {
+        document.body.classList.toggle("nav-open", !navCollapsed);
+        document.querySelector("aside").innerHTML = `<div class="menu-search"><span>⌕</span><input placeholder="请输入菜单名称" aria-label="请输入菜单名称" /></div><nav class="actual-sidebar">${navGroups.map((g, i) => `<div class="nav-group ${g.open ? "is-open" : ""} ${g.name === "效率工具" ? "current-group" : ""}" data-nav-group="${i}"><button class="nav-parent" data-nav-parent="${i}" title="${g.name}">${navIcon(g.icon)}<span>${g.name}</span>${g.children ? '<i class="nav-chevron">⌄</i>' : ""}</button>${g.children ? `<div class="nav-children">${g.children.map(([name]) => `<a ${name === "自动化规则" ? 'class="current"' : ""} href="#">${name}</a>`).join("")}</div>` : ""}</div>`).join("")}</nav>`;
+        document.querySelectorAll("[data-nav-parent]").forEach(b => b.onclick = () => {
+          const g = navGroups[+b.dataset.navParent];
+          if (navCollapsed && g.name === "效率工具") { draft = null; render(); return; }
+          if (!navCollapsed && g.children) { g.open = !g.open; renderSidebar(); }
+        });
+        document.querySelector(".menu-search input").oninput = e => document.querySelectorAll("[data-nav-group]").forEach(el => {
+          const g = navGroups[+el.dataset.navGroup];
+          el.hidden = !!e.target.value && !JSON.stringify(g).includes(e.target.value);
+        });
+        document.querySelector(".nav-children a.current").onclick = e => { e.preventDefault(); draft = null; render(); };
+      }
+
+      function renderUserDropdown() {
+        const dd = $("#user-dropdown");
+        if (!dd) return;
+        dd.innerHTML = `<div class="user-dropdown-head">切换演示账号（验证权限与管理员）</div>${users.map(u => `<button type="button" class="user-option ${u.name === currentUser ? "active" : ""}" data-switch-user="${esc(u.name)}"><span>${esc(u.name)}</span><small>${esc(u.role)}${u.manager ? " · 上级 " + esc(u.manager) : " · 顶级"}</small></button>`).join("")}`;
+        dd.querySelectorAll("[data-switch-user]").forEach(btn => btn.onclick = () => {
+          currentUser = btn.dataset.switchUser;
+          userMenuOpen = false;
+          dd.hidden = true;
+          $("#user-avatar-letter").textContent = currentUser[0];
+          $("#user-name-label").textContent = currentUser + " ▾";
+          if (campaignView) renderCampaignTemplate();
+          else if (page === "template" && draft) templatePage();
+          else render();
+          showToast("已切换演示账号：" + currentUser, "info");
+        });
+      }
+
+      function installChrome() {
+        const header = document.querySelector(".top");
+        header.innerHTML = `<a class="real-brand" href="#"><img src="${logoData}" alt="ADS" /><b>ADS</b></a><div class="actual-header"><button class="hamburger" id="sidebar-toggle" aria-label="展开收起侧边栏"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18M7 9l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="crumb">效率工具 <span>/ 自动化规则</span></div><span class="spacer"></span><button class="fullscreen" id="fullscreen" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><div class="user-switch-wrap"><button class="user-menu" id="user-menu" title="点击切换演示账号"><span class="user-avatar" id="user-avatar-letter">D</span><span id="user-name-label">Dylan.Shi ▾</span></button><div class="user-dropdown" id="user-dropdown" hidden></div></div></div>`;
+        renderUserDropdown();
+        $("#user-menu").onclick = e => { e.stopPropagation(); userMenuOpen = !userMenuOpen; renderUserDropdown(); $("#user-dropdown").hidden = !userMenuOpen; };
+        $("#sidebar-toggle").onclick = () => { navCollapsed = !navCollapsed; renderSidebar(); };
+        $("#fullscreen").onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); };
+        header.querySelector(".real-brand").onclick = e => e.preventDefault();
+        renderSidebar();
+      }
+
+      document.addEventListener("keydown", e => {
+        if (e.key !== "Escape") return;
+        const batchOverlays = $$("body > .apply-overlay");
+        if (batchOverlays.length) { batchOverlays[batchOverlays.length - 1].remove(); return; }
+        if (confirmState.open) { confirmState.open = false; renderApplyModals(); return; }
+        if (applyState.open) { applyState.open = false; renderApplyModals(); return; }
+        $("#modal-root").innerHTML = "";
+        userMenuOpen = false;
+        const dd = $("#user-dropdown");
+        if (dd) dd.hidden = true;
+        if (adminPickerOpen) { adminPickerOpen = false; refreshAdminField(); }
+      });
+      document.addEventListener("click", e => {
+        if (adminPickerOpen && !e.target.closest("#admin-picker")) { adminPickerOpen = false; refreshAdminField(); }
+        if (userMenuOpen && !e.target.closest(".user-switch-wrap")) { userMenuOpen = false; const dd = $("#user-dropdown"); if (dd) dd.hidden = true; }
+      });
+
+      installChrome();
+      render();
+    })();
+  </script>
+</body>
+</html>
