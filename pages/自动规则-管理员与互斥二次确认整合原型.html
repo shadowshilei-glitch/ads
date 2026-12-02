@@ -566,6 +566,203 @@
     @media (max-width: 600px) {
       .apply-filter-grid, .detail-filter-grid { grid-template-columns: 1fr; }
     }
+
+    /* 结果通知人与管理员同款折叠标签多选、分时规则设置、出单分析与模型弹窗（均使用 dp- / oa- 作用域前缀） */
+    .dp-notify-row { display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; }
+    .dp-notify-select { width: 194px; height: 32px; flex-shrink: 0; }
+    .dp-notify-row .admin-picker { flex: 1; min-width: 220px; }
+    .dp-block + .dp-block { margin-top: 18px; }
+    .dp-label { margin-bottom: 8px; font-size: 13px; color: var(--text); }
+    .dp-inline-options { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; min-height: 32px; }
+    .dp-option { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text); cursor: pointer; }
+    .dp-option input[type="radio"] { height: 14px; width: 14px; accent-color: var(--blue); }
+    .dp-option:has(input:checked) { color: var(--blue); }
+    .dp-help { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; background: #747b85; color: #fff; font-size: 10px; font-style: normal; line-height: 1; }
+    .dp-compact-select { width: 130px; height: 32px; }
+    .dp-num-wrap { display: inline-flex; align-items: center; gap: 4px; }
+    .dp-num-wrap input { width: 92px; height: 32px; }
+    .dp-num-unit { font-size: 12px; color: var(--muted); }
+    .dp-rule-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0 12px; flex-wrap: wrap; }
+    .dp-segment { display: inline-flex; overflow: hidden; border: 1px solid var(--line-ctrl); border-radius: 4px; background: #fff; }
+    .dp-segment button { height: 32px; padding: 0 16px; border: 0; border-radius: 0; background: #fff; color: var(--text); font-size: 13px; }
+    .dp-segment button + button { border-left: 1px solid var(--line-ctrl); }
+    .dp-segment button.active { background: var(--blue); color: #fff; }
+    .dp-model-btn { height: 32px; padding: 0 14px; border: 1px solid #b3d8ff; background: var(--blue-soft); color: var(--blue); font-weight: 500; border-radius: 4px; font-size: 13px; }
+    .dp-model-btn:hover { background: #dceeff; border-color: #8cc5ff; }
+    .dp-calendar-wrap { overflow-x: auto; border: 1px solid var(--line-light); border-radius: 4px; background: #fff; }
+    .dp-calendar-table { width: 100%; min-width: 1320px; table-layout: fixed; border-collapse: collapse; }
+    .dp-calendar-table th, .dp-calendar-table td {
+      min-width: 48px; height: 38px; padding: 0 3px; border-right: 1px solid var(--line-light); border-bottom: 1px solid var(--line-light);
+      text-align: center; background: #fff; font-size: 12px; color: var(--text);
+    }
+    .dp-calendar-table th:first-child, .dp-calendar-table td:first-child {
+      position: sticky; left: 0; z-index: 2; width: 88px; min-width: 88px; background: #fafbfc; font-weight: 500; color: var(--ink);
+    }
+    .dp-calendar-table thead th { background: #fafbfc; color: var(--ink); font-weight: 600; height: 34px; }
+    .dp-calendar-table .dp-group-head { height: 36px; font-size: 12px; }
+    .dp-calendar-table td.raise { color: #55b72d; background: #f0f9eb; }
+    .dp-calendar-table td.raise.first { border-left: 2px solid #67c23a; }
+    .dp-calendar-table td.raise.last { border-right: 2px solid #67c23a; }
+    .dp-calendar-table td.reduce { color: #f56c6c; background: #fef0f0; }
+    .dp-calendar-table td.reduce.first { border-left: 2px solid #f56c6c; }
+    .dp-calendar-table td.reduce.last { border-right: 2px solid #f56c6c; }
+    .dp-calendar-table td.fixed { color: var(--blue); background: #ecf5ff; }
+    .dp-calendar-table td.fixed.first { border-left: 2px solid var(--blue); }
+    .dp-calendar-table td.fixed.last { border-right: 2px solid var(--blue); }
+    .dp-calendar-table td.dp-editable { cursor: pointer; }
+    .dp-calendar-table td.dp-editable:hover { filter: brightness(0.96); box-shadow: inset 0 0 0 1px var(--blue); }
+    .dp-calendar-legend { min-height: 38px; display: flex; align-items: center; flex-wrap: wrap; gap: 22px; margin-top: 10px; padding: 6px 14px; background: #f7f8fa; border-radius: 4px; font-size: 12px; color: var(--text); }
+    .dp-calendar-legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .dp-legend-line { width: 3px; height: 14px; background: #67c23a; display: inline-block; }
+    .dp-legend-line.red { background: #f56c6c; }
+    .dp-legend-line.blue { background: var(--blue); }
+    .dp-legend-box { width: 14px; height: 14px; border: 1px solid var(--line-ctrl); background: #fff; display: inline-block; }
+    .dp-rule-list { border: 1px solid var(--line-light); border-radius: 4px; overflow: hidden; background: #fff; }
+    .dp-rule-list-row { min-height: 42px; display: grid; grid-template-columns: 120px 1fr 160px; align-items: center; padding: 6px 14px; border-bottom: 1px solid var(--line-light); font-size: 13px; color: var(--text); }
+    .dp-rule-list-row:last-child { border-bottom: 0; }
+    .dp-green { color: #55b72d; font-weight: 500; }
+    .dp-red { color: #f56c6c; font-weight: 500; }
+    .dp-blue { color: var(--blue); font-weight: 500; }
+    .dp-exclude-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .dp-exclude-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .dp-icon-btn { width: 30px; height: 30px; padding: 0; border: 1px solid var(--line-ctrl); border-radius: 4px; background: #fff; color: var(--muted); display: inline-grid; place-items: center; }
+    .dp-icon-btn:hover { color: var(--danger); border-color: #fbc4c4; background: #fef0f0; }
+
+    /* 出单分析模块 */
+    .oa-section { padding: 0; overflow: hidden; }
+    .oa-head { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 20px; border-bottom: 1px solid var(--line-light); }
+    .oa-switch-wrap { display: flex; align-items: center; gap: 10px; }
+    .oa-switch { position: relative; width: 40px; height: 22px; padding: 0; border: 0; border-radius: 14px; background: #dcdfe6; transition: background .18s; }
+    .oa-switch::after { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .2); content: ""; transition: left .18s ease; }
+    .oa-switch.on { background: var(--blue); }
+    .oa-switch.on::after { left: 20px; }
+    .oa-switch-label { font-size: 15px; font-weight: 600; color: var(--ink); }
+    .oa-view-switch { display: inline-flex; overflow: hidden; border: 1px solid var(--line-ctrl); border-radius: 4px; background: #fff; }
+    .oa-view-switch button { height: 30px; padding: 0 14px; border: 0; border-radius: 0; color: var(--text); background: #fff; font-size: 13px; }
+    .oa-view-switch button + button { border-left: 1px solid var(--line-ctrl); }
+    .oa-view-switch button.active { color: #fff; background: var(--blue); }
+    .oa-body.collapsed { display: none; }
+    .oa-toolbar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) 228px auto auto; gap: 10px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--line-light); background: #fff; }
+    .oa-toolbar select { width: 100%; height: 32px; min-width: 0; }
+    .oa-range-picker { position: relative; display: flex; align-items: center; width: 100%; min-width: 215px; height: 32px; padding: 0 10px; border: 1px solid var(--line-ctrl); border-radius: 4px; background: #fff; }
+    .oa-range-picker:focus-within { border-color: var(--blue); }
+    .oa-range-display { width: 100%; min-width: 0; border: 0 !important; outline: none !important; height: 28px !important; padding: 0 !important; color: var(--text); background: transparent; text-align: center; cursor: pointer; font-size: 12px; }
+    .oa-range-picker input[type="date"] { display: none; position: absolute; top: 36px; left: 0; width: 50%; height: 34px; padding: 4px; border: 1px solid var(--line-ctrl); border-radius: 4px; background: #fff; color: var(--text); z-index: 20; box-shadow: 0 5px 14px #26344920; }
+    .oa-range-picker.open input[type="date"] { display: block; }
+    .oa-range-picker input[type="date"]:last-child { left: 50%; }
+    .oa-exclusions { padding: 10px 20px; border-bottom: 1px solid var(--line-light); background: #fff; }
+    .oa-exclusions-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text); }
+    .oa-exclusion-list { display: grid; gap: 7px; margin-top: 8px; }
+    .oa-exclusion-row { display: grid; grid-template-columns: 228px 30px; align-items: center; gap: 8px; }
+    .oa-add-range { margin-top: 6px; padding: 0; height: auto; border: 0; background: transparent; color: var(--blue); font-size: 12px; }
+    .oa-add-range:hover { text-decoration: underline; background: transparent; }
+    .oa-trend-config { padding: 12px 20px; border-bottom: 1px solid var(--line-light); background: #fff; }
+    .oa-shared-metrics { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+    .oa-legend-item { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 4px; border: 0; border-radius: 4px; color: var(--muted); background: transparent; font-size: 12px; }
+    .oa-legend-item:hover { color: var(--ink); background: #f5f7fa; }
+    .oa-legend-item.active { color: var(--legend-color); font-weight: 600; }
+    .oa-legend-dot { width: 8px; height: 8px; border-radius: 2px; background: #c8cdd4; }
+    .oa-legend-item.active .oa-legend-dot { background: var(--legend-color); }
+    .oa-quality { margin: 12px 20px 0; padding: 10px 14px; border: 1px solid #f3d19e; border-radius: 4px; background: #fdf6ec; color: #8b6b34; font-size: 12px; }
+    .oa-quality:not(.has-alert) { display: none; }
+    .oa-quality.is-normal { border-color: #d9ecff; background: #f4f9ff; color: var(--text); }
+    .oa-quality-title { display: flex; align-items: center; gap: 6px; margin-bottom: 5px; font-weight: 600; color: #a36b14; }
+    .oa-quality.is-normal .oa-quality-title { color: var(--text); }
+    .oa-quality ul { margin: 0; padding-left: 18px; }
+    .oa-quality li + li { margin-top: 3px; }
+    .oa-content { padding: 16px 20px 20px; }
+    .oa-view { display: none; }
+    .oa-view.active { display: block; }
+    .oa-chart-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+    .oa-chart-card { border: 1px solid var(--line-light); border-radius: 6px; background: #fff; min-width: 0; padding: 14px 14px 12px; }
+    .oa-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .oa-card-title { margin: 0; color: var(--text); font-size: 14px; font-weight: 600; }
+    .oa-chart-stage { height: 280px; min-width: 0; }
+    .oa-chart-stage svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .oa-chart-gridline { stroke: #e8edf3; stroke-dasharray: 3 3; stroke-width: 1; }
+    .oa-chart-axis { fill: #7b8490; font-size: 11px; }
+    .oa-chart-bar { opacity: .9; }
+    .oa-chart-bar:hover { opacity: 1; filter: brightness(.97); }
+    .oa-empty-series { display: flex; align-items: center; justify-content: center; height: 100%; color: var(--muted); font-size: 13px; }
+    .oa-table-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+    .oa-table-card { border: 1px solid var(--line-light); border-radius: 6px; background: #fff; min-width: 0; overflow: hidden; }
+    .oa-table-scroll { height: 374px; overflow: auto; }
+    .oa-table { width: 100%; min-width: 2100px; border-collapse: collapse; }
+    .oa-table th, .oa-table td { height: 44px; padding: 0 10px; border-bottom: 1px solid var(--line-light); text-align: right; white-space: nowrap; font-size: 12px; }
+    .oa-table th { position: sticky; top: 0; z-index: 2; height: 40px; color: var(--ink); background: #f7f8fa; font-weight: 600; }
+    .oa-table td { color: var(--text); background: #fff; }
+    .oa-table tr:hover td { background: #f8fbff; }
+    .oa-table th:first-child, .oa-table td:first-child { position: sticky; left: 0; z-index: 3; min-width: 114px; text-align: left; }
+    .oa-table th:first-child { z-index: 4; background: #f7f8fa; }
+    .oa-metric-positive { color: #2d8a55 !important; }
+    .oa-metric-warn { color: #c78117 !important; }
+    .oa-metric-blue { color: #2789ee !important; }
+
+    /* 按模型生成弹窗与快捷编辑浮层 */
+    .oa-model-overlay { position: fixed; inset: 0; z-index: 65; display: none; background: rgba(27, 38, 52, .45); }
+    .oa-model-overlay.open { display: block; }
+    .oa-model-modal {
+      position: fixed; top: 50%; left: 50%; z-index: 66; width: min(980px, calc(100vw - 40px)); max-height: calc(100vh - 40px);
+      display: none; grid-template-rows: 56px minmax(0, 1fr) 60px; overflow: hidden; border-radius: 6px;
+      background: #fff; box-shadow: 0 20px 60px rgba(24, 38, 56, .24); transform: translate(-50%, -50%);
+    }
+    .oa-model-modal.open { display: grid; }
+    .oa-model-head, .oa-model-foot { display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-bottom: 1px solid var(--line-light); }
+    .oa-model-foot { justify-content: flex-end; gap: 10px; border-top: 1px solid var(--line-light); border-bottom: 0; }
+    .oa-model-title { font-size: 16px; font-weight: 600; color: var(--ink); }
+    .oa-model-close { width: 30px; height: 30px; border: 0; color: var(--muted); background: transparent; font-size: 22px; }
+    .oa-model-body { overflow: auto; padding: 18px 20px; }
+    .oa-model-section { padding: 16px; border: 1px solid var(--line-light); border-radius: 6px; }
+    .oa-model-section + .oa-model-section { margin-top: 14px; }
+    .oa-model-section-title { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--ink); }
+    .oa-model-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .oa-model-field { min-width: 0; }
+    .oa-model-field > span { display: block; margin-bottom: 6px; color: var(--text); font-size: 12px; }
+    .oa-model-field select { width: 100%; height: 32px; }
+    .oa-model-field.full { grid-column: 1 / -1; }
+    .oa-model-filter-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+    .oa-model-pane { display: none; margin-top: 12px; }
+    .oa-model-pane.active { display: block; }
+    .oa-weight-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .oa-weight-input { display: grid; grid-template-columns: 1fr 34px; overflow: hidden; border: 1px solid var(--line-ctrl); border-radius: 4px; background: #fff; }
+    .oa-weight-input input { width: 100%; height: 32px; padding: 0 10px; border: 0 !important; outline: none !important; }
+    .oa-weight-input span { display: grid; place-items: center; border-left: 1px solid var(--line-light); color: var(--muted); background: #f7f8fa; font-size: 12px; }
+    .oa-weight-status { margin-top: 8px; color: #55b72d; font-size: 12px; }
+    .oa-weight-status.error { color: var(--danger); }
+    .oa-model-note { margin-top: 10px; padding: 9px 12px; border-radius: 4px; color: #6d7d90; background: #f5f8fc; font-size: 12px; line-height: 1.5; }
+    .oa-preview-wrap { margin-top: 12px; overflow: auto; border: 1px solid var(--line-light); border-radius: 4px; }
+    .oa-preview-table { width: 100%; min-width: 720px; border-collapse: collapse; }
+    .oa-preview-table th, .oa-preview-table td { height: 36px; padding: 0 10px; text-align: right; font-size: 12px; border-bottom: 1px solid var(--line-light); }
+    .oa-preview-table th { background: #fafbfc; color: var(--ink); font-weight: 600; }
+    .oa-preview-table th:first-child, .oa-preview-table td:first-child { text-align: left; }
+    .oa-preview-positive { color: #55b72d; }
+    .oa-preview-negative { color: var(--danger); }
+    .oa-preview-total td { font-weight: 600; background: #fafbfc; border-top: 2px solid var(--line); }
+    .oa-preview-total.invalid td:last-child { color: var(--danger) !important; background: #fef0f0; font-weight: 700; }
+    .oa-model-reason { display: none; margin-top: 12px; }
+    .oa-model-reason.show { display: block; }
+    .oa-model-reason label { display: block; margin-bottom: 6px; color: var(--text); font-size: 12px; font-weight: 600; }
+    .oa-model-reason textarea { width: 100%; min-height: 60px; resize: vertical; padding: 8px 10px; border: 1px solid var(--line-ctrl); border-radius: 4px; outline: 0; color: var(--text); font-family: inherit; font-size: 13px; }
+    .oa-model-reason textarea:focus { border-color: var(--blue); }
+    .oa-preview-editable { cursor: pointer; color: var(--blue); font-weight: 600; }
+    .oa-preview-editable:hover { background: #ecf5ff; }
+    .oa-edit-popover { position: fixed; z-index: 75; display: none; width: 224px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; box-shadow: 0 8px 28px rgba(24, 38, 56, .18); }
+    .oa-edit-popover.open { display: block; }
+    .oa-edit-popover-title { margin-bottom: 8px; color: var(--text); font-size: 12px; font-weight: 600; }
+    .oa-edit-popover-row { display: grid; grid-template-columns: 1fr 82px; gap: 7px; align-items: center; }
+    .oa-edit-popover select, .oa-edit-popover input { height: 30px; width: 100%; }
+    .oa-edit-popover-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 10px; }
+    @media (max-width: 1200px) {
+      .oa-toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)) auto auto; }
+      .oa-chart-grid, .oa-table-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .oa-toolbar { grid-template-columns: 1fr 1fr; padding: 12px; }
+      .oa-range-picker { grid-column: 1 / -1; }
+      .oa-model-grid, .oa-weight-grid { grid-template-columns: 1fr; }
+      .dp-notify-row { flex-direction: column; align-items: stretch; }
+      .dp-notify-select { width: 100%; }
+    }
   </style>
 </head>
 <body class="ads-ui">
@@ -610,6 +807,7 @@
   </div>
   <div id="apply-modal-root"></div>
   <div id="modal-root"></div>
+  <div id="model-modal-root"></div>
   <div id="row-menu-root"></div>
   <div class="toast-stack" id="toast-root" aria-live="polite"></div>
 
@@ -707,18 +905,66 @@
       }
       function denyTemplateAction() { showToast("无操作权限：仅创建人、修改人、模板管理员及其上级可操作", "warn"); }
 
+      const BASE_ADJUST_TYPES = ["不上浮", "提升%", "提升金额", "降低%", "降低金额"];
+      const DP_WEEK_LABELS = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
+      const DP_HOUR_LABELS = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0"));
+      const DP_BID_PERIODS = [
+        { label: "00:00–06:00", start: 0, end: 6 },
+        { label: "06:00–12:00", start: 6, end: 12 },
+        { label: "12:00–18:00", start: 12, end: 18 },
+        { label: "18:00–24:00", start: 18, end: 24 }
+      ];
+      function isDaypartingType(type) {
+        return type === "分时预算" || type === "分时竞价";
+      }
+      function defaultDaypartingConfig(type) {
+        const baseAdjustType = "不上浮";
+        if (type === "分时竞价") {
+          return {
+            baseMode: "applied",
+            baseAdjustType,
+            baseAdjustValue: "",
+            baseFixedValue: "",
+            viewMode: "calendar",
+            bidBlocks: DP_WEEK_LABELS.map(() => [
+              { mode: "reduce", value: 20 },
+              { mode: "none", value: 0 },
+              { mode: "raise", value: 15 },
+              { mode: "none", value: 0 }
+            ]),
+            rollback: "不回调",
+            rollbackFixedValue: "",
+            excludeDates: []
+          };
+        }
+        return {
+          baseMode: "applied",
+          baseAdjustType,
+          baseAdjustValue: "",
+          baseFixedValue: "",
+          allocationMode: "adjust",
+          viewMode: "calendar",
+          adjustments: [10, 0, 0, 0, 0, -20, -20],
+          hourlyPercent100: [2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 4.5, 4.5],
+          rollback: "不回调",
+          rollbackFixedValue: "",
+          excludeDates: [],
+          modelResult: null
+        };
+      }
+
       // 模板示例数据（覆盖全部 8 种拆分类型）
       let templates = [
-        { id: 8, name: "新品预算管控 · 预算优化", type: "预算优化", sub: "", site: "US", on: true, rules: 1, creator: "Dylan.Shi", createdAt: "2026-11-13 15:10:00", modifier: "Dylan.Shi", updatedAt: "2026-11-26 14:10:00", admins: ["Lisa.Wang"], execution: "人工确认" },
-        { id: 6, name: "夜间预算分配 · 分时预算", type: "分时预算", sub: "", site: "US", on: true, rules: 1, creator: "Mia.Zhou", createdAt: "2026-11-12 10:00:00", modifier: "Mia.Zhou", updatedAt: "2026-11-24 16:40:00", admins: ["Dylan.Shi"], execution: "自动执行" },
-        { id: 9, name: "US清仓预算上限控制", type: "预算优化", sub: "", site: "US", on: false, rules: 1, creator: "Lisa.Wang", createdAt: "2026-11-14 09:20:00", modifier: "Lisa.Wang", updatedAt: "2026-11-22 18:00:00", admins: ["Dylan.Shi"], execution: "自动执行" },
+        { id: 8, name: "新品预算管控 · 预算优化", type: "预算优化", sub: "", site: "US", on: true, rules: 1, creator: "Dylan.Shi", createdAt: "2026-11-13 15:10:00", modifier: "Dylan.Shi", updatedAt: "2026-11-26 14:10:00", admins: ["Lisa.Wang"], notification: "不通知", notifyUsers: ["Dylan.Shi"], execution: "人工确认" },
+        { id: 6, name: "夜间预算分配 · 分时预算", type: "分时预算", sub: "", site: "US", on: true, rules: 1, creator: "Mia.Zhou", createdAt: "2026-11-12 10:00:00", modifier: "Mia.Zhou", updatedAt: "2026-11-24 16:40:00", admins: ["Dylan.Shi"], notification: "运行完通知", notifyUsers: ["Mia.Zhou", "Dylan.Shi"], execution: "自动执行", dayparting: { baseMode: "applied", baseAdjustType: "提升%", baseAdjustValue: "10", baseFixedValue: "", allocationMode: "adjust", viewMode: "calendar", adjustments: [10, 0, 0, 0, 0, -20, -20], hourlyPercent100: [2, 2, 2, 2, 2, 2, 4, 4, 4, 4, 4, 4, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 5.5, 4.5, 4.5], rollback: "应用时广告预算", rollbackFixedValue: "", excludeDates: [], modelResult: null } },
+        { id: 9, name: "US清仓预算上限控制", type: "预算优化", sub: "", site: "US", on: false, rules: 1, creator: "Lisa.Wang", createdAt: "2026-11-14 09:20:00", modifier: "Lisa.Wang", updatedAt: "2026-11-22 18:00:00", admins: ["Dylan.Shi"], notification: "不通知", notifyUsers: ["Lisa.Wang"], execution: "自动执行" },
         { id: 2, name: "高花费无转化 · 降低关键词竞价", type: "投放优化", sub: "投放-关键词", site: "US", on: true, rules: 2, creator: "Dylan.Shi", createdAt: "2026-11-10 10:15:00", modifier: "Dylan.Shi", updatedAt: "2026-11-20 09:45:00", admins: ["Mia.Zhou", "Kevin.Li"], execution: "人工确认" },
         { id: 3, name: "低效搜索词 · 精准否定", type: "搜索词优化", sub: "搜索词-词", site: "US", on: true, rules: 1, creator: "Mia.Zhou", createdAt: "2026-11-11 11:00:00", modifier: "Mia.Zhou", updatedAt: "2026-11-25 11:20:00", admins: [], execution: "人工确认" },
         { id: 10, name: "US自动否词规则V2", type: "搜索词优化", sub: "搜索词-词", site: "US", on: false, rules: 1, creator: "Dylan.Shi", createdAt: "2026-11-15 11:30:00", modifier: "Dylan.Shi", updatedAt: "2026-11-25 15:00:00", admins: ["Lisa.Wang"], execution: "自动执行" },
         { id: 4, name: "顶部广告位效率优化", type: "广告位优化", sub: "", site: "US", on: false, rules: 1, creator: "Lisa.Wang", createdAt: "2026-11-11 14:20:00", modifier: "Lisa.Wang", updatedAt: "2026-11-21 10:00:00", admins: ["Dylan.Shi"], execution: "自动执行" },
         { id: 5, name: "成熟款预算扩量", type: "广告活动优化", sub: "", site: "US", on: true, rules: 1, creator: "Dylan.Shi", createdAt: "2026-11-12 09:05:00", modifier: "Alex.Chen", updatedAt: "2026-11-23 16:40:00", admins: [], execution: "自动执行" },
         { id: 1, name: "库存缺口开启暂停 · 示例", type: "商品优化", sub: "", site: "CA", on: true, rules: 2, creator: "Dylan.Shi", createdAt: "2026-11-10 09:30:00", modifier: "Dylan.Shi", updatedAt: "2026-11-10 09:30:00", admins: ["Lisa.Wang"], execution: "自动执行" },
-        { id: 7, name: "夜间分时竞价 · 示例", type: "分时竞价", sub: "", site: "CA", on: true, rules: 1, creator: "Kevin.Li", createdAt: "2026-11-13 08:45:00", modifier: "Kevin.Li", updatedAt: "2026-11-13 08:45:00", admins: [], execution: "自动执行" }
+        { id: 7, name: "夜间分时竞价 · 示例", type: "分时竞价", sub: "", site: "CA", on: true, rules: 1, creator: "Kevin.Li", createdAt: "2026-11-13 08:45:00", modifier: "Kevin.Li", updatedAt: "2026-11-13 08:45:00", admins: [], notification: "有错误时通知", notifyUsers: ["Kevin.Li"], execution: "自动执行", dayparting: { baseMode: "applied", baseAdjustType: "降低%", baseAdjustValue: "5", baseFixedValue: "", viewMode: "calendar", bidBlocks: DP_WEEK_LABELS.map((_, di) => [{ mode: "reduce", value: 25 }, { mode: "none", value: 0 }, { mode: "raise", value: di < 5 ? 15 : 5 }, { mode: "none", value: 0 }]), rollback: "基准竞价", rollbackFixedValue: "", excludeDates: [] } }
       ];
 
       // 12 条广告活动（10 条 US + 2 条 CA），支撑分页、筛选、互斥冲突演示
@@ -810,6 +1056,7 @@
       let draft = null, readOnly = false, page = "list", ruleDraft = null, ruleIndex = -1;
       let campaignView = null;
       let adminPickerOpen = false, adminQuery = "";
+      let notifyPickerOpen = false, notifyQuery = "";
 
       // 弹窗1（应用广告活动）与弹窗2（二次确认）状态
       const applyState = {
@@ -1087,28 +1334,34 @@
 
       function openTemplate(type, id, view = false, copy = false) {
         const t = id ? getTemplateById(id) : null;
+        const resolvedType = type || t.type;
+        const rawNotif = t?.notification || "不通知";
         draft = {
           id: copy ? null : t?.id,
-          type: type || t.type,
+          type: resolvedType,
           name: copy ? (t.name + "-复制") : (t?.name || ""),
           site: t?.site || "",
-          notification: t?.notification || "不通知",
+          notification: rawNotif === "执行完通知" ? "运行完通知" : rawNotif,
+          notifyUsers: t?.notifyUsers ? structuredClone(t.notifyUsers) : [currentUser],
           execution: t?.execution || "",
           admins: copy ? [] : structuredClone(t?.admins || []),
           frequency: t?.frequency || "每周",
           week: t?.week || "周一",
           dateMode: t?.dateMode || "任何日期",
-          excludeDate: false,
-          start: "",
-          end: "",
-          rules: t?.originalRules ? structuredClone(t.originalRules) : []
+          excludeDate: Boolean(t?.dayparting?.excludeDates?.length),
+          start: t?.start || "2026-09-11",
+          end: t?.end || "2026-10-10",
+          rules: t?.originalRules ? structuredClone(t.originalRules) : [],
+          dp: isDaypartingType(resolvedType) ? structuredClone(t?.dayparting || defaultDaypartingConfig(resolvedType)) : null
         };
         readOnly = view;
         adminPickerOpen = false;
         adminQuery = "";
+        notifyPickerOpen = false;
+        notifyQuery = "";
         state.menu = false;
         page = "template";
-        if (t && !draft.rules.length) {
+        if (t && !isDaypartingType(draft.type) && !draft.rules.length) {
           const r = makeRule(draft.type, t.sub);
           r.name = t.name;
           r.blocks[0].amount = "10";
@@ -1136,23 +1389,102 @@
       const adminCaretSvg = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.25L6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       const adminCheckSvg = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8.4l3.1 3.1L12.8 4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-      function renderAdminFieldHTML() {
-        const selected = draft.admins || [];
-        if (readOnly) {
+      function renderCollapsedPickerCore(cfg) {
+        const { prefix, selected, query, open, placeholder, isReadOnly, readonlyEmpty = '<span class="muted" style="padding-left:4px">—</span>' } = cfg;
+        if (isReadOnly) {
           const readonlyTags = selected.length
             ? `<span class="admin-tag"><span class="admin-tag-label">${esc(selected[0])}</span></span>${selected.length > 1 ? `<span class="admin-tag admin-tag-count" title="${esc(selected.slice(1).join("、"))}">+ ${selected.length - 1}</span>` : ""}`
-            : '<span class="muted" style="padding-left:4px">—</span>';
-          return `<div class="original-field"><label>管理员</label><div class="admin-picker readonly"><div class="admin-box readonly" title="${esc(selected.join("、"))}">${readonlyTags}</div></div><div class="field-hint">除创建人、修改人及其上级外，被设为管理员的成员也可对该模板执行编辑、启停、应用、删除及待确认任务确认。</div></div>`;
+            : readonlyEmpty;
+          return `<div class="admin-picker readonly"><div class="admin-box readonly" title="${esc(selected.join("、"))}">${readonlyTags}</div></div>`;
         }
-        const q = adminQuery.trim().toLowerCase();
+        const q = query.trim().toLowerCase();
         const filtered = users.filter(u => !q || u.name.toLowerCase().includes(q));
         const collapsedTags = selected.length
-          ? `<span class="admin-tag" title="${esc(selected[0])}"><span class="admin-tag-label">${esc(selected[0])}</span><button type="button" data-remove-admin="${esc(selected[0])}" aria-label="移除管理员${esc(selected[0])}">×</button></span>${selected.length > 1 ? `<span class="admin-tag admin-tag-count" title="${esc(selected.slice(1).join("、"))}">+ ${selected.length - 1}</span>` : ""}`
+          ? `<span class="admin-tag" title="${esc(selected[0])}"><span class="admin-tag-label">${esc(selected[0])}</span><button type="button" data-remove-${prefix}="${esc(selected[0])}" aria-label="移除${esc(selected[0])}">×</button></span>${selected.length > 1 ? `<span class="admin-tag admin-tag-count" title="${esc(selected.slice(1).join("、"))}">+ ${selected.length - 1}</span>` : ""}`
           : "";
-        return `<div class="original-field"><label>管理员</label><div class="admin-picker ${adminPickerOpen ? "open" : ""} ${selected.length ? "has-value" : ""}" id="admin-picker"><div class="admin-box" id="admin-box" title="${esc(selected.join("、"))}">${collapsedTags}<input class="admin-search-input" id="admin-search" value="${esc(adminQuery)}" placeholder="${selected.length ? "" : "请选择管理员"}" autocomplete="off" /></div><span class="admin-suffix"><span class="admin-caret">${adminCaretSvg}</span>${selected.length ? `<button type="button" class="admin-clear" id="admin-clear" title="清空管理员" aria-label="清空管理员">${adminClearSvg}</button>` : ""}</span>${adminPickerOpen ? `<div class="admin-popover"><div class="admin-menu" id="admin-menu">${filtered.length ? filtered.map(u => {
+        return `<div class="admin-picker ${open ? "open" : ""} ${selected.length ? "has-value" : ""}" id="${prefix}-picker"><div class="admin-box" id="${prefix}-box" title="${esc(selected.join("、"))}">${collapsedTags}<input class="admin-search-input" id="${prefix}-search" value="${esc(query)}" placeholder="${selected.length ? "" : placeholder}" autocomplete="off" /></div><span class="admin-suffix"><span class="admin-caret">${adminCaretSvg}</span>${selected.length ? `<button type="button" class="admin-clear" id="${prefix}-clear" title="清空" aria-label="清空">${adminClearSvg}</button>` : ""}</span>${open ? `<div class="admin-popover"><div class="admin-menu" id="${prefix}-menu">${filtered.length ? filtered.map(u => {
           const checked = selected.includes(u.name);
-          return `<button type="button" class="admin-menu-item ${checked ? "selected" : ""}" data-pick-admin="${esc(u.name)}"><span>${esc(u.name)}</span>${checked ? `<span class="admin-check" aria-hidden="true">${adminCheckSvg}</span>` : ""}</button>`;
-        }).join("") : '<div class="muted" style="padding:12px 20px;text-align:center;font-size:12px">无匹配成员</div>'}</div></div>` : ""}</div><div class="field-hint">选填。除创建人、修改人及其上级外，被设为管理员的成员也可对该模板执行编辑、启停、应用、删除及待确认任务确认。</div></div>`;
+          return `<button type="button" class="admin-menu-item ${checked ? "selected" : ""}" data-pick-${prefix}="${esc(u.name)}"><span>${esc(u.name)}</span>${checked ? `<span class="admin-check" aria-hidden="true">${adminCheckSvg}</span>` : ""}</button>`;
+        }).join("") : '<div class="muted" style="padding:12px 20px;text-align:center;font-size:12px">无匹配成员</div>'}</div></div>` : ""}</div>`;
+      }
+
+      function bindCollapsedPickerCore(cfg) {
+        if (readOnly) return;
+        const { prefix, getList, setList, getOpen, setOpen, getQuery, setQuery, refreshFn } = cfg;
+        const box = document.getElementById(`${prefix}-box`);
+        const search = document.getElementById(`${prefix}-search`);
+        if (!box || !search) return;
+        const focusInput = () => {
+          const el = document.getElementById(`${prefix}-search`);
+          if (el) {
+            el.focus();
+            el.setSelectionRange(el.value.length, el.value.length);
+          }
+        };
+        box.onclick = e => {
+          if (e.target.closest(`[data-remove-${prefix}]`)) return;
+          if (e.target.closest(`#${prefix}-search`) && getOpen()) return;
+          const next = !getOpen();
+          setOpen(next);
+          if (!next) setQuery("");
+          refreshFn();
+          if (next) focusInput();
+        };
+        search.onfocus = () => {
+          if (!getOpen()) {
+            setOpen(true);
+            refreshFn();
+            focusInput();
+          }
+        };
+        search.oninput = e => {
+          setQuery(e.target.value);
+          setOpen(true);
+          refreshFn();
+          focusInput();
+        };
+        search.onkeydown = e => {
+          const list = getList();
+          if (e.key === "Backspace" && !getQuery() && list.length) {
+            list.pop();
+            refreshFn();
+            focusInput();
+          }
+        };
+        document.querySelectorAll(`[data-remove-${prefix}]`).forEach(btn => btn.onclick = e => {
+          e.stopPropagation();
+          const name = btn.getAttribute(`data-remove-${prefix}`);
+          setList(getList().filter(x => x !== name));
+          refreshFn();
+          if (getOpen()) focusInput();
+        });
+        document.querySelectorAll(`[data-pick-${prefix}]`).forEach(btn => btn.onclick = e => {
+          e.stopPropagation();
+          const name = btn.getAttribute(`data-pick-${prefix}`);
+          const list = getList();
+          const idx = list.indexOf(name);
+          if (idx >= 0) list.splice(idx, 1); else list.push(name);
+          refreshFn();
+          focusInput();
+        });
+        const clearBtn = document.getElementById(`${prefix}-clear`);
+        if (clearBtn) clearBtn.onclick = e => {
+          e.stopPropagation();
+          setList([]);
+          setQuery("");
+          refreshFn();
+          if (getOpen()) focusInput();
+        };
+      }
+
+      function renderAdminFieldHTML() {
+        const selected = draft.admins || [];
+        const hint = readOnly
+          ? "除创建人、修改人及其上级外，被设为管理员的成员也可对该模板执行编辑、启停、应用、删除及待确认任务确认。"
+          : "选填。除创建人、修改人及其上级外，被设为管理员的成员也可对该模板执行编辑、启停、应用、删除及待确认任务确认。";
+        return `<div class="original-field"><label>管理员</label>${renderCollapsedPickerCore({
+          prefix: "admin", selected, query: adminQuery, open: adminPickerOpen, placeholder: "请选择管理员", isReadOnly: readOnly
+        })}<div class="field-hint">${hint}</div></div>`;
       }
 
       function refreshAdminField() {
@@ -1165,71 +1497,64 @@
         bindAdminFieldEvents();
       }
 
-      function focusAdminSearch() {
-        const nextSearch = document.getElementById("admin-search");
-        if (nextSearch) {
-          nextSearch.focus();
-          nextSearch.setSelectionRange(nextSearch.value.length, nextSearch.value.length);
-        }
+      function bindAdminFieldEvents() {
+        bindCollapsedPickerCore({
+          prefix: "admin",
+          getList: () => draft.admins || (draft.admins = []),
+          setList: v => { draft.admins = v; },
+          getOpen: () => adminPickerOpen,
+          setOpen: v => { adminPickerOpen = v; },
+          getQuery: () => adminQuery,
+          setQuery: v => { adminQuery = v; },
+          refreshFn: refreshAdminField
+        });
       }
 
-      function bindAdminFieldEvents() {
-        if (readOnly) return;
-        const box = document.getElementById("admin-box");
-        const search = document.getElementById("admin-search");
-        if (!box || !search) return;
-        box.onclick = e => {
-          if (e.target.closest("[data-remove-admin]")) return;
-          if (e.target.closest("#admin-search") && adminPickerOpen) return;
-          adminPickerOpen = !adminPickerOpen;
-          if (!adminPickerOpen) adminQuery = "";
-          refreshAdminField();
-          if (adminPickerOpen) focusAdminSearch();
-        };
-        search.onfocus = () => {
-          if (!adminPickerOpen) {
-            adminPickerOpen = true;
-            refreshAdminField();
-            focusAdminSearch();
-          }
-        };
-        search.oninput = e => {
-          adminQuery = e.target.value;
-          adminPickerOpen = true;
-          refreshAdminField();
-          focusAdminSearch();
-        };
-        search.onkeydown = e => {
-          if (e.key === "Backspace" && !adminQuery && (draft.admins || []).length) {
-            draft.admins.pop();
-            refreshAdminField();
-            focusAdminSearch();
-          }
-        };
-        document.querySelectorAll("[data-remove-admin]").forEach(btn => btn.onclick = e => {
-          e.stopPropagation();
-          const name = btn.dataset.removeAdmin;
-          draft.admins = (draft.admins || []).filter(x => x !== name);
-          refreshAdminField();
-          if (adminPickerOpen) focusAdminSearch();
-        });
-        document.querySelectorAll("[data-pick-admin]").forEach(btn => btn.onclick = e => {
-          e.stopPropagation();
-          const name = btn.dataset.pickAdmin;
-          const list = draft.admins || (draft.admins = []);
-          const idx = list.indexOf(name);
-          if (idx >= 0) list.splice(idx, 1); else list.push(name);
-          refreshAdminField();
-          focusAdminSearch();
-        });
-        const clearBtn = document.getElementById("admin-clear");
-        if (clearBtn) clearBtn.onclick = e => {
-          e.stopPropagation();
-          draft.admins = [];
-          adminQuery = "";
-          refreshAdminField();
-          if (adminPickerOpen) focusAdminSearch();
-        };
+      function renderNotifyFieldHTML() {
+        const selected = draft.notifyUsers || [];
+        const pickerHtml = draft.notification !== "不通知"
+          ? renderCollapsedPickerCore({
+            prefix: "notify", selected, query: notifyQuery, open: notifyPickerOpen, placeholder: "请选择通知人", isReadOnly: readOnly
+          })
+          : "";
+        return `<div class="original-field"><label class="req">结果通知</label><div class="dp-notify-row"><select id="notification" class="dp-notify-select">${options(["不通知", "有错误时通知", "运行完通知"], draft.notification)}</select>${pickerHtml}</div></div>`;
+      }
+
+      function refreshNotifyField() {
+        const container = document.getElementById("notify-field-slot");
+        if (!container) return;
+        const prevScroll = document.getElementById("notify-menu")?.scrollTop || 0;
+        container.innerHTML = renderNotifyFieldHTML();
+        const nextMenu = document.getElementById("notify-menu");
+        if (nextMenu && prevScroll) nextMenu.scrollTop = prevScroll;
+        bindNotifyFieldEvents();
+      }
+
+      function bindNotifyFieldEvents() {
+        const notifSelect = document.getElementById("notification");
+        if (notifSelect && !readOnly) {
+          notifSelect.onchange = e => {
+            draft.notification = e.target.value;
+            notifyPickerOpen = false;
+            notifyQuery = "";
+            if (draft.notification !== "不通知" && !(draft.notifyUsers || []).length) {
+              draft.notifyUsers = [currentUser];
+            }
+            refreshNotifyField();
+          };
+        }
+        if (draft.notification !== "不通知") {
+          bindCollapsedPickerCore({
+            prefix: "notify",
+            getList: () => draft.notifyUsers || (draft.notifyUsers = []),
+            setList: v => { draft.notifyUsers = v; },
+            getOpen: () => notifyPickerOpen,
+            setOpen: v => { notifyPickerOpen = v; },
+            getQuery: () => notifyQuery,
+            setQuery: v => { notifyQuery = v; },
+            refreshFn: refreshNotifyField
+          });
+        }
       }
 
       const pencilSvg = '<svg viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" d="m199 672.6 194 112 224-388-193.9-112-224 388.1zm-23.8 60.2L208 881.1l145-45.7zM455 229.2l194 112 56.7-98-194-112zM104.3 708.8l384-665 304.8 176-384 665h.1l-248.4 78.3zm384 254.3v-64h448v64z"/></svg>';
@@ -1252,7 +1577,961 @@
         return `<article class="exact-rule"><div class="recall-header"><div class="recall-title"><span>${esc(r.name)}</span><span class="recall-target">执行对象：${esc(r.object)}</span></div>${!readOnly ? `<div class="recall-actions"><button data-rule-edit="${i}" aria-label="编辑规则${esc(r.name)}" title="编辑">${pencilSvg}</button><button data-rule-delete="${i}" aria-label="删除规则${esc(r.name)}" title="删除">${trashSvg}</button></div>` : ""}</div><div class="recall-body">${r.blocks.map(b => `<div class="recall-row"><div class="recall-summary"><div class="recall-name">${draft.type === "商品优化" ? esc(b.scope) : esc(b.action)}</div><div class="recall-description">${esc(blockDescription(b, r.object))}</div></div><div class="recall-range"><div>计算${b.range === "昨天" ? "1" : b.range.replace(/[^0-9]/g, "")}天数据</div><div class="recall-caption">${esc(b.range + (b.excludeOn ? "，排除近" + b.exclude + "天" : ""))}</div></div><span class="recall-or">或</span><div class="recall-conditions">${b.groups.map(g => `<div class="recall-condition">${g.map(c => esc(c.metric) + esc(c.op) + esc(humanNumber(c.value))).join(" 且 ")}</div>`).join("")}</div></div>`).join("")}</div></article>`;
       }
 
+      // 分时出单分析与按模型生成（融合自 order-analysis-demo.html）
+      const OA_COLORS = ["#409eff", "#67c23a", "#e6a23c", "#8b6ee8", "#f56c6c", "#22a6a1", "#5b8ff9", "#9d7bea", "#f08bb4", "#5ad8a6", "#5d7092", "#f6bd16", "#6dc8ec", "#945fb9", "#ff9d4d", "#269a99", "#9270ca", "#ff99c3", "#7aa2f7", "#79c25a"];
+      const OA_BASE_METRICS = [
+        { key: "adOrders", label: "广告订单量", hour: [4982, 4211, 4901, 7635, 13001, 19114, 24771, 26641, 28600, 28555, 29213, 28810, 29650, 28462, 29100, 31320, 33340, 36280, 38120, 35070, 29350, 18560, 11980, 7090], week: [78046, 75602, 72382, 82615, 70047, 65110, 69651] },
+        { key: "totalOrders", label: "总订单量", hour: [17114, 13499, 13998, 22103, 37288, 55203, 71532, 82914, 89543, 91882, 93881, 93216, 93266, 92177, 92781, 95002, 97882, 102100, 106722, 100146, 83146, 57931, 38282, 25206], week: [267363, 260449, 251032, 274645, 241618, 229972, 233521] },
+        { key: "spend", label: "花费", hour: [590, 510, 620, 955, 1420, 2260, 3080, 3410, 3620, 3570, 3710, 3660, 3790, 3620, 3705, 3900, 4100, 4420, 4680, 4300, 3510, 2350, 1570, 910], week: [11420, 10980, 10560, 12150, 10180, 9620, 10240] },
+        { key: "sales", label: "广告销售额", hour: [2980, 2520, 3010, 4680, 8120, 11740, 15120, 16480, 17580, 18120, 18480, 18290, 19010, 18400, 19040, 20420, 21540, 23260, 24580, 22820, 19040, 13100, 8480, 5110], week: [48730, 47220, 45210, 51180, 43620, 40900, 42680] },
+        { key: "impressions", label: "曝光量", hour: [14000, 12400, 15200, 24100, 39800, 61200, 78200, 91300, 98200, 100400, 103100, 101500, 105900, 102200, 104800, 109500, 112200, 119300, 124600, 116900, 97100, 68100, 44400, 29100], week: [320400, 301100, 297600, 335800, 288900, 270100, 281500] },
+        { key: "clicks", label: "点击量", hour: [520, 460, 530, 750, 1320, 1870, 2480, 2730, 2950, 3020, 3100, 3060, 3180, 3110, 3200, 3410, 3520, 3880, 4200, 3910, 3120, 2140, 1420, 810], week: [8620, 8210, 7850, 9120, 7460, 7030, 7520] },
+        { key: "ctr", label: "点击率", hour: [3.71, 3.71, 3.49, 3.11, 3.32, 3.06, 3.17, 2.99, 3.00, 3.01, 3.01, 3.01, 3.00, 3.04, 3.05, 3.11, 3.14, 3.25, 3.37, 3.34, 3.21, 3.14, 3.20, 2.78], week: [2.69, 2.73, 2.64, 2.72, 2.58, 2.60, 2.67] },
+        { key: "cvr", label: "转化率", hour: [9.58, 9.15, 9.25, 10.18, 9.85, 10.22, 10.0, 9.76, 9.69, 9.47, 9.42, 9.42, 9.31, 9.18, 9.09, 9.21, 9.47, 9.35, 9.10, 8.96, 9.4, 8.67, 8.44, 8.75], week: [9.08, 9.22, 9.23, 9.04, 9.39, 9.26, 9.26] }
+      ];
+      const oaBaseMap = Object.fromEntries(OA_BASE_METRICS.map(m => [m.key, m]));
+      const oaDerived = (key, label, formula) => ({ key, label, hour: formula("hour"), week: formula("week") });
+      const oaRatio = (grain, num, den, mult = 1) => oaBaseMap[num][grain].map((v, i) => {
+        if (den === "sum") {
+          const s = oaBaseMap[num][grain].reduce((a, b) => a + b, 0);
+          return s ? (v / s) * mult : 0;
+        }
+        return oaBaseMap[den][grain][i] ? (v / oaBaseMap[den][grain][i]) * mult : 0;
+      });
+      const OA_METRICS = [
+        oaBaseMap.spend,
+        oaDerived("spendShare", "花费占比", g => oaRatio(g, "spend", "sum", 100)),
+        oaBaseMap.sales,
+        oaDerived("salesShare", "广告销售额占比", g => oaRatio(g, "sales", "sum", 100)),
+        oaDerived("roas", "ROAS", g => oaRatio(g, "sales", "spend")),
+        oaDerived("acos", "ACOS", g => oaRatio(g, "spend", "sales", 100)),
+        oaBaseMap.adOrders,
+        oaDerived("adOrdersShare", "广告订单量占比", g => oaRatio(g, "adOrders", "sum", 100)),
+        oaDerived("cpa", "订单成本", g => oaRatio(g, "spend", "adOrders")),
+        oaBaseMap.cvr,
+        oaBaseMap.clicks,
+        oaDerived("clicksShare", "点击量占比", g => oaRatio(g, "clicks", "sum", 100)),
+        oaBaseMap.ctr,
+        oaDerived("cpc", "点击成本", g => oaRatio(g, "spend", "clicks")),
+        oaBaseMap.impressions,
+        oaDerived("impressionsShare", "曝光量占比", g => oaRatio(g, "impressions", "sum", 100)),
+        oaBaseMap.totalOrders,
+        oaDerived("totalOrdersShare", "总订单量占比", g => oaRatio(g, "totalOrders", "sum", 100)),
+        oaDerived("totalSales", "总销售额", g => oaBaseMap.totalOrders[g].map(v => Math.round(v * 42.8))),
+        oaDerived("totalSalesShare", "总销售额占比", g => oaRatio(g, "totalOrders", "sum", 100))
+      ];
+      const oaMetricMap = Object.fromEntries(OA_METRICS.map(m => [m.key, m]));
+      const oaState = {
+        enabled: true,
+        view: "chart",
+        selectedKeys: ["adOrders", "totalOrders", "spend"],
+        filters: { store: "", style: "", ct: "", category: "", brand: "", dateStart: "2026-08-12", dateEnd: "2026-09-10" },
+        analysisExclusions: [],
+        modelOpen: false,
+        modelFilters: { store: "Amazon / US / topshoesUS", ct: "全部 CT", category: "全部类目", brand: "全部品牌", style: "全部 Style", dateStart: "2026-08-09", dateEnd: "2026-09-05" },
+        modelExclusions: [{ start: "", end: "" }],
+        modelType: "v2",
+        weights: { orders: 40, acos: 30, cvr: 30 },
+        v3Method: "full",
+        modelResult: null,
+        editingTarget: null
+      };
+
+      function oaFormatNum(v) { return Number(v).toLocaleString("en-US"); }
+      function oaFormatVal(metric, v) {
+        if (!metric) return "";
+        if (metric.key.includes("Share") || metric.key === "ctr" || metric.key === "cvr" || metric.key === "acos") return `${Number(v).toFixed(2)}%`;
+        if (["spend", "sales", "totalSales", "cpa", "cpc"].includes(metric.key)) return `$${Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
+        if (metric.key === "roas") return Number(v).toFixed(2);
+        return oaFormatNum(v);
+      }
+      function oaFormatAxis(v, rawMax) {
+        if (rawMax < 100) return v.toFixed(0);
+        if (v >= 1000000) return `${(v / 1000000).toFixed(1)}m`;
+        if (v >= 1000) return `${Math.round(v / 1000)}k`;
+        return `${Math.round(v)}`;
+      }
+      function oaSelectedMetrics() {
+        return OA_METRICS.filter(m => oaState.selectedKeys.includes(m.key)).map(m => ({ ...m, color: OA_COLORS[OA_METRICS.indexOf(m)] }));
+      }
+      function oaChartSvg(list, labels, width = 700, height = 280) {
+        if (!list.length) return '<div class="oa-empty-series">请选择至少一个趋势字段</div>';
+        const pad = { top: 18, right: 10, bottom: 28, left: 50 };
+        const innerW = Math.max(120, width - pad.left - pad.right - Math.max(0, list.length - 1) * 34);
+        const innerH = height - pad.top - pad.bottom;
+        const scales = list.map(m => {
+          const vals = labels.length === 24 ? m.hour : m.week;
+          return Math.max(...vals, 1) * 1.16;
+        });
+        const rawMax = Math.max(...scales, 1);
+        const ticks = 4;
+        const groupW = innerW / labels.length;
+        const barW = Math.max(3, Math.min(16, groupW / (list.length + 1.8)));
+        const y = (val, mi) => pad.top + innerH - (val / scales[mi]) * innerH;
+        let svg = `<svg viewBox="0 0 ${width} ${height}" aria-label="趋势图" role="img">`;
+        for (let i = 0; i <= ticks; i++) {
+          const val = (scales[0] * i) / ticks;
+          const yy = y(val, 0);
+          svg += `<line class="oa-chart-gridline" x1="${pad.left}" x2="${width - pad.right}" y1="${yy}" y2="${yy}" />`;
+          svg += `<text class="oa-chart-axis" x="${pad.left - 8}" y="${yy + 4}" text-anchor="end">${oaFormatAxis(val, rawMax)}</text>`;
+        }
+        list.forEach((m, mi) => {
+          const vals = labels.length === 24 ? m.hour : m.week;
+          if (m.key.includes("Share")) {
+            vals.forEach((val, idx) => {
+              const x = pad.left + idx * groupW + (groupW - list.length * barW) / 2 + mi * barW;
+              const yy = y(val, mi);
+              const bh = Math.max(1, pad.top + innerH - yy);
+              svg += `<rect class="oa-chart-bar" x="${x.toFixed(2)}" y="${yy.toFixed(2)}" width="${Math.max(2, barW - 2).toFixed(2)}" height="${bh.toFixed(2)}" rx="2" fill="${m.color}"><title>${labels[idx]} · ${m.label}: ${oaFormatVal(m, val)}</title></rect>`;
+            });
+          } else {
+            const pts = vals.map((val, idx) => `${(pad.left + idx * groupW + groupW / 2).toFixed(2)},${y(val, mi).toFixed(2)}`).join(" ");
+            svg += `<polyline fill="none" stroke="${m.color}" stroke-width="2" points="${pts}" />`;
+            vals.forEach((val, idx) => {
+              svg += `<circle cx="${(pad.left + idx * groupW + groupW / 2).toFixed(2)}" cy="${y(val, mi).toFixed(2)}" r="2.5" fill="${m.color}"><title>${labels[idx]} · ${m.label}: ${oaFormatVal(m, val)}</title></circle>`;
+            });
+          }
+          const axisX = width - pad.right - mi * 34;
+          svg += `<line x1="${axisX}" x2="${axisX}" y1="${pad.top}" y2="${pad.top + innerH}" stroke="${m.color}" stroke-width="1" opacity=".55" /><text class="oa-chart-axis" x="${axisX + 4}" y="${pad.top - 4}" fill="${m.color}">${esc(m.label)}</text><text class="oa-chart-axis" x="${axisX + 4}" y="${pad.top + innerH + 14}" fill="${m.color}">${oaFormatAxis(scales[mi], scales[mi])}</text>`;
+        });
+        labels.forEach((lbl, idx) => {
+          const x = pad.left + idx * groupW + groupW / 2;
+          const show = labels.length <= 8 || idx % 2 === 0 || idx === labels.length - 1;
+          if (show) svg += `<text class="oa-chart-axis" x="${x}" y="${height - 8}" text-anchor="middle">${labels.length === 24 ? `${lbl}:00` : lbl}</text>`;
+        });
+        svg += "</svg>";
+        return svg;
+      }
+      function oaRenderMetricPicker() {
+        const el = document.getElementById("oa-shared-metrics");
+        if (!el) return;
+        el.innerHTML = OA_METRICS.map((m, idx) => `<button type="button" class="oa-legend-item ${oaState.selectedKeys.includes(m.key) ? "active" : ""}" style="--legend-color:${OA_COLORS[idx]}" data-oa-metric="${m.key}" aria-pressed="${oaState.selectedKeys.includes(m.key)}"><i class="oa-legend-dot"></i>${esc(m.label)}</button>`).join("");
+        el.querySelectorAll("[data-oa-metric]").forEach(btn => {
+          btn.onclick = () => {
+            const k = btn.dataset.oaMetric;
+            if (!oaState.selectedKeys.includes(k) && oaState.selectedKeys.length >= 4) {
+              showToast("趋势最多选择 4 个字段", "warn");
+              return;
+            }
+            oaState.selectedKeys = oaState.selectedKeys.includes(k)
+              ? oaState.selectedKeys.filter(x => x !== k)
+              : [...oaState.selectedKeys, k];
+            oaRenderMetricPicker();
+            oaRenderCharts();
+          };
+        });
+      }
+      function oaRenderCharts() {
+        const hc = document.getElementById("oa-hour-chart");
+        const wc = document.getElementById("oa-week-chart");
+        if (!hc || !wc) return;
+        const hw = Math.max(460, Math.floor(hc.clientWidth || 620));
+        const ww = Math.max(460, Math.floor(wc.clientWidth || 620));
+        const list = oaSelectedMetrics();
+        hc.innerHTML = oaChartSvg(list, DP_HOUR_LABELS, hw, 280);
+        wc.innerHTML = oaChartSvg(list, DP_WEEK_LABELS, ww, 280);
+      }
+      function oaTableRow(index, grain) {
+        const vals = k => oaMetricMap[k][grain];
+        const total = vals("totalOrders")[index];
+        const adOrders = vals("adOrders")[index];
+        const spend = vals("spend")[index];
+        const adSales = vals("sales")[index];
+        const impressions = vals("impressions")[index];
+        const clicks = vals("clicks")[index];
+        const totalSales = Math.round(total * 42.8);
+        const acos = (spend / adSales) * 100;
+        const roas = adSales / spend;
+        const clickCost = spend / clicks;
+        const orderCost = spend / adOrders;
+        const sum = k => vals(k).reduce((a, b) => a + b, 0);
+        const totalSalesSum = Math.round(sum("totalOrders") * 42.8);
+        const label = grain === "hour"
+          ? `${DP_HOUR_LABELS[index]}:00-${DP_HOUR_LABELS[(index + 1) % 24]}:00`
+          : DP_WEEK_LABELS[index];
+        return `<tr>
+          <td>${label}</td>
+          <td>$${oaFormatNum(spend)}</td><td>${(spend / sum("spend") * 100).toFixed(2)}%</td><td>$${oaFormatNum(adSales)}</td><td>${(adSales / sum("sales") * 100).toFixed(2)}%</td>
+          <td class="oa-metric-blue">${roas.toFixed(2)}</td><td class="${acos < 20 ? "oa-metric-positive" : "oa-metric-warn"}">${acos.toFixed(2)}%</td><td>${oaFormatNum(adOrders)}</td><td>${(adOrders / sum("adOrders") * 100).toFixed(2)}%</td><td>$${orderCost.toFixed(2)}</td><td>${(adOrders / clicks * 100).toFixed(2)}%</td>
+          <td>${oaFormatNum(clicks)}</td><td>${(clicks / sum("clicks") * 100).toFixed(2)}%</td><td>${(clicks / impressions * 100).toFixed(2)}%</td><td>$${clickCost.toFixed(2)}</td><td>${oaFormatNum(impressions)}</td><td>${(impressions / sum("impressions") * 100).toFixed(2)}%</td>
+          <td>${oaFormatNum(total)}</td><td>${(total / sum("totalOrders") * 100).toFixed(2)}%</td><td>$${oaFormatNum(totalSales)}</td><td>${(totalSales / totalSalesSum * 100).toFixed(2)}%</td>
+        </tr>`;
+      }
+      function oaRenderTables() {
+        const hr = document.getElementById("oa-hour-rows");
+        const wr = document.getElementById("oa-week-rows");
+        if (!hr || !wr) return;
+        hr.innerHTML = DP_HOUR_LABELS.map((_, i) => oaTableRow(i, "hour")).join("");
+        wr.innerHTML = DP_WEEK_LABELS.map((_, i) => oaTableRow(i, "week")).join("");
+      }
+      function oaRenderQuality(boxId, mode) {
+        const box = document.getElementById(boxId);
+        if (!box) return;
+        const startVal = mode === "analysis" ? oaState.filters.dateStart : oaState.modelFilters.dateStart;
+        const endVal = mode === "analysis" ? oaState.filters.dateEnd : oaState.modelFilters.dateEnd;
+        const exclusions = mode === "analysis" ? oaState.analysisExclusions : oaState.modelExclusions;
+        const ranges = exclusions.filter(x => x.start && x.end).map(x => [x.start, x.end]);
+        const dates = [];
+        const start = new Date(`${startVal}T00:00:00Z`);
+        const end = new Date(`${endVal}T00:00:00Z`);
+        if (Number.isFinite(start.getTime()) && Number.isFinite(end.getTime())) {
+          for (let cur = new Date(start); cur <= end; cur.setUTCDate(cur.getUTCDate() + 1)) {
+            const v = cur.toISOString().slice(0, 10);
+            if (!ranges.some(([from, to]) => v >= from && v <= to)) dates.push(new Date(cur));
+          }
+        }
+        const messages = [];
+        DP_WEEK_LABELS.forEach((day, idx) => {
+          const samples = dates.filter(d => (d.getUTCDay() + 6) % 7 === idx);
+          if (samples.length < 4) messages.push(`${day}：当前历史样本 ${samples.length} 次，少于 4 次，${mode === "analysis" ? "趋势判断" : "模型结果"}需谨慎。`);
+          const vals = samples.map(() => oaBaseMap.totalOrders.week[idx]).sort((a, b) => a - b);
+          if (vals.length >= 4) {
+            const q1 = vals[Math.floor((vals.length - 1) * 0.25)];
+            const q3 = vals[Math.floor((vals.length - 1) * 0.75)];
+            const iqr = q3 - q1;
+            const out = vals.filter(v => v < q1 - 2 * iqr || v > q3 + 2 * iqr);
+            if (out.length) messages.push(`${day}：发现 ${out.length} 条日期超出箱线范围（Q1 − 2×IQR 至 Q3 + 2×IQR）。`);
+          }
+        });
+        box.classList.add("has-alert");
+        box.classList.toggle("is-normal", messages.length === 0);
+        box.querySelector(".oa-quality-title").textContent = messages.length ? "⚠ 数据检测：发现异常或样本不足" : "数据检测：未发现异常";
+        box.querySelector("ul").innerHTML = (messages.length ? messages : ["当前范围内各星期几样本均不少于 4 次，未发现超出箱线范围的日期。"]).map(m => `<li>${esc(m)}</li>`).join("");
+      }
+
+      function ensureOaEditPopover() {
+        let pop = document.getElementById("oa-edit-popover");
+        if (pop) return pop;
+        pop = document.createElement("div");
+        pop.id = "oa-edit-popover";
+        pop.className = "oa-edit-popover";
+        pop.innerHTML = `<div class="oa-edit-popover-title" id="oa-pop-title">修改幅度</div><div class="oa-edit-popover-row"><select id="oa-pop-mode"><option value="raise">提高 %</option><option value="reduce">降低 %</option></select><input id="oa-pop-val" type="number" min="0" step="1" value="0" /></div><div class="oa-edit-popover-actions"><button type="button" id="oa-pop-cancel">取消</button><button type="button" class="primary" id="oa-pop-save">保存</button></div>`;
+        document.body.appendChild(pop);
+        pop.querySelector("#oa-pop-cancel").onclick = closeOaEditPopover;
+        pop.querySelector("#oa-pop-mode").onchange = () => {
+          const modeVal = pop.querySelector("#oa-pop-mode").value;
+          pop.querySelector("#oa-pop-val").disabled = modeVal === "none";
+          if (modeVal === "none") pop.querySelector("#oa-pop-val").value = "0";
+        };
+        pop.querySelector("#oa-pop-save").onclick = () => {
+          const target = oaState.editingTarget;
+          if (!target) return;
+          const mode = pop.querySelector("#oa-pop-mode").value;
+          const rawVal = Number(pop.querySelector("#oa-pop-val").value);
+          if (mode !== "none" && (!Number.isFinite(rawVal) || rawVal < 0)) {
+            showToast("请输入有效的非负数值", "warn");
+            return;
+          }
+          if (target.source === "model") {
+            if (!oaState.modelResult) oaState.modelResult = oaCalculateModel();
+            oaState.modelResult.adjustments[target.day] = (mode === "reduce" ? -1 : 1) * Math.round(rawVal);
+            oaUpdateModelPreview();
+          } else if (target.source === "dp-budget" && draft?.dp) {
+            draft.dp.adjustments[target.day] = mode === "none" ? 0 : (mode === "reduce" ? -1 : 1) * Number(rawVal.toFixed(1));
+            dpRenderSchedule();
+          } else if (target.source === "dp-budget-hour" && draft?.dp) {
+            draft.dp.hourlyPercent100[target.hour] = Number(rawVal.toFixed(2));
+            dpRenderSchedule();
+          } else if (target.source === "dp-bid" && draft?.dp) {
+            draft.dp.bidBlocks[target.day][target.period] = mode === "none"
+              ? { mode: "none", value: 0 }
+              : { mode, value: Number(rawVal.toFixed(2)) };
+            dpRenderSchedule();
+          }
+          closeOaEditPopover();
+        };
+        return pop;
+      }
+      function closeOaEditPopover() {
+        const pop = document.getElementById("oa-edit-popover");
+        if (pop) pop.classList.remove("open");
+        oaState.editingTarget = null;
+      }
+      function openOaEditPopover(target, anchor) {
+        const pop = ensureOaEditPopover();
+        oaState.editingTarget = target;
+        const titleEl = pop.querySelector("#oa-pop-title");
+        const modeEl = pop.querySelector("#oa-pop-mode");
+        const valEl = pop.querySelector("#oa-pop-val");
+        valEl.disabled = false;
+        if (target.source === "model") {
+          const val = (oaState.modelResult || oaCalculateModel()).adjustments[target.day];
+          titleEl.textContent = `修改预算幅度 · ${DP_WEEK_LABELS[target.day]}`;
+          modeEl.innerHTML = '<option value="raise">提高 %</option><option value="reduce">降低 %</option>';
+          modeEl.value = val < 0 ? "reduce" : "raise";
+          valEl.step = "1";
+          valEl.value = Math.abs(Math.round(Number(val || 0)));
+        } else if (target.source === "dp-budget") {
+          const val = Number(draft.dp.adjustments[target.day] || 0);
+          titleEl.textContent = `${DP_WEEK_LABELS[target.day]} · 预算调整`;
+          modeEl.innerHTML = '<option value="raise">提高 %</option><option value="reduce">降低 %</option><option value="none">不调整</option>';
+          modeEl.value = val > 0 ? "raise" : val < 0 ? "reduce" : "none";
+          valEl.step = "1";
+          valEl.value = Math.abs(val);
+          if (modeEl.value === "none") valEl.disabled = true;
+        } else if (target.source === "dp-budget-hour") {
+          const val = Number(draft.dp.hourlyPercent100[target.hour] || 0);
+          titleEl.textContent = `${DP_HOUR_LABELS[target.hour]}:00 · 每日分配占比`;
+          modeEl.innerHTML = '<option value="fixed">占比 %</option>';
+          modeEl.value = "fixed";
+          valEl.step = "0.5";
+          valEl.value = val;
+        } else if (target.source === "dp-bid") {
+          const cell = draft.dp.bidBlocks[target.day][target.period] || { mode: "none", value: 0 };
+          titleEl.textContent = `${DP_WEEK_LABELS[target.day]} ${DP_BID_PERIODS[target.period].label}`;
+          modeEl.innerHTML = '<option value="raise">提高 %</option><option value="reduce">降低 %</option><option value="fixed">固定值 $</option><option value="none">不调整</option>';
+          modeEl.value = cell.mode || "none";
+          valEl.step = "0.5";
+          valEl.value = Number(cell.value || 0);
+          if (modeEl.value === "none") valEl.disabled = true;
+        }
+        const rect = anchor.getBoundingClientRect();
+        pop.style.left = `${Math.min(window.innerWidth - 236, Math.max(8, rect.left - 30))}px`;
+        pop.style.top = `${Math.min(window.innerHeight - 150, rect.bottom + 6)}px`;
+        pop.classList.add("open");
+      }
+
+      function oaIsWholeWeekRange() {
+        const start = new Date(`${oaState.modelFilters.dateStart}T00:00:00Z`);
+        const end = new Date(`${oaState.modelFilters.dateEnd}T00:00:00Z`);
+        const days = Math.round((end - start) / 86400000) + 1;
+        return Number.isFinite(days) && days >= 7 && days % 7 === 0 && start.getUTCDay() === 0 && end.getUTCDay() === 6;
+      }
+      function oaCalculateModel() {
+        if (!oaIsWholeWeekRange()) throw new Error("时间范围必须按完整周选择：周日开始、周六结束");
+        const orders = oaBaseMap.totalOrders.week;
+        const acos = oaMetricMap.acos.week;
+        const cvr = oaBaseMap.cvr.week;
+        const model = oaState.modelType;
+        let dailyWeights;
+        let weightedScores = Array(7).fill(null);
+        if (model === "v2") {
+          const weights = [Number(oaState.weights.orders), Number(oaState.weights.acos), Number(oaState.weights.cvr)];
+          if (weights.some(v => !Number.isFinite(v) || v < 0) || Math.abs(weights.reduce((a, b) => a + b, 0) - 100) > 0.001) {
+            throw new Error("三个指标权重必须填写，且合计必须等于 100%");
+          }
+          const maxOrders = Math.max(...orders);
+          const minAcos = Math.min(...acos);
+          const maxCvr = Math.max(...cvr);
+          weightedScores = orders.map((v, i) => {
+            const os = (v / maxOrders) * 100;
+            const as = (minAcos / acos[i]) * 100;
+            const cs = (cvr[i] / maxCvr) * 100;
+            return (os * weights[0]) / 100 + (as * weights[1]) / 100 + (cs * weights[2]) / 100;
+          });
+          const scoreTotal = weightedScores.reduce((a, b) => a + b, 0);
+          dailyWeights = weightedScores.map(v => v / scoreTotal);
+        } else {
+          const totalOrders = orders.reduce((a, b) => a + b, 0);
+          dailyWeights = orders.map(v => v / totalOrders);
+          if (oaState.v3Method === "floor") {
+            const ranked = dailyWeights.map((value, index) => ({ value, index })).sort((a, b) => b.value - a.value);
+            const lower = ranked.slice(4);
+            const avg = lower.reduce((a, b) => a + b.value, 0) / lower.length;
+            lower.forEach(item => { dailyWeights[item.index] = avg; });
+          }
+        }
+        const adjustments = dailyWeights.map(v => Math.round((7 * v - 1) * 100));
+        return { model, orders, acos, cvr, weightedScores, dailyWeights, adjustments, originalAdjustments: [...adjustments] };
+      }
+      function oaHasBudgetEdits(res) {
+        return res.adjustments.some((v, i) => v !== res.originalAdjustments[i]);
+      }
+      function oaBudgetTotal(res) {
+        return res.adjustments.reduce((a, b) => a + Math.round(b), 0);
+      }
+      function oaUpdateModelPreview() {
+        const wsEl = document.getElementById("oa-weight-status");
+        const rowsEl = document.getElementById("oa-model-preview-rows");
+        const applyBtn = document.getElementById("oa-apply-model");
+        if (!wsEl || !rowsEl || !applyBtn) return;
+        const wSum = Number(oaState.weights.orders || 0) + Number(oaState.weights.acos || 0) + Number(oaState.weights.cvr || 0);
+        wsEl.textContent = `权重合计：${Number(wSum.toFixed(2))}%${Math.abs(wSum - 100) < 0.001 ? "" : "（必须等于 100%）"}`;
+        wsEl.classList.toggle("error", Math.abs(wSum - 100) >= 0.001);
+        try {
+          const res = oaState.modelResult || oaCalculateModel();
+          const totalAdj = oaBudgetTotal(res);
+          const edited = oaHasBudgetEdits(res);
+          const reasonWrap = document.getElementById("oa-model-reason-wrap");
+          const reasonInput = document.getElementById("oa-model-reason");
+          if (reasonWrap) reasonWrap.classList.toggle("show", edited);
+          if (reasonInput) reasonInput.required = edited;
+          const totalOrders = res.orders.reduce((a, b) => a + b, 0);
+          const totalSpend = oaBaseMap.spend.week.reduce((a, b) => a + b, 0);
+          const totalSales = oaBaseMap.sales.week.reduce((a, b) => a + b, 0);
+          const totalClicks = oaBaseMap.clicks.week.reduce((a, b) => a + b, 0);
+          const totalAdOrders = oaBaseMap.adOrders.week.reduce((a, b) => a + b, 0);
+          const totalAcos = (totalSpend / totalSales) * 100;
+          const totalCvr = (totalAdOrders / totalClicks) * 100;
+          const bodyRows = DP_WEEK_LABELS.map((day, idx) => {
+            const adj = res.adjustments[idx];
+            return `<tr><td>${day}</td><td>${oaFormatNum(res.orders[idx])}</td><td>${res.acos[idx].toFixed(2)}%</td><td>${res.cvr[idx].toFixed(2)}%</td><td>${(res.dailyWeights[idx] * 100).toFixed(2)}%</td><td class="oa-preview-editable ${adj >= 0 ? "oa-preview-positive" : "oa-preview-negative"}" data-oa-edit-day="${idx}">${adj >= 0 ? "+" : ""}${Math.round(adj)}%</td></tr>`;
+          }).join("");
+          rowsEl.innerHTML = `${bodyRows}<tr class="oa-preview-total ${totalAdj !== 0 ? "invalid" : ""}"><td>合计</td><td>${oaFormatNum(totalOrders)}</td><td>${totalAcos.toFixed(2)}%</td><td>${totalCvr.toFixed(2)}%</td><td>100%</td><td>${totalAdj >= 0 ? "+" : ""}${totalAdj}%</td></tr>`;
+          rowsEl.querySelectorAll("[data-oa-edit-day]").forEach(td => {
+            td.onclick = () => openOaEditPopover({ source: "model", day: Number(td.dataset.oaEditDay) }, td);
+          });
+          applyBtn.disabled = false;
+        } catch (err) {
+          rowsEl.innerHTML = `<tr><td colspan="6" style="height:52px;text-align:center;color:#f56c6c">${esc(err.message)}</td></tr>`;
+          applyBtn.disabled = true;
+        }
+      }
+      function renderOaModelExclusionsHTML() {
+        return oaState.modelExclusions.map((ex, idx) => `<div class="oa-exclusion-row" data-oa-mex-row="${idx}"><span class="oa-range-picker"><input class="oa-range-display" value="${ex.start || ex.end ? `${esc(ex.start || "开始日期")} – ${esc(ex.end || "结束日期")}` : ""}" placeholder="开始日期 – 结束日期" readonly /><input type="date" data-oa-mex-start="${idx}" value="${esc(ex.start)}" /><input type="date" data-oa-mex-end="${idx}" value="${esc(ex.end)}" /></span><button type="button" class="dp-icon-btn" data-oa-mex-del="${idx}" title="删除">×</button></div>`).join("");
+      }
+      function openOaModelModal() {
+        oaState.modelOpen = true;
+        const root = document.getElementById("model-modal-root");
+        if (!root) return;
+        const mf = oaState.modelFilters;
+        root.innerHTML = `
+          <div class="oa-model-overlay open" id="oa-model-overlay"></div>
+          <section class="oa-model-modal open" id="oa-model-modal" role="dialog" aria-modal="true" aria-label="按模型生成分配比例">
+            <header class="oa-model-head"><div class="oa-model-title">按模型生成分配比例</div><button type="button" class="oa-model-close" id="oa-model-close">×</button></header>
+            <div class="oa-model-body">
+              <section class="oa-model-section">
+                <h3 class="oa-model-section-title">数据参考范围</h3>
+                <div class="oa-model-grid">
+                  <label class="oa-model-field"><span>平台 / 站点 / 店铺</span><select id="oa-mf-store">${options(["Amazon / US / topshoesUS", "Amazon / CA / topshoesCA", "Amazon / UK / topshoesUK"], mf.store)}</select></label>
+                  <label class="oa-model-field"><span>CT</span><select id="oa-mf-ct">${options(["全部 CT", "US-Women", "US-Men"], mf.ct)}</select></label>
+                  <label class="oa-model-field"><span>类目</span><select id="oa-mf-cat">${options(["全部类目", "Women / Walking Shoes", "Women / Sneakers"], mf.category)}</select></label>
+                  <label class="oa-model-field"><span>品牌</span><select id="oa-mf-brand">${options(["全部品牌", "TopShoes", "UrbanStep"], mf.brand)}</select></label>
+                  <label class="oa-model-field"><span>Style</span><select id="oa-mf-style">${options(["全部 Style", "WALK-ARCH-001", "WALK-CLOUD-002"], mf.style)}</select></label>
+                  <label class="oa-model-field"><span><span class="req"></span>时间范围（周日–周六）</span><span class="oa-range-picker"><input class="oa-range-display" id="oa-mf-range-display" value="${esc(mf.dateStart)} – ${esc(mf.dateEnd)}" readonly /><input id="oa-mf-start" type="date" value="${esc(mf.dateStart)}" /><input id="oa-mf-end" type="date" value="${esc(mf.dateEnd)}" /></span></label>
+                  <div class="oa-model-field full"><span>排除时间范围（可添加多个）</span><div class="oa-exclusion-list" id="oa-mex-list">${renderOaModelExclusionsHTML()}</div><button type="button" class="oa-add-range" id="oa-add-mex">＋ 添加排除时间范围</button></div>
+                  <div class="oa-model-field full oa-model-filter-actions"><button type="button" id="oa-mf-reset">重置</button><button type="button" class="primary" id="oa-mf-query">查询</button></div>
+                  <div class="oa-model-field full"><div class="oa-quality" id="oa-model-quality"><div class="oa-quality-title">⚠ 数据检查异常检测</div><ul></ul></div></div>
+                </div>
+              </section>
+              <section class="oa-model-section">
+                <h3 class="oa-model-section-title">模型选取</h3>
+                <div class="dp-inline-options">
+                  <label class="dp-option"><input type="radio" name="oa-model-type" value="v2" ${oaState.modelType === "v2" ? "checked" : ""} /> V2 权重模型</label>
+                  <label class="dp-option"><input type="radio" name="oa-model-type" value="v3" ${oaState.modelType === "v3" ? "checked" : ""} /> V3 订单占比模型</label>
+                </div>
+                <div class="oa-model-pane ${oaState.modelType === "v2" ? "active" : ""}" id="oa-v2-pane">
+                  <div class="oa-weight-grid">
+                    <label class="oa-model-field"><span>总订单量权重（Ws）</span><span class="oa-weight-input"><input type="number" id="oa-w-orders" min="0" max="100" value="${oaState.weights.orders}" /><span>%</span></span></label>
+                    <label class="oa-model-field"><span>ACOS 权重（Wa）</span><span class="oa-weight-input"><input type="number" id="oa-w-acos" min="0" max="100" value="${oaState.weights.acos}" /><span>%</span></span></label>
+                    <label class="oa-model-field"><span>转化率权重（Wc）</span><span class="oa-weight-input"><input type="number" id="oa-w-cvr" min="0" max="100" value="${oaState.weights.cvr}" /><span>%</span></span></label>
+                  </div>
+                  <div class="oa-weight-status" id="oa-weight-status">权重合计：100%</div>
+                  <div class="oa-model-note">每日加权得分 = 总订单量分数 × Ws + ACOS 分数 × Wa + 转化率分数 × Wc；预算幅度 =（7 × 每日权重 − 1）× 100%。</div>
+                </div>
+                <div class="oa-model-pane ${oaState.modelType === "v3" ? "active" : ""}" id="oa-v3-pane">
+                  <div class="dp-inline-options">
+                    <label class="dp-option"><input type="radio" name="oa-v3-method" value="full" ${oaState.v3Method === "full" ? "checked" : ""} /> 完全按总订单占比</label>
+                    <label class="dp-option"><input type="radio" name="oa-v3-method" value="floor" ${oaState.v3Method === "floor" ? "checked" : ""} /> 保证最低预算的前提下的总订单占比</label>
+                  </div>
+                  <div class="oa-model-note">完全分配：周 x 订单占比 × 7 − 1；保证最低预算：前四名按各自占比计算，后三名统一使用后三名平均占比计算。</div>
+                </div>
+                <div class="oa-preview-wrap"><table class="oa-preview-table"><thead><tr><th>星期</th><th>总订单量</th><th>ACOS</th><th>转化率</th><th>每日权重</th><th>预算幅度（点击可微调）</th></tr></thead><tbody id="oa-model-preview-rows"></tbody></table></div>
+                <div class="oa-model-reason" id="oa-model-reason-wrap"><label for="oa-model-reason"><span class="req"></span>修改原因</label><textarea id="oa-model-reason" placeholder="请填写原因，方便我们后续对模型进行优化"></textarea></div>
+              </section>
+            </div>
+            <footer class="oa-model-foot"><button type="button" id="oa-model-cancel">取消</button><button type="button" class="primary" id="oa-apply-model">确定并生成</button></footer>
+          </section>`;
+        oaBindModelModalEvents();
+        oaRenderQuality("oa-model-quality", "model");
+        oaUpdateModelPreview();
+      }
+      function closeOaModelModal() {
+        closeOaEditPopover();
+        oaState.modelOpen = false;
+        const root = document.getElementById("model-modal-root");
+        if (root) root.innerHTML = "";
+      }
+      function oaBindRangeDisplays(scopeEl) {
+        scopeEl.querySelectorAll(".oa-range-picker").forEach(picker => {
+          const disp = picker.querySelector(".oa-range-display");
+          if (disp) disp.onclick = e => { e.stopPropagation(); picker.classList.toggle("open"); };
+        });
+      }
+      function oaBindModelModalEvents() {
+        const modal = document.getElementById("oa-model-modal");
+        if (!modal) return;
+        oaBindRangeDisplays(modal);
+        document.getElementById("oa-model-overlay").onclick = closeOaModelModal;
+        document.getElementById("oa-model-close").onclick = closeOaModelModal;
+        document.getElementById("oa-model-cancel").onclick = closeOaModelModal;
+        [["#oa-mf-store", "store"], ["#oa-mf-ct", "ct"], ["#oa-mf-cat", "category"], ["#oa-mf-brand", "brand"], ["#oa-mf-style", "style"]].forEach(([sel, k]) => {
+          const el = modal.querySelector(sel);
+          if (el) el.onchange = e => { oaState.modelFilters[k] = e.target.value; };
+        });
+        const updateDateRange = () => {
+          oaState.modelFilters.dateStart = modal.querySelector("#oa-mf-start").value;
+          oaState.modelFilters.dateEnd = modal.querySelector("#oa-mf-end").value;
+          modal.querySelector("#oa-mf-range-display").value = `${oaState.modelFilters.dateStart} – ${oaState.modelFilters.dateEnd}`;
+          oaState.modelResult = null;
+          oaRenderQuality("oa-model-quality", "model");
+          oaUpdateModelPreview();
+        };
+        modal.querySelector("#oa-mf-start").oninput = updateDateRange;
+        modal.querySelector("#oa-mf-end").oninput = updateDateRange;
+        const bindMexList = () => {
+          const listEl = modal.querySelector("#oa-mex-list");
+          oaBindRangeDisplays(listEl);
+          listEl.querySelectorAll("[data-oa-mex-start]").forEach(inp => inp.oninput = e => {
+            const idx = Number(inp.dataset.oaMexStart);
+            oaState.modelExclusions[idx].start = e.target.value;
+            const row = listEl.querySelector(`[data-oa-mex-row="${idx}"]`);
+            row.querySelector(".oa-range-display").value = `${oaState.modelExclusions[idx].start || "开始日期"} – ${oaState.modelExclusions[idx].end || "结束日期"}`;
+            oaState.modelResult = null;
+            oaRenderQuality("oa-model-quality", "model");
+            oaUpdateModelPreview();
+          });
+          listEl.querySelectorAll("[data-oa-mex-end]").forEach(inp => inp.oninput = e => {
+            const idx = Number(inp.dataset.oaMexEnd);
+            oaState.modelExclusions[idx].end = e.target.value;
+            const row = listEl.querySelector(`[data-oa-mex-row="${idx}"]`);
+            row.querySelector(".oa-range-display").value = `${oaState.modelExclusions[idx].start || "开始日期"} – ${oaState.modelExclusions[idx].end || "结束日期"}`;
+            oaState.modelResult = null;
+            oaRenderQuality("oa-model-quality", "model");
+            oaUpdateModelPreview();
+          });
+          listEl.querySelectorAll("[data-oa-mex-del]").forEach(btn => btn.onclick = () => {
+            oaState.modelExclusions.splice(Number(btn.dataset.oaMexDel), 1);
+            listEl.innerHTML = renderOaModelExclusionsHTML();
+            bindMexList();
+            oaState.modelResult = null;
+            oaRenderQuality("oa-model-quality", "model");
+            oaUpdateModelPreview();
+          });
+        };
+        bindMexList();
+        modal.querySelector("#oa-add-mex").onclick = () => {
+          oaState.modelExclusions.push({ start: "", end: "" });
+          modal.querySelector("#oa-mex-list").innerHTML = renderOaModelExclusionsHTML();
+          bindMexList();
+        };
+        modal.querySelector("#oa-mf-query").onclick = () => {
+          oaState.modelResult = null;
+          closeOaEditPopover();
+          const reasonEl = modal.querySelector("#oa-model-reason");
+          if (reasonEl) reasonEl.value = "";
+          oaRenderQuality("oa-model-quality", "model");
+          oaUpdateModelPreview();
+          showToast("已刷新数据检测与模型计算结果", "info");
+        };
+        modal.querySelector("#oa-mf-reset").onclick = () => {
+          oaState.modelFilters = { store: "Amazon / US / topshoesUS", ct: "全部 CT", category: "全部类目", brand: "全部品牌", style: "全部 Style", dateStart: "2026-08-09", dateEnd: "2026-09-05" };
+          oaState.modelExclusions = [{ start: "", end: "" }];
+          oaState.modelResult = null;
+          closeOaEditPopover();
+          openOaModelModal();
+          showToast("数据参考范围已重置", "info");
+        };
+        modal.querySelectorAll('[name="oa-model-type"]').forEach(r => r.onchange = () => {
+          oaState.modelType = r.value;
+          oaState.modelResult = null;
+          modal.querySelector("#oa-v2-pane").classList.toggle("active", oaState.modelType === "v2");
+          modal.querySelector("#oa-v3-pane").classList.toggle("active", oaState.modelType === "v3");
+          oaUpdateModelPreview();
+        });
+        [["#oa-w-orders", "orders"], ["#oa-w-acos", "acos"], ["#oa-w-cvr", "cvr"]].forEach(([sel, k]) => {
+          modal.querySelector(sel).oninput = e => {
+            oaState.weights[k] = Number(e.target.value);
+            oaState.modelResult = null;
+            oaUpdateModelPreview();
+          };
+        });
+        modal.querySelectorAll('[name="oa-v3-method"]').forEach(r => r.onchange = () => {
+          oaState.v3Method = r.value;
+          oaState.modelResult = null;
+          oaUpdateModelPreview();
+        });
+        modal.querySelector("#oa-apply-model").onclick = () => {
+          try {
+            const res = oaState.modelResult || oaCalculateModel();
+            const reasonEl = modal.querySelector("#oa-model-reason");
+            const reason = reasonEl ? reasonEl.value.trim() : "";
+            if (oaHasBudgetEdits(res) && !reason) {
+              if (reasonEl) reasonEl.focus();
+              showToast("请填写修改原因", "warn");
+              return;
+            }
+            const total = oaBudgetTotal(res);
+            if (res.adjustments.some(v => !Number.isInteger(Number(v)))) {
+              showToast("预算幅度必须为整数百分比", "warn");
+              return;
+            }
+            if (total !== 0) {
+              showToast(`预算幅度合计必须等于 0%，当前为 ${total > 0 ? "+" : ""}${total}%`, "warn");
+              return;
+            }
+            res.modificationReason = oaHasBudgetEdits(res) ? reason : "";
+            oaState.modelResult = res;
+            if (draft?.dp) {
+              draft.dp.modelResult = structuredClone(res);
+              draft.dp.allocationMode = "adjust";
+              draft.dp.adjustments = res.adjustments.map(v => Math.round(Number(v)));
+              const allocAdj = document.querySelector('input[name="dp-alloc"][value="adjust"]');
+              if (allocAdj) allocAdj.checked = true;
+              const sumNote = document.getElementById("dp-percent-sum");
+              if (sumNote) sumNote.textContent = "";
+              dpRenderSchedule();
+            }
+            closeOaModelModal();
+            showToast(`已按${res.model === "v2" ? "V2 权重模型" : "V3 订单占比模型"}生成并写入分配比例`);
+          } catch (err) {
+            showToast(err.message, "warn");
+          }
+        };
+      }
+
+      function dpRenderSchedule() {
+        const slot = document.getElementById("dp-schedule-slot");
+        if (!slot || !draft?.dp) return;
+        const dp = draft.dp;
+        const isBid = draft.type === "分时竞价";
+        const timeGroups = ["00:00–06:00", "06:00–12:00", "12:00–18:00", "18:00–24:00"];
+        const groupHead = timeGroups.map(l => `<th class="dp-group-head" colspan="6">${l}</th>`).join("");
+        const hourHead = DP_HOUR_LABELS.map(h => `<th>${Number(h)}</th>`).join("");
+        const sumNote = document.getElementById("dp-percent-sum");
+        if (sumNote) {
+          if (!isBid && dp.allocationMode === "percent100") {
+            const sum = dp.hourlyPercent100.reduce((a, b) => a + Number(b || 0), 0);
+            const ok = Math.abs(sum - 100) <= 0.01;
+            sumNote.innerHTML = `<span style="font-size:12px;color:${ok ? "#55b72d" : "#f56c6c"}">每日 24 小时合计：${Number(sum.toFixed(2))}%${ok ? " ✓" : "（需等于 100%）"}</span>`;
+          } else {
+            sumNote.innerHTML = "";
+          }
+        }
+        if (dp.viewMode === "calendar") {
+          const body = DP_WEEK_LABELS.map((day, di) => {
+            const cells = DP_HOUR_LABELS.map((_, hi) => {
+              const periodIdx = Math.floor(hi / 6);
+              if (isBid) {
+                const blk = dp.bidBlocks[di][periodIdx] || { mode: "none", value: 0 };
+                const clsMode = blk.mode === "none" ? "" : blk.mode;
+                const edge = hi % 6 === 0 ? "first" : hi % 6 === 5 ? "last" : "";
+                const txt = blk.mode === "raise" ? `+${blk.value}%` : blk.mode === "reduce" ? `-${blk.value}%` : blk.mode === "fixed" ? `$${blk.value}` : "";
+                return `<td class="${clsMode} ${edge} ${readOnly ? "" : "dp-editable"}" data-dp-bid="${di}:${periodIdx}">${txt}</td>`;
+              }
+              if (dp.allocationMode === "percent100") {
+                const pct = Number(dp.hourlyPercent100[hi] || 0);
+                const edge = hi === 0 ? "first" : hi === 23 ? "last" : "";
+                return `<td class="${pct > 0 ? "fixed" : ""} ${edge} ${readOnly ? "" : "dp-editable"}" data-dp-hour="${di}:${hi}">${pct ? pct + "%" : ""}</td>`;
+              }
+              const adj = Number(dp.adjustments[di] || 0);
+              const clsMode = adj > 0 ? "raise" : adj < 0 ? "reduce" : "";
+              const edge = hi === 0 ? "first" : hi === 23 ? "last" : "";
+              const txt = adj ? `${adj > 0 ? "+" : ""}${Number(adj.toFixed(1))}%` : "";
+              return `<td class="${clsMode} ${edge} ${readOnly ? "" : "dp-editable"}" data-dp-day="${di}">${txt}</td>`;
+            }).join("");
+            return `<tr><td>${day}</td>${cells}</tr>`;
+          }).join("");
+          const legend = isBid
+            ? '<div class="dp-calendar-legend"><span><i class="dp-legend-line"></i>提升竞价</span><span><i class="dp-legend-line red"></i>降低竞价</span><span><i class="dp-legend-line blue"></i>固定竞价</span><span><i class="dp-legend-box"></i>未设置</span></div>'
+            : dp.allocationMode === "percent100"
+              ? '<div class="dp-calendar-legend"><span><i class="dp-legend-line blue"></i>按每日基准预算百分比分配（合计 100%）</span><span><i class="dp-legend-box"></i>未设置</span></div>'
+              : '<div class="dp-calendar-legend"><span><i class="dp-legend-line"></i>提升预算</span><span><i class="dp-legend-line red"></i>降低预算</span><span><i class="dp-legend-box"></i>未设置（按基准预算）</span></div>';
+          slot.innerHTML = `<div class="dp-calendar-wrap"><table class="dp-calendar-table"><thead><tr><th rowspan="2">星期/时间</th>${groupHead}</tr><tr>${hourHead}</tr></thead><tbody>${body}</tbody></table></div>${legend}`;
+          if (!readOnly) {
+            slot.querySelectorAll("[data-dp-day]").forEach(td => td.onclick = () => openOaEditPopover({ source: "dp-budget", day: Number(td.dataset.dpDay) }, td));
+            slot.querySelectorAll("[data-dp-hour]").forEach(td => td.onclick = () => {
+              const [day, hour] = td.dataset.dpHour.split(":").map(Number);
+              openOaEditPopover({ source: "dp-budget-hour", day, hour }, td);
+            });
+            slot.querySelectorAll("[data-dp-bid]").forEach(td => td.onclick = () => {
+              const [day, period] = td.dataset.dpBid.split(":").map(Number);
+              openOaEditPopover({ source: "dp-bid", day, period }, td);
+            });
+          }
+          return;
+        }
+        if (isBid) {
+          const rows = [];
+          DP_WEEK_LABELS.forEach((day, di) => {
+            dp.bidBlocks[di].forEach((blk, pi) => {
+              const text = blk.mode === "raise" ? `提高 ${blk.value}%` : blk.mode === "reduce" ? `降低 ${blk.value}%` : blk.mode === "fixed" ? `固定竞价 $${blk.value}` : "不调整";
+              const cls = blk.mode === "raise" ? "dp-green" : blk.mode === "reduce" ? "dp-red" : blk.mode === "fixed" ? "dp-blue" : "";
+              rows.push(`<div class="dp-rule-list-row"><strong>${day}</strong><span>${DP_BID_PERIODS[pi].label}</span><span class="${cls}">${text}</span></div>`);
+            });
+          });
+          slot.innerHTML = `<div class="dp-rule-list">${rows.join("")}</div>`;
+        } else if (dp.allocationMode === "percent100") {
+          const rows = DP_HOUR_LABELS.map((h, hi) => `<div class="dp-rule-list-row"><strong>每天</strong><span>${h}:00–${DP_HOUR_LABELS[(hi + 1) % 24]}:00</span><span class="dp-blue">分配 ${dp.hourlyPercent100[hi]}%</span></div>`);
+          slot.innerHTML = `<div class="dp-rule-list">${rows.join("")}</div>`;
+        } else {
+          const rows = DP_WEEK_LABELS.map((day, di) => {
+            const v = Number(dp.adjustments[di] || 0);
+            const text = v > 0 ? `提高 ${Number(v.toFixed(1))}%` : v < 0 ? `降低 ${Math.abs(Number(v.toFixed(1)))}%` : "不调整（按基准预算）";
+            const cls = v > 0 ? "dp-green" : v < 0 ? "dp-red" : "";
+            return `<div class="dp-rule-list-row"><strong>${day}</strong><span>00:00–24:00</span><span class="${cls}">${text}</span></div>`;
+          });
+          slot.innerHTML = `<div class="dp-rule-list">${rows.join("")}</div>`;
+        }
+      }
+
+      function dpRenderExclusionsHTML(dp) {
+        const rows = (dp.excludeDates || []).map((ex, i) => `<div class="dp-exclude-row"><input type="date" data-dp-ex-start="${i}" value="${esc(ex.start)}" style="width:170px" /> <span>至</span> <input type="date" data-dp-ex-end="${i}" value="${esc(ex.end)}" style="width:170px" />${readOnly ? "" : `<button type="button" class="dp-icon-btn" data-dp-ex-del="${i}" title="删除">×</button>`}</div>`).join("");
+        return `<div class="dp-exclude-list">${rows}${readOnly ? "" : '<div><button type="button" class="oa-add-range" id="dp-add-exclude">＋ 添加排除日期</button></div>'}</div>`;
+      }
+
+      function renderOaExclusionsHTML() {
+        return oaState.analysisExclusions.map((ex, i) => `<div class="oa-exclusion-row" data-oa-aex-row="${i}"><span class="oa-range-picker"><input class="oa-range-display" value="${ex.start || ex.end ? `${esc(ex.start || "开始日期")} – ${esc(ex.end || "结束日期")}` : ""}" placeholder="开始日期 – 结束日期" readonly /><input type="date" data-oa-aex-start="${i}" value="${esc(ex.start)}" /><input type="date" data-oa-aex-end="${i}" value="${esc(ex.end)}" /></span><button type="button" class="dp-icon-btn" data-oa-aex-del="${i}" title="删除">×</button></div>`).join("");
+      }
+
+      function renderDaypartingTemplate() {
+        const dp = draft.dp || (draft.dp = defaultDaypartingConfig(draft.type));
+        const isBid = draft.type === "分时竞价";
+        const existingSiteDisabled = Boolean(draft.id) && !readOnly;
+        const baseTerm = isBid ? "基准竞价" : "基准预算";
+        const appliedLabel = isBid ? "应用时投放竞价" : "应用时广告预算";
+        const setLabel = isBid ? "设置基准竞价" : "设置基准预算";
+        const adjustUnit = dp.baseAdjustType.includes("%") ? "%" : "$";
+        const rollbackOptions = ["不回调", baseTerm, "固定值", appliedLabel];
+        const oaSectionHTML = isBid ? "" : `
+          <section class="original-section oa-section" id="oa-section">
+            <div class="oa-head">
+              <div class="oa-switch-wrap">
+                <button type="button" class="oa-switch ${oaState.enabled ? "on" : ""}" id="oa-analysis-switch" aria-label="出单分析开关"></button>
+                <span class="oa-switch-label">出单分析</span>
+              </div>
+              <div class="oa-view-switch" role="tablist" aria-label="展示视图">
+                <button type="button" class="${oaState.view === "chart" ? "active" : ""}" data-oa-view="chart">图</button>
+                <button type="button" class="${oaState.view === "table" ? "active" : ""}" data-oa-view="table">表格</button>
+              </div>
+            </div>
+            <div class="oa-body ${oaState.enabled ? "" : "collapsed"}" id="oa-body">
+              <div class="oa-toolbar">
+                <select id="oa-f-store" aria-label="店铺"><option value="">店铺</option>${options(["topshoesUS", "topshoesCA", "topshoesUK"], oaState.filters.store)}</select>
+                <select id="oa-f-style" aria-label="Style"><option value="">Style</option>${options(["WALK-ARCH-001", "WALK-CLOUD-002", "RUN-FLEX-008"], oaState.filters.style)}</select>
+                <select id="oa-f-ct" aria-label="CT"><option value="">CT</option>${options(["US-Women", "US-Men", "CA-Women"], oaState.filters.ct)}</select>
+                <select id="oa-f-cat" aria-label="类目"><option value="">类目</option>${options(["Women / Walking Shoes", "Women / Sneakers", "Men / Running Shoes"], oaState.filters.category)}</select>
+                <select id="oa-f-brand" aria-label="品牌"><option value="">品牌</option>${options(["TopShoes", "UrbanStep"], oaState.filters.brand)}</select>
+                <div class="oa-range-picker"><input class="oa-range-display" id="oa-f-range-display" value="${esc(oaState.filters.dateStart)} – ${esc(oaState.filters.dateEnd)}" readonly /><input id="oa-f-start" type="date" value="${esc(oaState.filters.dateStart)}" /><input id="oa-f-end" type="date" value="${esc(oaState.filters.dateEnd)}" /></div>
+                <button type="button" id="oa-reset-btn">重置</button>
+                <button type="button" class="primary" id="oa-query-btn">查询</button>
+              </div>
+              <div class="oa-exclusions">
+                <div class="oa-exclusions-head"><span>排除日期（可添加多个）</span><span class="muted">用于出单分析及趋势数据</span></div>
+                <div class="oa-exclusion-list" id="oa-aex-list">${renderOaExclusionsHTML()}</div>
+                <button type="button" class="oa-add-range" id="oa-add-aex">＋ 添加排除日期</button>
+              </div>
+              <div class="oa-trend-config"><div class="oa-shared-metrics" id="oa-shared-metrics"></div></div>
+              <div class="oa-quality" id="oa-analysis-quality"><div class="oa-quality-title">⚠ 数据检查异常检测</div><ul></ul></div>
+              <div class="oa-content">
+                <div class="oa-view ${oaState.view === "chart" ? "active" : ""}" id="oa-chart-view">
+                  <div class="oa-chart-grid">
+                    <article class="oa-chart-card"><div class="oa-card-head"><h4 class="oa-card-title">小时分析</h4></div><div class="oa-chart-stage" id="oa-hour-chart"></div></article>
+                    <article class="oa-chart-card"><div class="oa-card-head"><h4 class="oa-card-title">周天分析</h4></div><div class="oa-chart-stage" id="oa-week-chart"></div></article>
+                  </div>
+                </div>
+                <div class="oa-view ${oaState.view === "table" ? "active" : ""}" id="oa-table-view">
+                  <div class="oa-table-grid">
+                    <article class="oa-table-card"><div class="oa-table-scroll"><table class="oa-table"><thead><tr><th>时间</th><th>花费</th><th>花费占比</th><th>广告销售额</th><th>广告销售额占比</th><th>ROAS</th><th>ACOS</th><th>广告订单量</th><th>广告订单量占比</th><th>订单成本</th><th>转化率</th><th>点击量</th><th>点击量占比</th><th>点击率</th><th>点击成本</th><th>曝光量</th><th>曝光量占比</th><th>总订单量</th><th>总订单量占比</th><th>总销售额</th><th>总销售额占比</th></tr></thead><tbody id="oa-hour-rows"></tbody></table></div></article>
+                    <article class="oa-table-card"><div class="oa-table-scroll"><table class="oa-table"><thead><tr><th>周期</th><th>花费</th><th>花费占比</th><th>广告销售额</th><th>广告销售额占比</th><th>ROAS</th><th>ACOS</th><th>广告订单量</th><th>广告订单量占比</th><th>订单成本</th><th>转化率</th><th>点击量</th><th>点击量占比</th><th>点击率</th><th>点击成本</th><th>曝光量</th><th>曝光量占比</th><th>总订单量</th><th>总订单量占比</th><th>总销售额</th><th>总销售额占比</th></tr></thead><tbody id="oa-week-rows"></tbody></table></div></article>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>`;
+        const notesHTML = isBid
+          ? `说明：<br>1、每次分时竞价均在「基准竞价」基础上按日历设定执行，仅在设置的时间段内生效，非设置时段自动恢复基准竞价；<br>2、生效期内在系统内手动修改竞价且模板选择「${appliedLabel}」时同步更新基准竞价，Amazon 后台修改不更新；<br>3、同类互斥替换不触发原模板失效回调；原模板进行中时按当前基准底数（base_anchor）继承计算新基准竞价，并在下一个整点生效。`
+          : `说明：<br>1、分时调整预算支持 SP/SD/SB“每日预算”活动，每次均基于「基准预算」执行，非生效时段自动恢复基准预算；<br>2、生效期内在系统内手动修改预算（或规则同步修改基准预算）将同步更新基准底数（base_anchor）与基准预算，Amazon 后台修改不更新；<br>3、互斥替换（分时预算 ↔ 预算优化）不触发原模板失效回调；原模板进行中时取原 base_anchor 作为底数按新模板配置重算，在下一个整点生效。`;
+        rootMain.innerHTML = stepsHTML() + `
+          <section class="original-section">
+            <h3>基础信息</h3>
+            <div class="original-fields ${readOnly ? "readonly" : ""}">
+              <div class="original-field"><label class="req">自动化类型</label><select disabled><option>${esc(draft.type)}</option></select></div>
+              <div class="original-field"><label class="req">模板名称</label><input id="template-name" placeholder="请输入" value="${esc(draft.name)}" /></div>
+              <div class="original-field">
+                <label class="req">有效日期</label>
+                <div class="radio-line">
+                  <label><input type="radio" name="valid" value="任何日期" ${draft.dateMode === "任何日期" ? "checked" : ""} /> 任何日期</label>
+                  <label><input type="radio" name="valid" value="指定日期" ${draft.dateMode === "指定日期" ? "checked" : ""} /> 指定日期</label>
+                </div>
+                ${draft.dateMode === "指定日期" ? `<div class="date-line"><input type="date" id="start" value="${esc(draft.start)}" /> 至 <input type="date" id="end" value="${esc(draft.end)}" /></div>` : ""}
+                <label class="exclude-line"><input type="checkbox" id="exclude-date" ${draft.excludeDate ? "checked" : ""} /> 排除日期</label>
+                ${draft.excludeDate ? dpRenderExclusionsHTML(dp) : ""}
+              </div>
+              <div class="original-field"><label class="req">适用站点</label><select id="template-site" ${existingSiteDisabled ? "disabled" : ""}><option value="">请选择</option>${options(["US", "CA", "DE", "UK", "FR"], draft.site)}</select></div>
+              <div id="notify-field-slot">${renderNotifyFieldHTML()}</div>
+              <div id="admin-field-slot">${renderAdminFieldHTML()}</div>
+            </div>
+          </section>
+          <section class="original-section ${readOnly ? "readonly" : ""}">
+            <h3>规则设置</h3>
+            <div class="dp-block">
+              <div class="dp-label"><span class="req"></span>${baseTerm}</div>
+              <div class="dp-inline-options">
+                <label class="dp-option"><input type="radio" name="dp-base-mode" value="applied" ${dp.baseMode === "applied" ? "checked" : ""} /> ${appliedLabel} <i class="dp-help" title="按首次应用或交接底数计算">?</i></label>
+                ${dp.baseMode === "applied" ? `<select id="dp-base-adjust" class="dp-compact-select">${options(BASE_ADJUST_TYPES, dp.baseAdjustType)}</select>${dp.baseAdjustType !== "不上浮" ? `<span class="dp-num-wrap"><input type="number" id="dp-base-adjust-val" min="0" step="0.5" placeholder="请输入" value="${esc(dp.baseAdjustValue)}" /><span class="dp-num-unit">${adjustUnit}</span></span>` : ""}` : ""}
+                <label class="dp-option"><input type="radio" name="dp-base-mode" value="fixed" ${dp.baseMode === "fixed" ? "checked" : ""} /> ${setLabel} <i class="dp-help" title="固定使用此处设定的基准值">?</i></label>
+                ${dp.baseMode === "fixed" ? `<span class="dp-num-wrap"><input type="number" id="dp-base-fixed-val" min="0" step="0.5" placeholder="请输入固定值" value="${esc(dp.baseFixedValue)}" /><span class="dp-num-unit">$</span></span>` : ""}
+              </div>
+            </div>
+            ${!isBid ? `
+            <div class="dp-block">
+              <div class="dp-label"><span class="req"></span>预算分配</div>
+              <div class="dp-inline-options">
+                <label class="dp-option"><input type="radio" name="dp-alloc" value="percent100" ${dp.allocationMode === "percent100" ? "checked" : ""} /> 按100%进行分配 <i class="dp-help" title="24 小时占比之和须为 100%">?</i></label>
+                <label class="dp-option"><input type="radio" name="dp-alloc" value="adjust" ${dp.allocationMode === "adjust" ? "checked" : ""} /> 提高或降低 <i class="dp-help" title="按每日或模型生成的涨跌比例执行">?</i></label>
+              </div>
+            </div>` : ""}
+            <div class="dp-rule-toolbar">
+              <div style="display:flex;align-items:center;gap:12px">
+                <div class="dp-segment" aria-label="规则展示模式">
+                  <button type="button" data-dp-view="list" class="${dp.viewMode === "list" ? "active" : ""}">列表</button>
+                  <button type="button" data-dp-view="calendar" class="${dp.viewMode === "calendar" ? "active" : ""}">日历模式</button>
+                </div>
+                <span id="dp-percent-sum"></span>
+              </div>
+              ${!isBid && !readOnly ? '<button type="button" class="dp-model-btn" id="oa-open-model">✦ 按模型生成</button>' : ""}
+            </div>
+            <div id="dp-schedule-slot"></div>
+          </section>
+          ${oaSectionHTML}
+          <section class="original-section ${readOnly ? "readonly" : ""}">
+            <div class="dp-block">
+              <div class="dp-label"><span class="req"></span>失效回调 <span class="muted" style="font-size:12px;margin-left:6px">模板结束、暂停、删除或取消应用时按此项恢复${isBid ? "竞价" : "预算"}</span></div>
+              <div class="dp-inline-options">
+                ${rollbackOptions.map(opt => `<label class="dp-option"><input type="radio" name="dp-rollback" value="${opt}" ${dp.rollback === opt ? "checked" : ""} /> ${opt}</label>`).join("")}
+                ${dp.rollback === "固定值" ? `<span class="dp-num-wrap"><input type="number" id="dp-rollback-fixed" min="0" step="0.5" placeholder="固定回调值" value="${esc(dp.rollbackFixedValue)}" /><span class="dp-num-unit">$</span></span>` : ""}
+              </div>
+            </div>
+            <div class="original-alert" style="margin-top:16px">${notesHTML}</div>
+          </section>
+          <div class="original-fixed-foot">
+            <button id="cancel-template">取消</button>
+            <div class="right">${!readOnly ? '<button id="save-only">保存暂不应用</button><button class="primary" id="save-apply">保存并应用</button>' : ""}</div>
+          </div>`;
+
+        $(".crumb").innerHTML = `效率工具 / 自动化规则 <span>/ ${readOnly ? "查看" : (draft.id ? "编辑" : "创建")}${esc(draft.type)}</span>`;
+        $("#cancel-template").onclick = () => { closeOaEditPopover(); closeOaModelModal(); draft = null; $(".crumb").innerHTML = "效率工具 <span>/ 自动化规则</span>"; render(); };
+        dpRenderSchedule();
+        if (!isBid) {
+          oaRenderMetricPicker();
+          oaRenderQuality("oa-analysis-quality", "analysis");
+          oaRenderTables();
+          bindOaSectionEvents();
+        }
+        bindAdminFieldEvents();
+        bindNotifyFieldEvents();
+        if (readOnly) return;
+
+        $("#template-name").oninput = e => draft.name = e.target.value;
+        $("#template-site").onchange = e => draft.site = e.target.value;
+        document.querySelectorAll("[name=valid]").forEach(r => r.onchange = () => { draft.dateMode = r.value; templatePage(); });
+        $("#exclude-date").onchange = e => {
+          draft.excludeDate = e.target.checked;
+          if (draft.excludeDate && !(dp.excludeDates || []).length) dp.excludeDates = [{ start: "", end: "" }];
+          templatePage();
+        };
+        if ($("#start")) $("#start").onchange = e => draft.start = e.target.value;
+        if ($("#end")) $("#end").onchange = e => draft.end = e.target.value;
+        if ($("#dp-add-exclude")) $("#dp-add-exclude").onclick = () => { dp.excludeDates.push({ start: "", end: "" }); templatePage(); };
+        document.querySelectorAll("[data-dp-ex-start]").forEach(inp => inp.onchange = e => { dp.excludeDates[Number(inp.dataset.dpExStart)].start = e.target.value; });
+        document.querySelectorAll("[data-dp-ex-end]").forEach(inp => inp.onchange = e => { dp.excludeDates[Number(inp.dataset.dpExEnd)].end = e.target.value; });
+        document.querySelectorAll("[data-dp-ex-del]").forEach(btn => btn.onclick = () => { dp.excludeDates.splice(Number(btn.dataset.dpExDel), 1); templatePage(); });
+        document.querySelectorAll('[name="dp-base-mode"]').forEach(r => r.onchange = () => { dp.baseMode = r.value; templatePage(); });
+        if ($("#dp-base-adjust")) $("#dp-base-adjust").onchange = e => { dp.baseAdjustType = e.target.value; if (dp.baseAdjustType === "不上浮") dp.baseAdjustValue = ""; templatePage(); };
+        if ($("#dp-base-adjust-val")) $("#dp-base-adjust-val").oninput = e => { dp.baseAdjustValue = e.target.value; };
+        if ($("#dp-base-fixed-val")) $("#dp-base-fixed-val").oninput = e => { dp.baseFixedValue = e.target.value; };
+        document.querySelectorAll('[name="dp-alloc"]').forEach(r => r.onchange = () => { dp.allocationMode = r.value; dpRenderSchedule(); });
+        document.querySelectorAll("[data-dp-view]").forEach(btn => btn.onclick = () => {
+          dp.viewMode = btn.dataset.dpView;
+          document.querySelectorAll("[data-dp-view]").forEach(b => b.classList.toggle("active", b === btn));
+          closeOaEditPopover();
+          dpRenderSchedule();
+        });
+        if ($("#oa-open-model")) $("#oa-open-model").onclick = openOaModelModal;
+        document.querySelectorAll('[name="dp-rollback"]').forEach(r => r.onchange = () => { dp.rollback = r.value; templatePage(); });
+        if ($("#dp-rollback-fixed")) $("#dp-rollback-fixed").oninput = e => { dp.rollbackFixedValue = e.target.value; };
+        $("#save-only").onclick = () => saveTemplate(false);
+        $("#save-apply").onclick = () => saveTemplate(true);
+      }
+
+      function bindOaSectionEvents() {
+        const sec = document.getElementById("oa-section");
+        if (!sec) return;
+        oaBindRangeDisplays(sec);
+        const sw = sec.querySelector("#oa-analysis-switch");
+        if (sw) sw.onclick = () => {
+          oaState.enabled = !oaState.enabled;
+          sw.classList.toggle("on", oaState.enabled);
+          sec.querySelector("#oa-body").classList.toggle("collapsed", !oaState.enabled);
+          if (oaState.enabled && oaState.view === "chart") requestAnimationFrame(oaRenderCharts);
+          showToast(oaState.enabled ? "出单分析已开启" : "出单分析已暂停", "info");
+        };
+        sec.querySelectorAll("[data-oa-view]").forEach(btn => btn.onclick = () => {
+          oaState.view = btn.dataset.oaView;
+          sec.querySelectorAll("[data-oa-view]").forEach(b => b.classList.toggle("active", b === btn));
+          sec.querySelector("#oa-chart-view").classList.toggle("active", oaState.view === "chart");
+          sec.querySelector("#oa-table-view").classList.toggle("active", oaState.view === "table");
+          if (oaState.view === "chart") requestAnimationFrame(oaRenderCharts);
+        });
+        [["#oa-f-store", "store"], ["#oa-f-style", "style"], ["#oa-f-ct", "ct"], ["#oa-f-cat", "category"], ["#oa-f-brand", "brand"]].forEach(([sel, k]) => {
+          const el = sec.querySelector(sel);
+          if (el) el.onchange = e => { oaState.filters[k] = e.target.value; };
+        });
+        const updateOaRange = () => {
+          oaState.filters.dateStart = sec.querySelector("#oa-f-start").value;
+          oaState.filters.dateEnd = sec.querySelector("#oa-f-end").value;
+          sec.querySelector("#oa-f-range-display").value = `${oaState.filters.dateStart} – ${oaState.filters.dateEnd}`;
+          oaRenderQuality("oa-analysis-quality", "analysis");
+        };
+        sec.querySelector("#oa-f-start").oninput = updateOaRange;
+        sec.querySelector("#oa-f-end").oninput = updateOaRange;
+        sec.querySelector("#oa-query-btn").onclick = () => {
+          oaRenderQuality("oa-analysis-quality", "analysis");
+          oaRenderCharts();
+          showToast("筛选条件已应用", "info");
+        };
+        sec.querySelector("#oa-reset-btn").onclick = () => {
+          oaState.filters = { store: "", style: "", ct: "", category: "", brand: "", dateStart: "2026-08-12", dateEnd: "2026-09-10" };
+          oaState.analysisExclusions = [];
+          sec.querySelector("#oa-f-store").value = "";
+          sec.querySelector("#oa-f-style").value = "";
+          sec.querySelector("#oa-f-ct").value = "";
+          sec.querySelector("#oa-f-cat").value = "";
+          sec.querySelector("#oa-f-brand").value = "";
+          sec.querySelector("#oa-f-start").value = oaState.filters.dateStart;
+          sec.querySelector("#oa-f-end").value = oaState.filters.dateEnd;
+          sec.querySelector("#oa-f-range-display").value = `${oaState.filters.dateStart} – ${oaState.filters.dateEnd}`;
+          sec.querySelector("#oa-aex-list").innerHTML = renderOaExclusionsHTML();
+          bindOaAex();
+          oaRenderQuality("oa-analysis-quality", "analysis");
+          showToast("筛选条件已重置", "info");
+        };
+        const bindOaAex = () => {
+          const listEl = sec.querySelector("#oa-aex-list");
+          oaBindRangeDisplays(listEl);
+          listEl.querySelectorAll("[data-oa-aex-start]").forEach(inp => inp.oninput = e => {
+            const idx = Number(inp.dataset.oaAexStart);
+            oaState.analysisExclusions[idx].start = e.target.value;
+            listEl.querySelector(`[data-oa-aex-row="${idx}"] .oa-range-display`).value = `${oaState.analysisExclusions[idx].start || "开始日期"} – ${oaState.analysisExclusions[idx].end || "结束日期"}`;
+            oaRenderQuality("oa-analysis-quality", "analysis");
+          });
+          listEl.querySelectorAll("[data-oa-aex-end]").forEach(inp => inp.oninput = e => {
+            const idx = Number(inp.dataset.oaAexEnd);
+            oaState.analysisExclusions[idx].end = e.target.value;
+            listEl.querySelector(`[data-oa-aex-row="${idx}"] .oa-range-display`).value = `${oaState.analysisExclusions[idx].start || "开始日期"} – ${oaState.analysisExclusions[idx].end || "结束日期"}`;
+            oaRenderQuality("oa-analysis-quality", "analysis");
+          });
+          listEl.querySelectorAll("[data-oa-aex-del]").forEach(btn => btn.onclick = () => {
+            oaState.analysisExclusions.splice(Number(btn.dataset.oaAexDel), 1);
+            listEl.innerHTML = renderOaExclusionsHTML();
+            bindOaAex();
+            oaRenderQuality("oa-analysis-quality", "analysis");
+          });
+        };
+        bindOaAex();
+        sec.querySelector("#oa-add-aex").onclick = () => {
+          oaState.analysisExclusions.push({ start: "", end: "" });
+          sec.querySelector("#oa-aex-list").innerHTML = renderOaExclusionsHTML();
+          bindOaAex();
+        };
+      }
+
       function renderStandaloneTemplate() {
+        if (draft && isDaypartingType(draft.type)) {
+          renderDaypartingTemplate();
+          return;
+        }
         const existingSiteDisabled = Boolean(draft.id) && !readOnly;
         rootMain.innerHTML = stepsHTML() + `
           <section class="original-section">
@@ -1270,7 +2549,7 @@
                 <label class="exclude-line"><input type="checkbox" id="exclude-date" ${draft.excludeDate ? "checked" : ""} /> 排除日期</label>
               </div>
               <div class="original-field"><label class="req">适用站点</label><select id="template-site" ${existingSiteDisabled ? "disabled" : ""}><option value="">请选择</option>${options(["US", "CA", "DE", "UK", "FR"], draft.site)}</select></div>
-              <div class="original-field"><label class="req">结果通知</label><select id="notification" style="width:194px">${options(["不通知", "有错误时通知", "执行完通知"], draft.notification)}</select>${draft.notification !== "不通知" ? `<select style="margin-top:10px"><option>请选择通知人</option>${options(users.map(u => u.name), currentUser)}</select>` : ""}</div>
+              <div id="notify-field-slot">${renderNotifyFieldHTML()}</div>
               <div class="original-field"><label>执行方式</label><select id="execution"><option value="">请选择</option>${options(["自动执行", "人工确认"], draft.execution)}</select></div>
               <div id="admin-field-slot">${renderAdminFieldHTML()}</div>
             </div>
@@ -1288,12 +2567,12 @@
           </div>`;
 
         $(".crumb").innerHTML = "效率工具 / 优化规则 <span>/ " + (readOnly ? "查看优化规则" : (draft.id ? "编辑优化规则" : "创建优化规则")) + "</span>";
-        $("#cancel-template").onclick = () => { draft = null; $(".crumb").innerHTML = "效率工具 <span>/ 自动化规则</span>"; render(); };
+        $("#cancel-template").onclick = () => { closeOaEditPopover(); closeOaModelModal(); draft = null; $(".crumb").innerHTML = "效率工具 <span>/ 自动化规则</span>"; render(); };
         bindAdminFieldEvents();
+        bindNotifyFieldEvents();
         if (readOnly) return;
         $("#template-name").oninput = e => draft.name = e.target.value;
         $("#template-site").onchange = e => draft.site = e.target.value;
-        $("#notification").onchange = e => { draft.notification = e.target.value; templatePage(); };
         $("#execution").onchange = e => draft.execution = e.target.value;
         document.querySelectorAll("[name=valid]").forEach(e => e.onchange = () => { draft.dateMode = e.value; templatePage(); });
         $("#exclude-date").onchange = e => { draft.excludeDate = e.target.checked; templatePage(); };
@@ -1311,6 +2590,9 @@
       let templatePage = function () {
         renderStandaloneTemplate();
         if (campaignView) mountCampaignOptimization([...rootMain.querySelectorAll(":scope > .original-section")]);
+        if (draft && draft.type === "分时预算" && oaState.enabled && oaState.view === "chart") {
+          requestAnimationFrame(oaRenderCharts);
+        }
       };
 
       function objectOptions() {
@@ -1366,9 +2648,32 @@
       }
 
       function saveTemplate(apply) {
-        if (!draft.name.trim() || !draft.site || !draft.execution) { showToast("模板名称、适用站点、执行方式未填写，请完善", "warn"); return; }
-        if (!draft.rules.length) { showToast("请至少设置一个规则", "warn"); return; }
+        const isDp = isDaypartingType(draft.type);
+        if (!draft.name.trim() || !draft.site) { showToast("模板名称、适用站点未填写，请完善", "warn"); return; }
+        if (!isDp && !draft.execution) { showToast("请选择执行方式", "warn"); return; }
+        if (!isDp && !draft.rules.length) { showToast("请至少设置一个规则", "warn"); return; }
         if (draft.dateMode === "指定日期" && (!draft.start || !draft.end)) { showToast("请填写完整有效日期", "warn"); return; }
+        if (draft.notification !== "不通知" && !(draft.notifyUsers || []).length) { showToast("请选择结果通知人", "warn"); return; }
+        if (isDp && draft.dp) {
+          const dp = draft.dp;
+          const baseTerm = draft.type === "分时竞价" ? "基准竞价" : "基准预算";
+          if (dp.baseMode === "applied" && dp.baseAdjustType !== "不上浮" && !(Number(dp.baseAdjustValue) > 0)) {
+            showToast(`请填写${baseTerm}调整数值`, "warn"); return;
+          }
+          if (dp.baseMode === "fixed" && !(Number(dp.baseFixedValue) > 0)) {
+            showToast(`请填写设置${baseTerm}数值`, "warn"); return;
+          }
+          if (draft.type === "分时预算" && dp.allocationMode === "percent100") {
+            const pctSum = dp.hourlyPercent100.reduce((a, b) => a + Number(b || 0), 0);
+            if (Math.abs(pctSum - 100) > 0.01) {
+              showToast(`按100%分配时，24小时比例合计必须等于 100%（当前 ${Number(pctSum.toFixed(2))}%）`, "warn");
+              return;
+            }
+          }
+          if (dp.rollback === "固定值" && !(Number(dp.rollbackFixedValue) > 0)) {
+            showToast("请填写失效回调固定值", "warn"); return;
+          }
+        }
         if (templates.some(t => t.id !== draft.id && t.name === draft.name)) { showToast("模板名已存在，请进行修改", "warn"); return; }
         let t = draft.id ? getTemplateById(draft.id) : null;
         if (t && !canOperateTemplate(t)) { denyTemplateAction(); return; }
@@ -1379,18 +2684,27 @@
           t = { id: Date.now(), on: true, creator: currentUser, createdAt: now };
           templates.unshift(t);
         }
+        const dpSummary = isDp && draft.dp
+          ? `基准：${draft.dp.baseMode === "fixed" ? "固定$" + draft.dp.baseFixedValue : draft.dp.baseAdjustType + (draft.dp.baseAdjustType !== "不上浮" ? draft.dp.baseAdjustValue : "")}；回调：${draft.dp.rollback}`
+          : `规则数：${draft.rules.length}`;
         Object.assign(t, {
-          name: draft.name, type: draft.type, site: draft.site, execution: draft.execution,
-          notification: draft.notification, admins: structuredClone(draft.admins || []),
+          name: draft.name, type: draft.type, site: draft.site, execution: isDp ? "自动执行" : draft.execution,
+          notification: draft.notification, notifyUsers: structuredClone(draft.notifyUsers || []),
+          admins: structuredClone(draft.admins || []),
           frequency: draft.frequency, week: draft.week, dateMode: draft.dateMode,
-          originalRules: structuredClone(draft.rules), rules: draft.rules.length,
-          modifier: currentUser, updatedAt: now, sub: draft.rules[0]?.object || ""
+          start: draft.start, end: draft.end,
+          originalRules: isDp ? [] : structuredClone(draft.rules),
+          dayparting: isDp ? structuredClone(draft.dp) : undefined,
+          rules: isDp ? 1 : draft.rules.length,
+          modifier: currentUser, updatedAt: now, sub: isDp ? "" : (draft.rules[0]?.object || "")
         });
         operationLogs.unshift({
           name: t.name, action: isNew ? "新增" : "修改", before: prevSnapshot,
-          after: `类型：${t.type}；管理员：${formatAdmins(t.admins)}；规则数：${t.rules}`,
+          after: `类型：${t.type}；管理员：${formatAdmins(t.admins)}；${dpSummary}`,
           time: now, operator: currentUser
         });
+        closeOaEditPopover();
+        closeOaModelModal();
 
         if (campaignView) {
           const campaign = campaigns[campaignView.index];
@@ -2563,6 +3877,9 @@
 
       document.addEventListener("keydown", e => {
         if (e.key !== "Escape") return;
+        const pop = document.getElementById("oa-edit-popover");
+        if (pop && pop.classList.contains("open")) { closeOaEditPopover(); return; }
+        if (oaState.modelOpen) { closeOaModelModal(); return; }
         if (openRowMenuId !== null) { closeRowMenu(); return; }
         const batchOverlays = $$("body > .apply-overlay");
         if (batchOverlays.length) { batchOverlays[batchOverlays.length - 1].remove(); return; }
@@ -2573,16 +3890,26 @@
         userMenuOpen = false;
         const dd = $("#user-dropdown");
         if (dd) dd.hidden = true;
+        if (notifyPickerOpen) { notifyPickerOpen = false; notifyQuery = ""; refreshNotifyField(); }
         if (adminPickerOpen) { adminPickerOpen = false; adminQuery = ""; refreshAdminField(); }
       });
       document.addEventListener("click", e => {
         if (openRowMenuId !== null && !e.target.closest("#row-action-menu") && !e.target.closest("[data-row-more]")) {
           closeRowMenu();
         }
+        if (notifyPickerOpen && !e.target.closest("#notify-picker")) { notifyPickerOpen = false; notifyQuery = ""; refreshNotifyField(); }
         if (adminPickerOpen && !e.target.closest("#admin-picker")) { adminPickerOpen = false; adminQuery = ""; refreshAdminField(); }
         if (userMenuOpen && !e.target.closest(".user-switch-wrap")) { userMenuOpen = false; const dd = $("#user-dropdown"); if (dd) dd.hidden = true; }
+        $$(".oa-range-picker.open").forEach(p => { if (!p.contains(e.target)) p.classList.remove("open"); });
+        const pop = document.getElementById("oa-edit-popover");
+        if (pop && pop.classList.contains("open") && !e.target.closest("#oa-edit-popover") && !e.target.closest("[data-oa-edit-day], [data-dp-day], [data-dp-hour], [data-dp-bid]")) {
+          closeOaEditPopover();
+        }
       });
       window.addEventListener("scroll", () => { if (openRowMenuId !== null) closeRowMenu(); }, true);
+      window.addEventListener("resize", () => {
+        if (draft && draft.type === "分时预算" && oaState.enabled && oaState.view === "chart") oaRenderCharts();
+      });
 
       installChrome();
       render();
