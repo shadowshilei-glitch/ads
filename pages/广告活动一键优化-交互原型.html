@@ -6,22 +6,18 @@
   <title>ADS · 广告活动一键优化</title>
   <style>
     :root{
-      --ads-font:Arial,"Microsoft YaHei","PingFang SC",sans-serif;
-      --blue:#2f8df4;--blue-600:#146ed5;--blue-50:#edf5ff;--blue-100:#dceeff;
-      --ink:#172a42;--text:#34465c;--muted:#586a81;--line:#e1e7ef;--line-2:#edf1f6;
-      --bg:#f4f7fa;--panel:#fff;--orange:#d97706;--orange-bg:#fff6e6;
-      --green:#14764c;--green-bg:#eaf8f0;
-      --red:#b52b40;--red-bg:#fff0f2;--shadow:0 4px 18px rgba(29,59,93,.06);
+      --blue:#2f8df4;--blue-600:#1878e8;--blue-50:#eef7ff;--blue-100:#dceeff;
+      --ink:#172033;--text:#435064;--muted:#8d98a9;--line:#e4eaf1;--line-2:#edf1f6;
+      --bg:#f4f7fa;--panel:#fff;--orange:#ff9f19;--orange-bg:#fff5e6;--green:#19b56b;
+      --red:#f26363;--red-bg:#fff0f0;--shadow:0 4px 18px rgba(29,59,93,.06);
       --radius:12px;--sidebar:74px;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 var(--ads-font)}
-    button,input,select,textarea{font:inherit}
+    body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+    button,input,select{font:inherit}
     button{cursor:pointer}
     a{text-decoration:none;color:inherit}
-    :focus-visible{outline:2px solid var(--blue-600);outline-offset:2px}
-    .ads-num{font-variant-numeric:tabular-nums}
     .icon{width:18px;height:18px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
     .topbar{position:fixed;z-index:30;left:0;right:0;top:0;height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:24px}
@@ -32,20 +28,20 @@
     .brand-mark:after{width:15px;height:26px;left:20px;top:4px;background:#43dfbd;transform:skew(18deg)}
     .page-nav{display:flex;height:100%;align-items:center;gap:8px;min-width:0}
     .nav-menu{padding:9px 10px;color:#667386;border-radius:8px;display:flex;align-items:center;gap:7px;white-space:nowrap;transition:.2s}
-    .nav-menu:hover,.nav-menu.active{background:var(--blue-50);color:var(--blue-600);font-weight:600}
+    .nav-menu:hover{background:var(--blue-50);color:var(--blue)}
+    .nav-menu.active{background:var(--blue-50);color:var(--blue);font-weight:600}
     .crumb{font-size:16px;font-weight:700;color:var(--ink);padding-left:4px;white-space:nowrap}
-    .crumb span{color:#8a97a8;font-weight:400}
-    .demo-pill{font-size:12px;background:var(--blue-50);color:var(--blue-600);border:1px solid #c9e1ff;padding:2px 8px;border-radius:99px;white-space:nowrap}
+    .crumb span{color:#a5aebb;font-weight:400}
     .top-spacer{flex:1}
     .store-picker{height:38px;min-width:250px;border:1px solid #dce3eb;border-radius:8px;display:flex;align-items:center;padding:0 12px;color:#738095;gap:9px;box-shadow:0 1px 2px rgba(19,46,76,.03)}
-    .store-picker .tag{background:#f1f4f7;border-radius:6px;padding:3px 9px;color:#4f5d70;flex:1}
+    .store-picker .tag{background:#f1f4f7;border-radius:6px;padding:3px 9px;color:#68768a;flex:1}
     .avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#17283b,#7197b8);color:white;display:grid;place-items:center;font-weight:700;font-size:12px}
     .user{display:flex;align-items:center;gap:8px;color:#4e5a6b;white-space:nowrap}
 
     .sidebar{position:fixed;z-index:25;left:0;top:68px;bottom:0;width:var(--sidebar);background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding-top:18px;gap:10px}
     .side-search{width:44px;height:36px;border:1px solid var(--line);border-radius:18px;display:grid;place-items:center;color:#98a4b3;margin-bottom:16px}
     .side-item{width:54px;height:52px;border-radius:9px;display:grid;place-items:center;color:#536176;position:relative;transition:.2s}
-    .side-item:hover{background:#f5f9fd;color:var(--blue-600)}
+    .side-item:hover{background:#f5f9fd;color:var(--blue)}
     .side-item.active{background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(47,141,244,.24)}
     .side-item .tip{display:none;position:absolute;left:62px;background:#263244;color:#fff;padding:5px 8px;border-radius:5px;font-size:12px;white-space:nowrap}
     .side-item:hover .tip{display:block}
@@ -53,232 +49,153 @@
     main{margin-left:var(--sidebar);padding:84px 14px 40px}
     .container{max-width:1880px;margin:0 auto}
     .surface{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-    .overview{padding:24px;margin-bottom:16px;min-height:220px;position:relative;overflow:hidden}
+    .overview{padding:24px;margin-bottom:16px;min-height:236px;position:relative;overflow:hidden}
     .overview:after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;right:-150px;top:-240px;background:linear-gradient(145deg,rgba(47,141,244,.08),rgba(47,141,244,0))}
-    .overview-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+    .overview-head{display:flex;justify-content:space-between;align-items:flex-start}
     .overview-title{font-size:22px;font-weight:750;color:var(--ink)}
-    .overview-title strong{color:var(--blue-600);margin-left:8px}
-    .updated{color:var(--muted);margin-top:3px;font-size:13px}
-    .rule-link{color:var(--blue-600);position:relative;z-index:1;font-weight:600}
-    .summary-nav{display:flex;align-items:stretch;gap:28px;margin-top:18px;flex-wrap:wrap}
-    .summary-card{width:380px;max-width:100%;min-height:132px;border:1px solid #d9e3ed;border-radius:10px;background:linear-gradient(135deg,var(--blue-50),#fff 66%);padding:18px 22px}
-    button.summary-card{font:inherit;text-align:left;color:inherit;position:relative;transition:.2s}
+    .overview-title strong{color:var(--blue);margin-left:8px}
+    .updated{color:var(--muted);margin-top:3px}
+    .rule-link{color:var(--blue);position:relative;z-index:1}
+    .summary-nav{display:flex;align-items:stretch;gap:60px;margin-top:20px}
+    .summary-card{width:390px;height:136px;border:1px solid #d9e3ed;border-radius:10px;background:linear-gradient(135deg,var(--blue-50),#fff 66%);padding:20px 22px}
+    button.summary-card{font:inherit;text-align:left;color:inherit;cursor:pointer;position:relative;transition:.2s}
     button.summary-card:hover{border-color:#91c4f8;box-shadow:0 8px 22px rgba(47,141,244,.12);transform:translateY(-1px)}
-    .summary-card .ai-chip{display:inline-flex;margin-left:7px;padding:1px 6px;border-radius:5px;background:var(--blue-600);color:#fff;font-size:11px;vertical-align:2px}
-    .summary-card h3{margin:0 0 16px;color:#202a39;font-size:17px}
-    .summary-row{display:flex;align-items:end;gap:12px;color:#6c7a8c}
-    .summary-row strong{font-size:27px;color:var(--blue-600);line-height:1}
-    .summary-foot{color:#788699;margin-top:8px;font-size:13px}
+    button.summary-card:focus-visible{outline:3px solid rgba(47,141,244,.2);outline-offset:2px}
+    .summary-card .nav-arrow{position:absolute;right:20px;bottom:18px;color:var(--blue);font-size:13px;font-weight:600}
+    .summary-card .ai-chip{display:inline-flex;margin-left:7px;padding:1px 6px;border-radius:5px;background:var(--blue);color:#fff;font-size:11px;vertical-align:2px}
+    .summary-card h3{margin:0 0 20px;color:#202a39;font-size:17px}
+    .summary-row{display:flex;align-items:end;gap:12px;color:#8b96a6}
+    .summary-row strong{font-size:27px;color:var(--blue);line-height:1}
+    .summary-foot{color:#a2acb9;margin-top:8px}
 
     .notice-board{padding:22px 24px 24px;margin-bottom:18px}
     .filterbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line-2)}
     .segmented{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
-    .segmented button{border:0;background:#fff;color:#58667a;padding:8px 16px;border-right:1px solid var(--line);font-weight:600}
+    .segmented button{border:0;background:#fff;color:#657286;padding:9px 19px;border-right:1px solid var(--line)}
     .segmented button:last-child{border-right:0}
-    .segmented button.active{background:var(--blue-600);color:#fff}
-    .field{height:38px;border:1px solid #dae2eb;border-radius:8px;background:#fff;color:#4a586b;padding:0 12px;min-width:140px;outline:none}
-    .field:focus{border-color:var(--blue-600);box-shadow:0 0 0 3px rgba(20,110,213,.09)}
-    .primary,.ghost,.danger-ghost{height:38px;border-radius:7px;padding:0 16px;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.2s;font-weight:600}
-    .primary{background:var(--blue-600);color:#fff}
-    .primary:hover:not(:disabled){background:#0e59b0}
-    .primary:disabled{opacity:.45;cursor:not-allowed}
-    .ghost{background:#fff;border-color:#ced9e6;color:#4f5e71}
-    .ghost:hover:not(:disabled){border-color:var(--blue-600);color:var(--blue-600)}
-    .danger-ghost{background:#fff;border-color:#ebadb7;color:var(--red)}
-    .danger-ghost:hover:not(:disabled){background:var(--red-bg)}
+    .segmented button.active{background:var(--blue);color:#fff}
+    .field{height:38px;border:1px solid #dae2eb;border-radius:8px;background:#fff;color:#7b8798;padding:0 12px;min-width:150px;outline:none}
+    .field:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,141,244,.09)}
+    .primary,.ghost,.danger-ghost{height:38px;border-radius:7px;padding:0 18px;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.2s}
+    .primary{background:var(--blue);color:white;box-shadow:0 4px 10px rgba(47,141,244,.18)}
+    .primary:hover{background:var(--blue-600);transform:translateY(-1px)}
+    .ghost{background:#fff;border-color:#d9e2ec;color:#667386}
+    .ghost:hover{border-color:var(--blue);color:var(--blue)}
+    .danger-ghost{background:#fff;border-color:#f2caca;color:var(--red)}
+    .danger-ghost:hover{background:var(--red-bg)}
     .section-row{display:flex;justify-content:space-between;align-items:center;margin:18px 0 12px}
     .section-title{font-size:18px;color:var(--ink);font-weight:750}
-    .count-pill{font-size:12px;border:1px solid #d9e2ec;border-radius:12px;color:#627084;padding:1px 8px;margin-left:6px;font-weight:500}
-    .read-state{color:var(--blue-600);font-size:13px}
+    .count-pill{font-size:12px;border:1px solid #d9e2ec;border-radius:12px;color:#798698;padding:1px 8px;margin-left:6px;font-weight:500}
+    .read-state{color:var(--blue)}
     .notice-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-    .mini-tab{border:1px solid #dce3ec;background:#fff;color:#566477;border-radius:18px;padding:4px 13px}
-    .mini-tab.active{background:var(--blue-600);border-color:var(--blue-600);color:white}
+    .mini-tab{border:1px solid #dce3ec;background:#fff;color:#647185;border-radius:18px;padding:4px 13px}
+    .mini-tab.active{background:var(--blue);border-color:var(--blue);color:white}
     .notice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-    .notice-card{border:1px solid #dce4ed;border-radius:10px;padding:18px;min-height:208px;display:flex;flex-direction:column;transition:.2s;background:#fff}
+    .notice-card{border:1px solid #dce4ed;border-radius:10px;padding:18px;min-height:214px;display:flex;flex-direction:column;transition:.2s;background:#fff}
     .notice-card:hover{box-shadow:0 8px 22px rgba(33,73,111,.08);border-color:#bdd9f7}
     .notice-top{display:flex;justify-content:flex-end;gap:8px;height:22px}
-    .badge{display:inline-flex;align-items:center;border-radius:13px;padding:2px 8px;font-size:12px;font-weight:600}
-    .badge.blue{background:var(--blue-600);color:#fff}.badge.red{background:#e0475c;color:#fff}.badge.orange{background:var(--orange-bg);color:var(--orange)}
+    .badge{display:inline-flex;align-items:center;border-radius:13px;padding:2px 8px;font-size:12px}
+    .badge.blue{background:var(--blue);color:#fff}.badge.red{background:#ff6969;color:#fff}.badge.orange{background:var(--orange-bg);color:var(--orange)}
     .notice-card h4{margin:9px 0 8px;font-size:16px;color:#222c3a}
-    .link-row{color:var(--blue-600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:5px 0}
-    .sp-tag{color:#d97706;background:#fff8ed;border:1px solid #ffe2b3;padding:2px 7px;border-radius:13px;margin-right:6px;font-size:12px;font-weight:600}
-    .more{color:#788596;font-size:13px}.card-spacer{flex:1}
-    .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;color:#728093}
-    .small-btn{border:0;background:var(--blue-600);color:#fff;border-radius:6px;padding:6px 12px;font-weight:600}
+    .link-row{color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:5px 0}
+    .sp-tag{color:#f2921a;background:#fff8ed;border:1px solid #ffe8c2;padding:2px 7px;border-radius:13px;margin-right:6px;font-size:12px}
+    .more{color:#a2acba;font-size:13px}.card-spacer{flex:1}
+    .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;color:#8b97a7}
+    .small-btn{border:0;background:var(--blue);color:#fff;border-radius:6px;padding:6px 12px}
 
     .optimizer{scroll-margin-top:82px;overflow:hidden}
-    .opt-head{padding:20px 24px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+    .opt-head{padding:20px 24px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
     .opt-head h2{font-size:20px;margin:0;color:var(--ink)}
-    .pending-total{background:#f0f3f7;color:#4f5d70;border-radius:16px;padding:4px 11px;font-size:13px;font-weight:600}
-    .opt-description{color:var(--muted);font-size:13px}
+    .pending-total{background:#f0f3f7;color:#697588;border-radius:16px;padding:4px 11px}
+    .opt-description{color:#8b96a6;margin-left:2px}
     .collapse{margin-left:auto;border:0;background:white;color:#6f7c8d;width:32px;height:32px;border-radius:7px;transition:.25s}
-    .collapse:hover{background:var(--blue-50);color:var(--blue-600)}
+    .collapse:hover{background:var(--blue-50);color:var(--blue)}
+    .collapse svg{transition:.25s}
     .optimizer.collapsed .opt-body{display:none}.optimizer.collapsed .collapse svg{transform:rotate(180deg)}
     .opt-body{padding:0 24px 24px}
     .opt-toolbar{display:flex;gap:10px;align-items:center;padding:16px 0;flex-wrap:wrap}
-    .search-wrap{position:relative;min-width:220px;flex:0 1 280px}
+    .search-wrap{position:relative;min-width:250px;flex:0 1 330px}
     .search-wrap svg{position:absolute;left:12px;top:10px;color:#9ba6b5}
-    .search-wrap input{width:100%;padding-left:36px}
+    .search-wrap input{width:100%;padding-left:38px}
     .tool-spacer{flex:1}
     .view-switch{display:flex;background:#f4f7fa;border:1px solid var(--line);border-radius:8px;padding:3px}
-    .view-btn{border:0;background:transparent;color:#5c6a7d;border-radius:6px;padding:6px 11px;display:flex;align-items:center;gap:6px;font-weight:600}
-    .view-btn.active{background:#fff;color:var(--blue-600);box-shadow:0 1px 4px rgba(28,57,89,.12)}
+    .view-btn{border:0;background:transparent;color:#7a8798;border-radius:6px;padding:6px 11px;display:flex;align-items:center;gap:6px}
+    .view-btn.active{background:#fff;color:var(--blue);box-shadow:0 1px 4px rgba(28,57,89,.12)}
     .batch-btn{white-space:nowrap}
     .category-tabs{display:flex;gap:7px;flex-wrap:wrap;padding:0 0 16px;border-bottom:1px solid var(--line-2)}
-    .category-tab{border:1px solid #dce4ed;background:#fff;color:#4f5d70;border-radius:18px;padding:6px 13px;transition:.18s;white-space:nowrap}
-    .category-tab:hover{border-color:#a9cef5;color:var(--blue-600)}
-    .category-tab.active{border-color:var(--blue-600);background:var(--blue-50);color:var(--blue-600);font-weight:600}
-    .category-tab .n{font-size:11px;color:#7c899b;margin-left:3px}.category-tab.active .n{color:var(--blue-600)}
+    .category-tab{border:1px solid #dce4ed;background:#fff;color:#526176;border-radius:18px;padding:6px 13px;transition:.18s;white-space:nowrap}
+    .category-tab:hover{border-color:#a9cef5;color:var(--blue)}
+    .category-tab.active{border-color:var(--blue);background:var(--blue-50);color:var(--blue);font-weight:600}
+    .category-tab .n{font-size:11px;color:#8996a7;margin-left:3px}.category-tab.active .n{color:var(--blue)}
+    .result-meta{display:flex;justify-content:space-between;align-items:center;padding:15px 0 12px;color:#8290a1}
+    .result-meta strong{color:var(--ink)}
+    .selection-info{color:var(--blue)}
 
-    .recommend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-top:16px}
-    .recommend-card{border:1px solid #dfe6ee;border-radius:10px;background:#fff;overflow:hidden;transition:.2s;position:relative;display:flex;flex-direction:column}
+    .recommend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .recommend-card{border:1px solid #dfe6ee;border-radius:10px;background:#fff;overflow:hidden;transition:.2s;position:relative}
     .recommend-card:hover{border-color:#b7d6f7;box-shadow:0 7px 20px rgba(34,75,116,.07)}
-    .rec-check{position:absolute;right:15px;top:15px;width:17px;height:17px;accent-color:var(--blue-600)}
-    .rec-main{padding:16px 18px 13px;flex:1}
-    .rec-eyebrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px;padding-right:28px}
-    .pill-tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:5px;font-size:12px;font-weight:600}
-    .pill-tag.info{background:var(--blue-50);color:var(--blue-600)}
-    .pill-tag.success{background:var(--green-bg);color:var(--green)}
-    .pill-tag.warn{background:var(--orange-bg);color:var(--orange);border:1px solid #f7d99c}
-    .pill-tag.danger{background:var(--red-bg);color:var(--red);border:1px solid #f5c2c7}
-    .pill-tag.neutral{background:#f1f4f8;color:#4f5d70}
-    .time{margin-left:auto;color:#7d8a9c;font-size:12px}
-    .rec-title{font-size:16px;font-weight:700;color:var(--ink);margin:0 0 10px}
-    .content-box{background:#f7f9fb;border:1px solid #edf1f6;border-radius:9px;padding:12px 14px;color:var(--text)}
-    .detail-line{margin:4px 0;color:#526074;font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
-    .detail-line b{color:var(--ink);font-weight:600}
-    .detail-line a{color:var(--blue-600);text-decoration:underline;text-underline-offset:2px}
-    .asin-inline{display:inline-flex;align-items:center;gap:6px}.asin-inline img{width:30px;height:30px;object-fit:cover;border-radius:4px;border:1px solid var(--line)}
-
-    /* 独立指标表现区 */
-    .metrics-panel{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-    .metrics-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-    .win-tabs{display:inline-flex;gap:4px;background:#f2f5f9;padding:2px;border-radius:6px}
-    .win-tab{border:0;background:transparent;color:#586a81;padding:3px 9px;border-radius:5px;font-size:12px;font-weight:600}
-    .win-tab.active{background:#fff;color:var(--blue-600);box-shadow:0 1px 3px rgba(23,42,66,.1)}
-    .win-hit-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-left:4px;vertical-align:1px}
-    .metrics-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:left}
-    .metric-cell{background:#f8fafc;border-radius:6px;padding:6px 8px}
-    .metric-cell span{display:block;font-size:11px;color:#6c7b8e}
-    .metric-cell strong{display:block;font-size:14px;color:var(--ink);font-weight:700}
-    .metrics-foot{margin-top:7px;font-size:12px;color:#5f6f82;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-
-    /* Agent 复核结论区 */
-    .review-box{margin-top:10px;padding:9px 12px;border-radius:8px;background:#fff;border-left:3px solid var(--blue-600);border-top:1px solid var(--line-2);border-right:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
-    .review-box.warn{border-left-color:var(--orange);background:#fffdf8}
-    .review-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;font-size:12px}
-    .review-text{font-size:13px;color:#3d4e63;margin:0}
-
-    .rec-foot{border-top:1px solid var(--line-2);padding:11px 18px;display:flex;align-items:center;gap:10px;color:#5c6a7d;background:#fff}
-    .flag{font-size:17px}.store-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;font-size:13px}
+    .rec-check{position:absolute;right:15px;top:15px;width:17px;height:17px;accent-color:var(--blue)}
+    .rec-main{padding:16px 18px 13px}
+    .rec-eyebrow{display:flex;gap:7px;align-items:center;margin-bottom:8px;padding-right:25px}
+    .suggestion{background:var(--blue-50);color:var(--blue);padding:3px 9px;border-radius:5px}
+    .changed{background:#f2f4ff;color:#7585ad;padding:3px 9px;border-radius:5px}
+    .time{margin-left:auto;color:#98a4b2;font-size:13px}
+    .rec-title{font-size:16px;font-weight:700;color:#1f2938;margin:0 0 10px}
+    .content-box{background:#f7f9fb;border-radius:9px;padding:12px 14px;min-height:124px;color:#556276}
+    .campaign-line{display:flex;gap:8px;align-items:center;color:var(--blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}
+    .campaign-line .sp-tag{flex:none}
+    .detail-line{margin:3px 0;color:#59677a}.detail-line b{color:#1e2a3a;font-weight:600;margin-left:8px}.reason-preview{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#65748a;cursor:help;margin-top:6px}.asin-inline{display:inline-flex;align-items:center;gap:6px}.asin-inline img{width:34px;height:34px;object-fit:cover;border-radius:4px}
+    .reason-link{display:inline-block;color:var(--blue);margin-top:5px}
+    .rec-foot{border-top:1px solid var(--line-2);padding:11px 18px;display:flex;align-items:center;gap:10px;color:#758295}
+    .flag{font-size:18px}.store-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
     .rec-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
-    .detail-btn{color:var(--blue-600);border:0;background:none;padding:6px 8px;font-weight:600}
-    .action-btn{border:1px solid #b9d5f2;background:#fff;color:var(--blue-600);border-radius:6px;padding:6px 14px;font-weight:600}
-    .action-btn.adopt{background:var(--blue-600);border-color:var(--blue-600);color:#fff}
-    .action-btn:hover{filter:brightness(.96)}
+    .detail-btn{color:var(--blue);border:0;background:none;padding:6px 8px}
+    .action-btn{border:1px solid #b9d5f2;background:#fff;color:var(--blue);border-radius:6px;padding:6px 15px}
+    .action-btn.adopt{background:var(--blue);border-color:var(--blue);color:#fff}
+    .action-btn:hover{filter:brightness(.97)}
 
-    .table-wrap{border:1px solid var(--line);border-radius:9px;overflow:auto;max-height:600px;margin-top:16px}
-    table{border-collapse:separate;border-spacing:0;width:100%;min-width:1520px;background:#fff}
-    th{position:sticky;top:0;z-index:2;text-align:left;padding:11px 12px;background:#f7f9fb;color:#4f5d70;font-weight:650;border-bottom:1px solid var(--line);white-space:nowrap;font-size:13px}
-    td{padding:12px;border-bottom:1px solid var(--line-2);vertical-align:top;color:#4a586b;max-width:250px;font-size:13px}
+    .table-wrap{border:1px solid var(--line);border-radius:9px;overflow:auto;max-height:560px}
+    table{border-collapse:separate;border-spacing:0;width:100%;min-width:1380px;background:#fff}
+    th{position:sticky;top:0;z-index:2;text-align:left;padding:11px 12px;background:#f7f9fb;color:#58667a;font-weight:650;border-bottom:1px solid var(--line);white-space:nowrap}
+    td{padding:12px;border-bottom:1px solid var(--line-2);vertical-align:middle;color:#566478;max-width:220px}
     tr:hover td{background:#fbfdff}
     .ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-    .table-campaign{display:flex;align-items:center;gap:7px;color:var(--blue-600)}
-    .table-content{line-height:1.6}.table-content b{color:var(--ink);font-weight:600}
-    .status{display:inline-block;background:var(--orange-bg);color:var(--orange);border-radius:14px;padding:3px 10px;white-space:nowrap;font-size:12px;font-weight:600}
-    .status.done{background:var(--green-bg);color:var(--green)}
-    .status.rejected{background:#f1f4f8;color:#586a81}
-    .row-actions{display:flex;gap:4px}.icon-action{border:0;background:transparent;color:var(--blue-600);font-size:18px;padding:4px 7px;border-radius:5px}.icon-action.reject{color:#6f7e91}.icon-action:hover{background:var(--blue-50)}
-    .empty{padding:60px 20px;text-align:center;color:#7f8c9d}.empty-icon{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:var(--blue-50);display:grid;place-items:center;color:var(--blue-600)}
+    .table-campaign{display:flex;align-items:center;gap:7px;color:var(--blue)}
+    .table-content{line-height:1.7}.table-content b{color:#243044;font-weight:600}
+    .status{background:var(--orange-bg);color:var(--orange);border-radius:14px;padding:4px 10px;white-space:nowrap}
+    .status.done{background:#eaf9f1;color:var(--green)}
+    .row-actions{display:flex;gap:6px}.icon-action{border:0;background:transparent;color:var(--blue);font-size:20px;padding:2px 6px;border-radius:5px}.icon-action.reject{color:#8291a3}.icon-action:hover{background:var(--blue-50)}
+    .empty{padding:60px 20px;text-align:center;color:#97a3b2}.empty-icon{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:var(--blue-50);display:grid;place-items:center;color:var(--blue)}
     .hidden{display:none!important}
 
-    /* 非模态 Toast */
-    .toast{position:fixed;z-index:280;left:50%;top:84px;transform:translate(-50%,-18px);background:#1e293b;color:#fff;border-radius:8px;padding:11px 18px;box-shadow:0 8px 28px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:.25s;display:flex;align-items:center;gap:8px;font-size:14px;max-width:90vw}
+    .toast{position:fixed;z-index:80;left:50%;top:84px;transform:translate(-50%,-18px);background:#263244;color:#fff;border-radius:8px;padding:11px 17px;box-shadow:0 8px 28px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:.25s;display:flex;align-items:center;gap:8px}
     .toast.show{opacity:1;transform:translate(-50%,0)}
-    .toast.success:before{content:"✓";color:#6ee7a6;font-weight:700}
-    .toast.info:before{content:"i";color:#73b9ff;font-weight:700}
-    .toast.warn:before{content:"!";color:#fbbf24;font-weight:700}
-
-    /* 抽屉与弹窗 */
-    .modal-mask{position:fixed;z-index:200;inset:0;background:rgba(15,28,43,.38);display:none;align-items:center;justify-content:center;padding:20px}
+    .toast.success:before{content:"✓";color:#6ee7a6}.toast.info:before{content:"i";color:#73b9ff}
+    .modal-mask{position:fixed;z-index:70;inset:0;background:rgba(15,28,43,.34);display:none;align-items:center;justify-content:center;padding:20px}
     .modal-mask.show{display:flex}
-    .modal-mask.drawer-mode{justify-content:flex-end;padding:0}
-    .modal{width:min(760px,100%);max-height:92vh;background:#fff;border-radius:13px;box-shadow:0 25px 70px rgba(17,35,56,.25);overflow:hidden;display:flex;flex-direction:column}
-    .modal-mask.drawer-mode .modal{width:min(780px,96vw);height:100vh;max-height:100vh;border-radius:0}
-    .modal-head{padding:16px 22px;border-bottom:1px solid var(--line);font-size:17px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:12px}
-    .modal-head-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
-    .modal-close{border:0;background:none;color:#6d7a8c;font-size:22px;padding:2px 6px}
-    .modal-content{padding:20px 22px;overflow:auto;flex:1}
-    .modal-foot{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;align-items:center;background:#fff}
-
-    .drawer-section{margin-bottom:18px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
-    .drawer-section h4{margin:0 0 10px;font-size:15px;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px}
-    .mini-table{width:100%;min-width:520px;border-collapse:collapse;font-size:13px}
-    .mini-table th,.mini-table td{padding:8px 10px;border-bottom:1px solid var(--line-2);text-align:left;white-space:nowrap}
-    .mini-table th{background:#f7f9fb;color:#526176;position:static}
-    .mini-table tr.is-hit td{background:#f2f8ff;font-weight:600}
-    .kv-grid{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;font-size:13px}
-    .kv-grid dt{color:var(--muted)}
-    .kv-grid dd{margin:0;color:var(--ink)}
-
-    /* 采纳确认弹窗 / 双栏目标选择 / 拒绝弹窗 */
-    .harvest-mask{position:fixed;inset:0;background:#17203366;z-index:220;display:grid;place-items:center;padding:20px}
-    .harvest-modal{width:min(1180px,96vw);max-height:92vh;overflow:auto;background:white;border-radius:12px;color:#303133;font:14px/1.5 var(--ads-font);box-shadow:0 22px 70px #17203344}
-    .harvest-modal.compact{width:min(760px,96vw)}
-    .harvest-modal header,.harvest-modal footer{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
-    .harvest-modal footer{border-top:1px solid var(--line);border-bottom:0}
-    .harvest-modal h2{font-size:18px;margin:0;color:var(--ink)}
-    .harvest-body{padding:18px 22px}
-    .harvest-note{padding:10px 13px;background:#fff8e7;border:1px solid #f2d38b;border-radius:7px;margin-bottom:14px;font-size:13px}
-    .check-banner{padding:11px 14px;border-radius:8px;margin-top:14px;font-size:13px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .check-banner.ok{background:var(--green-bg);border:1px solid #b6e3cb;color:#115e3d}
-    .check-banner.block{background:var(--red-bg);border:1px solid #f2bcc4;color:var(--red)}
-    .harvest-title{border-left:4px solid var(--blue-600);padding-left:10px;margin:12px 0;font-size:15px;font-weight:700;color:var(--ink)}
-    .harvest-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .harvest-pane{border:1px solid #dfe5ed;border-radius:9px;min-height:380px;overflow:hidden}
-    .harvest-filters{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px;padding:12px;background:#f8fafc}
-    .harvest-modal input,.harvest-modal select,.harvest-modal button,.harvest-modal textarea{font:inherit;border:1px solid #cfd9e5;border-radius:6px;padding:7px 10px;background:#fff;color:#34465c;min-width:0}
-    .harvest-modal input[type=checkbox]{accent-color:var(--blue-600);width:16px;height:16px}
-    .harvest-modal button:disabled{opacity:.45;cursor:not-allowed}
-    .harvest-modal .hp-primary{background:var(--blue-600);color:white;border-color:var(--blue-600);font-weight:600}
-    .hp-row{display:grid;grid-template-columns:minmax(180px,1fr) 95px 85px 40px;align-items:center;gap:5px;padding:10px 12px;border-bottom:1px solid #edf0f4;font-size:13px}
-    .hp-head{background:#f7f9fb;color:#536075;font-weight:600}
-    .hp-child{padding-left:36px;background:#fbfcfe}
-    .hp-tree{max-height:290px;overflow:auto}
-    .hp-blue{color:var(--blue-600)}.hp-muted{color:var(--muted);font-size:12px}
-    .hp-summary{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#f7f9fb;font-size:13px}
-    .hp-empty{padding:32px;color:#8490a0;text-align:center}
-    .hp-error{color:var(--red);font-size:13px;margin:10px 0 0}
-    .hp-review{display:grid;grid-template-columns:minmax(170px,1.2fr) minmax(170px,1.2fr) 140px 180px;gap:10px;padding:10px 12px;border-bottom:1px solid #edf0f4;align-items:center;font-size:13px}
-    .bid-diff{display:block;font-size:11px;margin-top:3px;color:var(--muted)}
-    .bid-diff.changed{color:var(--orange);font-weight:600}
-    .reason-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-    .reason-chip{border:1px solid #cfd9e5;background:#fff;color:#435064;border-radius:16px;padding:5px 12px;font-size:13px}
-    .reason-chip.active{background:var(--blue-50);border-color:var(--blue-600);color:var(--blue-600);font-weight:600}
+    .modal{width:min(560px,100%);background:#fff;border-radius:13px;box-shadow:0 25px 70px rgba(17,35,56,.25);overflow:hidden}
+    .modal-mask.campaign-page{align-items:stretch;padding:0;background:var(--bg)}.campaign-page .modal{width:100%;height:100%;max-width:none;border-radius:0;display:flex;flex-direction:column}.campaign-page .modal-content{overflow:auto;flex:1}.campaign-page .modal-head{height:68px;padding:0 28px;align-items:center}.campaign-page .modal-foot{display:none}.campaign-tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);padding:0 28px}.campaign-tabs span{padding:14px 0;color:#536176}.campaign-tabs span.active{color:var(--blue);border-bottom:2px solid var(--blue)}.ai-detail-panel{border:1px solid #d7c7fb;border-radius:10px;margin-bottom:18px;overflow:hidden}.ai-detail-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#fbf9ff}.ai-detail-body{padding:16px 18px;background:#fff}
+    .modal-head{padding:18px 22px;border-bottom:1px solid var(--line);font-size:18px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between}
+    .modal-close{border:0;background:none;color:#8793a3;font-size:22px}.modal-content{padding:20px 22px}.modal-content dl{display:grid;grid-template-columns:90px 1fr;gap:11px;margin:0}.modal-content dt{color:#8b97a7}.modal-content dd{margin:0;color:#273448}.modal-foot{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px}
 
     @media(max-width:1200px){.notice-grid{grid-template-columns:repeat(2,1fr)}.recommend-grid{grid-template-columns:1fr}.opt-description{display:none}}
-    @media(max-width:780px){
-      .summary-nav{flex-direction:column;gap:12px}.summary-card{width:100%}
-      :root{--sidebar:0px}.sidebar{display:none}.topbar{padding:0 12px}.brand{width:38px}.crumb,.user span,.fullscreen,.store-picker{display:none}
-      main{padding:78px 8px 28px}.overview,.notice-board,.opt-body{padding-left:14px;padding-right:14px}
-      .notice-grid,.recommend-grid,.harvest-columns,.metrics-grid{grid-template-columns:repeat(2,1fr)}
-      .hp-review{grid-template-columns:1fr}
-      .rec-foot{flex-wrap:wrap}.rec-actions{width:100%;margin-left:0}.rec-actions button{flex:1}
-    }
+    @media(max-width:780px){.summary-nav{flex-direction:column;gap:12px}.summary-card{width:100%}:root{--sidebar:0px}.sidebar{display:none}.topbar{padding:0 12px}.brand{width:38px}.crumb,.user span,.fullscreen{display:none}.page-nav{gap:2px}.nav-menu{padding:8px;font-size:12px}.store-picker{display:none}main{padding:78px 8px 28px}.overview,.notice-board,.opt-body{padding-left:14px;padding-right:14px}.summary-card{width:100%}.notice-grid{grid-template-columns:1fr}.filterbar .field{min-width:135px;flex:1}.opt-toolbar{align-items:stretch}.search-wrap{min-width:100%;flex-basis:100%}.tool-spacer{display:none}.view-switch{margin-left:0}.recommend-grid{grid-template-columns:1fr}.rec-foot{flex-wrap:wrap}.rec-actions{width:100%;margin-left:0}.rec-actions button{flex:1}.overview-title{font-size:19px}}
+    .recommend-card,.recommend-card *{font-weight:400}.recommend-card .rec-title{font-weight:700}
+    .target-picker{width:min(1280px,96vw)!important}.target-picker .modal-content{padding:22px 26px}.target-picker-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.target-pane{border:1px solid var(--line);border-radius:9px;overflow:hidden;min-height:410px}.target-filters{padding:12px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;border-bottom:1px solid var(--line)}.target-control{width:100%;height:36px;border:1px solid #d9dee8;border-radius:6px;padding:0 10px;background:#fff;color:#526176}.target-head,.target-row{display:grid;grid-template-columns:1fr 90px 40px;gap:8px;align-items:center}.target-head{padding:12px 14px;background:#f7f9fb;color:#536075;font-weight:600}.target-row{padding:12px 14px;border-bottom:1px solid #edf0f4}.target-row.child{padding-left:42px;background:#fbfcfe}.target-row:hover{background:#f1f7ff}.target-name{color:var(--blue)}.target-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#43b883;margin-right:7px}.target-budget{color:#687386}.target-selected-head{padding:16px 14px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}.target-selected-list{display:grid;grid-template-columns:1fr 90px 70px}.target-selected-list>div{padding:12px 14px;border-bottom:1px solid #edf0f4}.target-th{background:#f7f9fb;color:#536075;font-weight:600}.target-remove{color:var(--blue);cursor:pointer}.target-picker .modal-foot{display:flex;justify-content:space-between}@media(max-width:850px){.target-picker-grid{grid-template-columns:1fr}.target-filters{grid-template-columns:1fr}}
   </style>
 </head>
-<body class="ads-ui">
+<body>
   <header class="topbar">
     <div class="brand" aria-label="ADS"><div class="brand-mark"></div><span>ADS</span></div>
     <nav class="page-nav" aria-label="顶部导航">
-      <a class="nav-menu active" href="#noticeSection" data-scroll="noticeSection">
+      <a class="nav-menu" href="#noticeSection" data-scroll="noticeSection">
         <svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>AI 通知
       </a>
       <div class="crumb">广告管理 <span>/ 智能运营</span></div>
-      <span class="demo-pill">示例数据</span>
     </nav>
     <div class="top-spacer"></div>
     <div class="store-picker"><span class="tag">Amazon / US / topshoesUS</span><span>⌄</span></div>
+    <svg class="icon fullscreen" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
     <div class="user"><div class="avatar">DS</div><span>Dylan.Shi</span></div>
   </header>
 
@@ -294,57 +211,49 @@
     <div class="container">
       <section class="surface overview" id="noticeSection">
         <div class="overview-head">
-          <div><div class="overview-title">今日通知数：<strong id="todayCount">6</strong></div><div class="updated">数据统计口径：T−3（截至 2026-11-27）· 最近更新 2026-11-30 09:00</div></div>
+          <div><div class="overview-title">今日通知数：<strong id="todayCount">6</strong></div><div class="updated">最近更新于 2026-09-11 09:00:22</div></div>
           <a class="rule-link" href="javascript:void(0)" id="ruleLink">去设置通知规则</a>
         </div>
         <div class="summary-nav" aria-label="通知模块定位">
           <div class="summary-card">
             <h3>广告运营核心关注</h3>
             <div class="summary-row"><span>待处理</span><strong id="summaryPending">6</strong></div>
-            <div class="summary-foot">自定义规则通知</div>
+            <div class="summary-foot">今日新增 6 条</div>
           </div>
           <button class="summary-card" id="overviewOptNav" type="button" aria-controls="optimizerSection">
             <h3>广告活动一键优化 <span class="ai-chip">AI</span></h3>
-            <div class="summary-row"><span>待审核</span><strong id="overviewOptCount">0</strong></div>
-            <div class="summary-foot">已通过规则过滤与 Agent 复核 · 覆盖 4 类投放／否定建议</div>
+            <div class="summary-row"><span>待审核</span><strong id="overviewOptCount">15</strong></div>
+            <div class="summary-foot">覆盖多类广告优化建议</div>
           </button>
         </div>
       </section>
 
       <section class="surface notice-board">
         <div class="filterbar">
-          <div class="segmented" id="noticeStatusSeg"><button class="active">待处理</button><button>已处理</button></div>
-          <select class="field" aria-label="通知类型"><option>通知类型</option><option>转化率止损</option><option>ROAS 止损</option></select>
+          <div class="segmented"><button class="active">待处理</button><button>已处理</button></div>
+          <select class="field"><option>通知类型</option><option>转化率止损</option><option>ROAS 止损</option></select>
+          <select class="field"><option>包含</option><option>不包含</option></select>
           <input class="field" aria-label="通知规则名称" placeholder="请输入通知规则名称">
-          <select class="field" aria-label="等级"><option>等级</option><option>高</option><option>中</option></select>
-          <select class="field" aria-label="广告组合"><option>广告组合</option><option>BM-MOX</option><option>BM-MLS</option></select>
+          <select class="field"><option>等级</option><option>高</option><option>中</option></select>
+          <select class="field"><option>广告组合</option><option>BM-MOX</option><option>BM-MLS</option></select>
           <button class="primary" id="noticeSearch">查看</button><button class="ghost" id="noticeReset">重置</button>
         </div>
-        <div class="section-row"><div class="section-title">广告运营核心关注 <span class="count-pill">3 条</span></div><div class="read-state">当前已加载内容全部已读</div></div>
-        <div class="notice-tabs"><button class="mini-tab active">全部</button><button class="mini-tab">广告活动</button><button class="mini-tab">广告组</button><button class="mini-tab">关键词</button><button class="mini-tab">商品投放</button></div>
+        <div class="section-row"><div class="section-title">广告运营核心关注 <span class="count-pill">6 条</span></div><div class="read-state">当前已加载内容全部已读</div></div>
+        <div class="notice-tabs"><button class="mini-tab active">全部</button><button class="mini-tab">广告活动</button><button class="mini-tab">广告组</button><button class="mini-tab">商品</button><button class="mini-tab">广告</button><button class="mini-tab">关键词</button><button class="mini-tab">商品投放</button><button class="mini-tab">搜索词-ASIN</button><button class="mini-tab">Style</button></div>
         <div class="notice-grid" id="noticeGrid">
-          <article class="notice-card"><div class="notice-top"><span class="badge blue">通知</span><span class="badge red">高</span></div><h4>BM-MOX 转化率止损值</h4><div class="link-row"><span class="sp-tag">SP</span>BM-MOX-SBOX26007M-BRAND KW-Fannie</div><div class="link-row"><span class="sp-tag">SP</span>BM-MOX-SBOX26022M-T1-Bright</div><div class="link-row"><span class="sp-tag">SP</span>BM-MOX-SBOX2318M-Dress sneakers</div><div class="more">另有 62 条关联对象，请查看详情</div><div class="card-spacer"></div><div class="card-foot"><span>US / topshoesUS</span><button class="small-btn notice-detail-btn">查看详情</button></div></article>
-          <article class="notice-card"><div class="notice-top"><span class="badge blue">通知</span><span class="badge red">高</span></div><h4>BM-MLS 转化率止损值</h4><div class="link-row"><span class="sp-tag">SP</span>BM-MLS-SBSP26004M-Auto-Yuna</div><div class="link-row"><span class="sp-tag">SP</span>BM-MLS-SBLS26008M-Auto-Yuna</div><div class="link-row"><span class="sp-tag">SP</span>BM-MLS-SBLS26026M-T1-Lynn</div><div class="more">另有 48 条关联对象，请查看详情</div><div class="card-spacer"></div><div class="card-foot"><span>US / topshoesUS</span><button class="small-btn notice-detail-btn">查看详情</button></div></article>
-          <article class="notice-card"><div class="notice-top"><span class="badge blue">通知</span><span class="badge red">高</span></div><h4>BM-MOX ROAS 止损值</h4><div class="link-row"><span class="sp-tag">SP</span>BM-MOX-SBOX26026M-BLACK-Bright</div><div class="link-row"><span class="sp-tag">SP</span>BM-MOX-SBOX26035M-Color-Levi</div><div class="link-row"><span class="sp-tag">SP</span>BM-MOX-BMUMOX2522-Auto-Bright</div><div class="more">另有 53 条关联对象，请查看详情</div><div class="card-spacer"></div><div class="card-foot"><span>US / topshoesUS</span><button class="small-btn notice-detail-btn">查看详情</button></div></article>
+          <article class="notice-card"><div class="notice-top"><span class="badge blue">通知</span><span class="badge red">高</span></div><h4>BM-MOX 转化率止损值</h4><div class="link-row"><span class="sp-tag">SP</span>BM-MOX-SBOX26007M-BRAND KW-Fannie</div><div class="link-row"><span class="sp-tag">SP</span>BM-MOX-SBOX26022M-T1-Bright</div><div class="link-row"><span class="sp-tag">SP</span>BM-MOX-SBOX2318M-Dress sneakers</div><div class="more">另有 62 条关联对象，请查看详情</div><div class="card-spacer"></div><div class="card-foot"><span>US/topshoesUS</span><button class="small-btn">查看详情</button></div></article>
+          <article class="notice-card"><div class="notice-top"><span class="badge blue">通知</span><span class="badge red">高</span></div><h4>BM-MLS 转化率止损值</h4><div class="link-row"><span class="sp-tag">SP</span>BM-MLS-SBSP26004M-Auto-Yuna</div><div class="link-row"><span class="sp-tag">SP</span>BM-MLS-SBLS26008M-Auto-Yuna</div><div class="link-row"><span class="sp-tag">SP</span>BM-MLS-SBLS26026M-T1-Lynn</div><div class="more">另有 48 条关联对象，请查看详情</div><div class="card-spacer"></div><div class="card-foot"><span>US/topshoesUS</span><button class="small-btn">查看详情</button></div></article>
+          <article class="notice-card"><div class="notice-top"><span class="badge blue">通知</span><span class="badge red">高</span></div><h4>BM-MOX ROAS 止损值</h4><div class="link-row"><span class="sp-tag">SP</span>BM-MOX-SBOX26026M-BLACK-Bright</div><div class="link-row"><span class="sp-tag">SP</span>BM-MOX-SBOX26035M-Color-Levi</div><div class="link-row"><span class="sp-tag">SP</span>BM-MOX-BMUMOX2522-Auto-Bright</div><div class="more">另有 53 条关联对象，请查看详情</div><div class="card-spacer"></div><div class="card-foot"><span>US/topshoesUS</span><button class="small-btn">查看详情</button></div></article>
         </div>
       </section>
 
       <section class="surface optimizer" id="optimizerSection">
         <header class="opt-head">
-          <h2>广告活动一键优化</h2><span class="pending-total" id="pendingTotal">0 待处理</span>
-          <span class="opt-description">经规则去重防误伤与 Agent 复核；点击采纳弹窗确认提交内容与竞价</span>
+          <h2>广告活动一键优化</h2><span class="pending-total" id="pendingTotal">12 待处理</span>
           <button class="collapse" id="collapseBtn" aria-label="收起模块"><svg class="icon" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></svg></button>
         </header>
         <div class="opt-body">
           <div class="opt-toolbar">
-            <div class="segmented" id="optStatusSeg" aria-label="处理状态筛选">
-              <button class="active" data-status="pending">待处理</button>
-              <button data-status="handled">已处理</button>
-            </div>
-            <div class="search-wrap">
-              <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
-              <input class="field" id="optSearch" type="search" placeholder="搜索词 / ASIN / 活动 / 复核结论">
-            </div>
             <span class="tool-spacer"></span>
             <div class="view-switch" aria-label="视图切换">
               <button class="view-btn active" data-view="card"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>卡片</button>
@@ -361,1041 +270,165 @@
     </div>
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <div class="modal-mask drawer-mode" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-    <div class="modal">
-      <div class="modal-head">
-        <span id="drawerTitle">建议与证据详情</span>
-        <div class="modal-head-actions">
-          <button class="ghost" id="campaignDetailBtn">进入广告活动详情 ↗</button>
-          <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
-        </div>
-      </div>
-      <div class="modal-content" id="modalContent"></div>
-      <div class="modal-foot">
-        <button class="ghost" id="drawerRejectBtn">拒绝</button>
-        <button class="primary" id="drawerAdoptBtn">采纳并确认提交</button>
-        <button class="ghost" id="modalOk">关闭</button>
-      </div>
-    </div>
+  <div class="toast" id="toast"></div>
+  <div class="modal-mask" id="modalMask" role="dialog" aria-modal="true">
+    <div class="modal"><div class="modal-head"><span>优化建议详情</span><button class="modal-close" id="modalClose">×</button></div><div class="modal-content" id="modalContent"></div><div class="modal-foot"><button class="ghost" id="campaignDetailBtn">进入广告活动详情</button><button class="primary" id="modalOk">知道了</button></div></div>
   </div>
 
+<style>
+.harvest-mask{position:fixed;inset:0;background:#17203366;z-index:200;display:grid;place-items:center;padding:24px}.harvest-modal{width:min(1280px,96vw);max-height:92vh;overflow:auto;background:white;border-radius:12px;color:#303133;font:14px/1.5 Arial,'Microsoft YaHei';box-shadow:0 22px 70px #17203344}.harvest-modal *{box-sizing:border-box}.harvest-modal header,.harvest-modal footer{height:auto;display:flex;justify-content:space-between;align-items:center;padding:18px 26px;border-bottom:1px solid #e5e9f0}.harvest-modal footer{border-top:1px solid #e5e9f0;border-bottom:0}.harvest-modal h2{font-size:20px;margin:0}.harvest-body{padding:22px 26px}.harvest-note{padding:10px 13px;background:#fff8e7;border:1px solid #f2d38b;border-radius:7px;margin-bottom:18px}.harvest-title{border-left:4px solid #409eff;padding-left:10px;margin:14px 0;font-size:17px}.harvest-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px}.harvest-pane{border:1px solid #dfe5ed;border-radius:9px;min-height:410px;overflow:hidden}.harvest-filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;padding:12px;background:#f8fafc}.harvest-modal input,.harvest-modal select,.harvest-modal button{font:inherit;border:1px solid #d9dee8;border-radius:6px;padding:8px;background:#fff;color:#526176;min-width:0}.harvest-modal input[type=checkbox]{accent-color:#409eff;width:17px;height:17px}.harvest-modal button{cursor:pointer}.harvest-modal button:disabled{opacity:.45;cursor:not-allowed}.harvest-modal .hp-primary{background:#409eff;color:white;border-color:#409eff}.hp-row{display:grid;grid-template-columns:minmax(180px,1fr) 105px 90px 45px;align-items:center;gap:5px;padding:12px;border-bottom:1px solid #edf0f4}.hp-head{background:#f7f9fb;color:#536075}.hp-child{padding-left:38px;background:#fbfcfe}.hp-tree{max-height:330px;overflow:auto}.hp-blue{color:#409eff}.hp-muted{color:#8490a0;font-size:12px}.hp-summary{display:flex;justify-content:space-between;padding:14px;background:#f7f9fb}.hp-empty{padding:32px;color:#8490a0;text-align:center}.hp-error{color:#c45656}.hp-review{display:grid;grid-template-columns:minmax(180px,1fr) 180px minmax(200px,240px);gap:12px;padding:12px;border-bottom:1px solid #edf0f4}.hp-tag{display:inline-block;background:#ecf5ff;color:#409eff;border-radius:4px;padding:2px 8px;margin-left:8px}@media(max-width:1000px){.harvest-columns{grid-template-columns:1fr}.harvest-filters{grid-template-columns:1fr 1fr}.hp-review{grid-template-columns:1fr}}
+.metrics-box{margin:8px 0;padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:6px;font-size:12px}.metrics-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;color:#5c6a7d}.metrics-tabs{display:inline-flex;gap:4px}.metrics-tab{border:1px solid #d9e1ec;background:#f7f9fc;color:#66758a;border-radius:4px;padding:1px 7px;font-size:11px;cursor:pointer;line-height:1.5}.metrics-tab.active{background:#ecf5ff;border-color:#9acbff;color:var(--blue);font-weight:600}.metrics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}.metric-cell{color:#7c899a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.metric-cell b{color:#1f2937;font-weight:600;margin-left:3px}.hp-bid-wrap{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.hp-bid-wrap input{width:92px}.hp-bid-orig{font-size:12px;color:#8490a0}
+</style>
+<script>
+window.Harvest=(()=>{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eligible=x=>['添加关键词','添加关键词定向','添加商品投放','添加商品定向','添加商品分类定向'].includes(x.category);
+const kind=x=>x.category.includes('关键词')?'keyword':'product';
+const label=x=>eligible(x)?(x.targetGroups?.length?'收割':'收割-待补充'):'';
+const cur=x=>(String(x.bid||'').match(/[$£€]/)||['$'])[0];
+const fmtBid=(x,v)=>cur(x)+Number(v).toFixed(2);
+const notify=msg=>{if(typeof window.showToast==='function')window.showToast(msg);else{const t=document.querySelector('#toast');if(t){t.textContent=msg;t.style.display='block';clearTimeout(window._tTimer);window._tTimer=setTimeout(()=>t.style.display='none',2400);}}};
+function catalog(row){const prefix=[row.market,row.store,kind(row)].join('-');return ['Growth','Test','Discovery'].map((name,i)=>({id:prefix+'-'+i,name:'SP_'+name+'_'+(kind(row)==='keyword'?'Keyword':'Product'),store:row.store,market:row.market,type:i===2?'自动':'手动',state:'有效',portfolio:i===1?'测试':'增长',budget:([150,60,45][i])+' / 日',groups:[0,1].map(n=>({id:prefix+'-'+i+'-g'+n,name:(kind(row)==='keyword'?'KW_':'ASIN_')+(n?'Test':'Core')}))}));}
+function compatible(rows){return rows.length>0&&rows.every(x=>eligible(x)&&x.market===rows[0].market&&x.store===rows[0].store&&kind(x)===kind(rows[0])&&x.status==='pending');}
+function openConfirm(rows,onConfirm){
+if(!compatible(rows)){notify('请按同一店铺、站点和投放类型分别采纳；其他动作请单独处理。');return;}
+if(document.querySelector('.harvest-mask'))return;
+const targets=(rows[0].targetGroups||[]).map(t=>({...t,targeting_type:t.targeting_type||'手动'}));
+const configs=rows.map(x=>({id:x.id,match:x.meta.includes('类目')?'类目定向':x.meta.includes('词组')?'词组匹配':x.meta.includes('广泛')?'广泛匹配':'精准匹配',bid:(String(x.bid).match(/[\d.]+/)||[''])[0]}));
+const previous=document.activeElement,mask=document.createElement('div');mask.className='harvest-mask';
+const close=()=>{document.removeEventListener('keydown',keys);mask.remove();previous?.focus();};
+const keys=e=>{if(e.key==='Escape')close();if(e.key==='Tab'){const f=[...mask.querySelectorAll('button:not(:disabled),input,select')].filter(x=>x.offsetParent!==null);if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1)?.focus();}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0]?.focus();}}};
+mask.innerHTML='<section class="harvest-modal" role="dialog" aria-modal="true" aria-labelledby="hp-title"><header><h2 id="hp-title">添加到投放 · 确认提交</h2><button data-close aria-label="关闭">×</button></header><div class="harvest-body"><div class="harvest-note">已选 '+rows.length+' 条建议 · '+esc(rows[0].market)+' / '+esc(rows[0].store)+'。请确认提交内容并核对/修改竞价（模拟采纳，不提交真实广告）。</div><div class="harvest-title">目标广告活动 / 广告组（'+targets.length+'）</div><p>'+targets.map(t=>esc((t.campaign_name||t.campaign||'广告活动')+' / '+(t.ad_group_name||t.group||'广告组'))).join('<br>')+'</p><div class="hp-review hp-head"><span>关键词 / 商品 / 类目</span><span>匹配 / 定向类型</span><span>出价（可修改）</span></div>'+rows.map((x,i)=>'<div class="hp-review"><span>'+esc(x.content)+'</span><select data-match="'+i+'">'+(kind(x)==='keyword'?['精准匹配','词组匹配','广泛匹配']:[configs[i].match]).map(v=>'<option '+(v===configs[i].match?'selected':'')+'>'+v+'</option>').join('')+'</select><div class="hp-bid-wrap"><span>'+esc(cur(x))+'</span><input aria-label="出价 '+esc(x.content)+'" data-bid="'+i+'" type="number" min="0.01" step="0.01" value="'+esc(configs[i].bid)+'"><span class="hp-bid-orig">原建议 '+esc(x.bid)+'</span></div></div>').join('')+'<p class="hp-error" id="hp-error" role="alert"></p></div><footer><span class="hp-muted">来源活动不变；仅模拟采纳，不提交 Amazon Ads。</span><div><button data-close>取消</button> <button class="hp-primary" data-confirm>确认采纳</button></div></footer></section>';
+mask.querySelector('[data-bid]')?.focus();
+mask.oninput=e=>{if(e.target.hasAttribute('data-bid'))configs[+e.target.dataset.bid].bid=e.target.value;};
+mask.onchange=e=>{if(e.target.dataset.match!==undefined)configs[+e.target.dataset.match].match=e.target.value;};
+mask.onclick=e=>{const b=e.target.closest('button');if(e.target===mask||b?.hasAttribute('data-close'))return close();if(!b)return;if(b.hasAttribute('data-confirm')){if(!compatible(rows)||!targets.length||configs.some(c=>!Number.isFinite(+c.bid)||+c.bid<=0)){mask.querySelector('#hp-error').textContent='请检查建议状态、目标广告组及出价（必须大于0）。';return;}b.disabled=true;onConfirm({targets,configs:configs.map(c=>({...c,bid:+c.bid})),confirmedAt:new Date().toISOString(),execution:'not_submitted'});close();}};
+document.body.appendChild(mask);document.addEventListener('keydown',keys);
+}
+function adopt(row,onConfirm){if(row?.targetGroups?.length){openConfirm([row],onConfirm);return;}open([row],onConfirm);}
+function open(rows,onConfirm){
+if(!compatible(rows)){notify('请按同一店铺、站点和投放类型分别采纳；其他动作请单独处理。');return;}
+if(document.querySelector('.harvest-mask'))return;
+const campaigns=catalog(rows[0]),chosen=new Set(),closed=new Set(),configs=rows.map(x=>({id:x.id,match:x.meta.includes('类目')?'类目定向':x.meta.includes('词组')?'词组匹配':x.meta.includes('广泛')?'广泛匹配':'精准匹配',bid:(String(x.bid).match(/[\d.]+/)||[''])[0]}));
+const previous=document.activeElement,mask=document.createElement('div');mask.className='harvest-mask';
+let step=1;const filters={query:'',type:'',state:'有效',portfolio:''};
+const close=()=>{document.removeEventListener('keydown',keys);mask.remove();previous?.focus();};
+const keys=e=>{if(e.key==='Escape')close();if(e.key==='Tab'){const f=[...mask.querySelectorAll('button:not(:disabled),input,select')].filter(x=>x.offsetParent!==null);if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1)?.focus();}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0]?.focus();}}};
+const targets=()=>campaigns.flatMap(c=>c.groups.filter(g=>chosen.has(g.id)).map(g=>({campaign_id:c.id,campaign_name:c.name,ad_group_id:g.id,ad_group_name:g.name,marketplace:c.market,store:c.store,targeting_type:c.type})));
+function panes(){
+const list=campaigns.filter(c=>(!filters.query||(c.name+' '+c.groups.map(g=>g.name).join(' ')).toLowerCase().includes(filters.query.toLowerCase()))&&(!filters.type||c.type===filters.type)&&(!filters.state||c.state===filters.state)&&(!filters.portfolio||c.portfolio===filters.portfolio));
+mask.querySelector('#hp-left').innerHTML=list.map(c=>{const enabled=c.type==='手动';return '<div class="hp-row"><span class="hp-blue"><button data-expand="'+c.id+'" aria-label="展开或收起 '+esc(c.name)+'">'+(closed.has(c.id)?'›':'⌄')+'</button> ● SP '+esc(c.name)+(enabled?'':' <small>自动 · 不可添加</small>')+'</span><span>'+esc(c.store)+'</span><span>'+esc(c.budget)+'</span><input aria-label="选择活动 '+esc(c.name)+'" data-campaign="'+c.id+'" type="checkbox" '+(c.groups.every(g=>chosen.has(g.id))?'checked ':'')+(enabled?'':'disabled')+'></div>'+(closed.has(c.id)?'':c.groups.map(g=>'<div class="hp-row hp-child"><span class="hp-blue">● '+g.name+'</span><span></span><span></span><input aria-label="选择广告组 '+g.name+'" type="checkbox" data-group="'+g.id+'" '+(chosen.has(g.id)?'checked ':'')+(enabled?'':'disabled')+'></div>').join(''));}).join('')||'<div class="hp-empty">没有符合条件的广告活动</div>';
+campaigns.forEach(c=>{const check=mask.querySelector('[data-campaign="'+c.id+'"]');if(check)check.indeterminate=c.groups.some(g=>chosen.has(g.id))&&!c.groups.every(g=>chosen.has(g.id));});
+mask.querySelector('#hp-count').textContent=chosen.size;
+mask.querySelector('#hp-right').innerHTML=targets().map(t=>'<div class="hp-row"><span class="hp-blue">'+esc(t.campaign_name)+'<br>　● '+esc(t.ad_group_name)+'</span><span>'+esc(t.store)+'</span><span>'+esc(campaigns.find(c=>c.id===t.campaign_id).budget)+'</span><button data-remove="'+t.ad_group_id+'">移除</button></div>').join('')||'<div class="hp-empty">请从左侧选择广告组</div>';
+mask.querySelector('[data-next]').disabled=!chosen.size;
+}
+function render(){
+mask.innerHTML='<section class="harvest-modal" role="dialog" aria-modal="true" aria-labelledby="hp-title"><header><h2 id="hp-title">'+(step===1?'添加到投放':'确认收割投放')+'</h2><button data-close aria-label="关闭">×</button></header><div class="harvest-body"><div class="harvest-note">已选 '+rows.length+' 条建议 · '+esc(rows[0].market)+' / '+esc(rows[0].store)+'。目标为模拟数据；自动广告不可直接添加关键词或商品投放。</div>'+(step===1?'<div class="harvest-title">目标广告活动/广告组</div><div class="harvest-columns"><section class="harvest-pane"><div class="harvest-filters"><input id="hp-query" aria-label="广告活动名" placeholder="请输入广告活动名"><select disabled aria-label="店铺"><option>'+esc(rows[0].store)+'</option></select><select data-filter="type" aria-label="投放类型"><option value="">投放类型：全部</option><option>手动</option><option>自动</option></select><select data-filter="state" aria-label="活动状态"><option value="有效">活动状态：有效</option><option value="">全部状态</option></select><select disabled aria-label="关联范围"><option>关联范围：当前店铺</option></select><select data-filter="portfolio" aria-label="广告组合"><option value="">广告组合：全部</option><option>增长</option><option>测试</option></select></div><div class="hp-row hp-head"><span>广告活动/广告组</span><span>店铺</span><span>预算</span><span></span></div><div id="hp-left" class="hp-tree"></div></section><section class="harvest-pane"><div class="hp-summary"><span>已添加 <span id="hp-count">0</span> 个广告组，最多可选择100个</span><button data-clear>全部移除</button></div><div class="hp-row hp-head"><span>广告活动/广告组</span><span>店铺</span><span>预算</span><span></span></div><div id="hp-right" class="hp-tree"></div></section></div>':'<div class="harvest-title">目标广告组（'+chosen.size+'）</div><p>'+targets().map(t=>esc(t.campaign_name+' / '+t.ad_group_name)).join('<br>')+'</p><div class="hp-review hp-head"><span>关键词 / 商品 / 类目</span><span>匹配 / 定向类型</span><span>出价（可修改）</span></div>'+rows.map((x,i)=>'<div class="hp-review"><span>'+esc(x.content)+'</span><select data-match="'+i+'">'+(kind(x)==='keyword'?['精准匹配','词组匹配','广泛匹配']:[configs[i].match]).map(v=>'<option '+(v===configs[i].match?'selected':'')+'>'+v+'</option>').join('')+'</select><div class="hp-bid-wrap"><span>'+esc(cur(x))+'</span><input aria-label="出价 '+esc(x.content)+'" data-bid="'+i+'" type="number" min="0.01" step="0.01" value="'+esc(configs[i].bid)+'"><span class="hp-bid-orig">原建议 '+esc(x.bid)+'</span></div></div>').join('')+'<p class="hp-error" id="hp-error" role="alert"></p>')+'</div><footer><span class="hp-muted">来源活动不变；仅模拟采纳，不提交 Amazon Ads。</span><div><button data-close>取消</button> '+(step===1?'<button class="hp-primary" data-next disabled>下一步</button>':'<button data-back>上一步</button> <button class="hp-primary" data-confirm>确认采纳</button>')+'</div></footer></section>';
+if(step===1){mask.querySelector('#hp-query').value=filters.query;mask.querySelectorAll('[data-filter]').forEach(e=>e.value=filters[e.dataset.filter]);panes();}
+mask.querySelector(step===1?'#hp-query':'[data-confirm]').focus();
+}
+mask.oninput=e=>{if(e.target.id==='hp-query'){filters.query=e.target.value;panes();}if(e.target.hasAttribute('data-bid'))configs[+e.target.dataset.bid].bid=e.target.value;};
+mask.onchange=e=>{const t=e.target;if(t.dataset.filter){filters[t.dataset.filter]=t.value;panes();}if(t.dataset.match!==undefined)configs[+t.dataset.match].match=t.value;if(t.dataset.group||t.dataset.campaign){const c=campaigns.find(c=>c.id===t.dataset.campaign||c.groups.some(g=>g.id===t.dataset.group));if(c?.type!=='手动')return;const ids=t.dataset.group?[t.dataset.group]:c.groups.map(g=>g.id);ids.forEach(id=>{if(t.checked&&chosen.size<100)chosen.add(id);else if(!t.checked)chosen.delete(id);});panes();}};
+mask.onclick=e=>{const b=e.target.closest('button');if(e.target===mask||b?.hasAttribute('data-close'))return close();if(!b)return;if(b.dataset.expand){closed.has(b.dataset.expand)?closed.delete(b.dataset.expand):closed.add(b.dataset.expand);panes();}if(b.dataset.remove){chosen.delete(b.dataset.remove);panes();}if(b.hasAttribute('data-clear')){chosen.clear();panes();}if(b.hasAttribute('data-next')&&chosen.size){step=2;render();}if(b.hasAttribute('data-back')){step=1;render();}if(b.hasAttribute('data-confirm')){if(!compatible(rows)||!targets().length||configs.some(c=>!Number.isFinite(+c.bid)||+c.bid<=0)){mask.querySelector('#hp-error').textContent='请检查建议状态、目标广告组及出价（必须大于0）。';return;}b.disabled=true;const result={targets:targets(),configs:configs.map(c=>({...c,bid:+c.bid})),confirmedAt:new Date().toISOString(),execution:'not_submitted'};onConfirm(result);close();}};
+document.body.appendChild(mask);document.addEventListener('keydown',keys);render();
+}
+return {eligible,label,open,openConfirm,adopt,compatible,catalog,fmtBid};
+})();
+</script>
+
   <script>
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-    let toastTimer;
-    function showToast(msg, type = 'info') {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.className = `toast ${type} show`;
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
-    }
-
-    const categories = ['全部', '添加关键词', '添加否定关键词', '添加商品投放', '添加否定商品投放'];
-
-    const items = [
-      {
-        id: 1,
-        category: '添加关键词',
-        sourceType: 'manual',
-        scene: '高转化搜索词收割（手动投放来源）',
-        campaign: 'BM-MLS-SBLS26020M-T3-Lynn',
-        group: 'loafers_exact_core',
-        store: 'topshoesUS',
-        market: 'US',
-        flag: '🇺🇸',
-        productId: 'PROD-BM-SBLS26020M',
-        productName: 'Bruno Marc Men Slip-On Loafers',
-        owner: 'Lynn',
-        content: 'mens slip on dress loafers',
-        meta: '关键词精准匹配投放',
-        bid: '$1.18',
-        defaultBid: 1.18,
-        hitWindow: '14d',
-        hitWindows: ['14d', '30d'],
-        metrics: {
-          '14d': { clicks: 34, spend: 40.12, orders: 6, sales: 294.00, roas: 7.33, cpc: 1.18, cvr: 17.65 },
-          '30d': { clicks: 68, spend: 81.60, orders: 11, sales: 539.00, roas: 6.61, cpc: 1.20, cvr: 16.18 },
-          '90d': { clicks: 112, spend: 136.64, orders: 15, sales: 735.00, roas: 5.38, cpc: 1.22, cvr: 13.39 }
-        },
-        lastOrderDate: '2026-11-27',
-        orderDays30d: 8,
-        targetGroups: [
-          { campaign_id: 'US-topshoesUS-keyword-0', campaign_name: 'BM-MLS-SBLS26020M-T3-Lynn', ad_group_id: 'US-topshoesUS-keyword-0-g0', ad_group_name: 'loafers_exact_core', marketplace: 'US', store: 'topshoesUS', targeting_type: '手动', state: 'ENABLED' }
-        ],
-        pluralMembers: [
-          { term: 'mens slip on dress loafers', clicks30d: 68, spend30d: 81.60, orders30d: 11, roas30d: 6.61, status: '当前命中候选' }
-        ],
-        crossCampaignCoverage: [
-          { campaign: 'BM-MLS-SBLS26020M-Auto', group: 'Auto-Close', target: '紧密匹配', matchType: '自动', state: 'ENABLED' },
-          { campaign: 'BM-MLS-SBLS26020M-T3-Lynn', group: 'loafers_phrase', target: 'mens slip on loafers', matchType: '词组', state: 'ENABLED' }
-        ],
-        agentReview: {
-          decision: 'pass',
-          decisionLabel: '复核通过',
-          warningTags: [],
-          reason: '词面要求男款便穿正装乐福鞋，与目标 ASIN 材质与在售尺码完全承接；同产品暂无精准投放，近 14/30 天持续稳定出单。',
-          evidenceIds: ['EV-101', 'EV-102', 'EV-103']
-        },
-        time: '今天 09:00',
-        changed: true,
-        status: 'pending'
-      },
-      {
-        id: 2,
-        category: '添加关键词',
-        sourceType: 'auto',
-        scene: '自动广告发现高潜力词（收割-待补充）',
-        campaign: 'BM-MOX-SBOX26035M-Auto-Levi',
-        group: 'SBOX26035M-Auto',
-        store: 'topshoesUS',
-        market: 'US',
-        flag: '🇺🇸',
-        productId: 'PROD-BM-SBOX26035M',
-        productName: 'Bruno Marc Men Oxford Shoes (Multi-ASIN)',
-        owner: 'Levi',
-        content: 'mens brown leather oxford shoes',
-        meta: '关键词精准匹配投放',
-        bid: '$0.95',
-        defaultBid: 0.95,
-        hitWindow: '30d',
-        hitWindows: ['14d', '30d', '90d'],
-        metrics: {
-          '14d': { clicks: 26, spend: 24.70, orders: 4, sales: 196.00, roas: 7.94, cpc: 0.95, cvr: 15.38 },
-          '30d': { clicks: 54, spend: 51.30, orders: 8, sales: 392.00, roas: 7.64, cpc: 0.95, cvr: 14.81 },
-          '90d': { clicks: 96, spend: 92.16, orders: 14, sales: 686.00, roas: 7.44, cpc: 0.96, cvr: 14.58 }
-        },
-        lastOrderDate: '2026-11-26',
-        orderDays30d: 6,
-        targetGroups: [],
-        pluralMembers: [
-          { term: 'mens brown leather oxford shoes', clicks30d: 54, spend30d: 51.30, orders30d: 8, roas30d: 7.64, status: '当前命中候选' },
-          { term: 'mens brown leather oxford shoe', clicks30d: 9, spend30d: 8.10, orders30d: 1, roas30d: 6.05, status: '同单复数组合并择优' }
-        ],
-        crossCampaignCoverage: [
-          { campaign: 'BM-MOX-SBOX26035M-Color-Levi', group: 'Oxford-Brown', target: 'mens brown leather oxford shoes', matchType: '精准', state: 'ENABLED（仅覆盖 Brown 款）' },
-          { campaign: 'BM-MOX-SBOX26035M-Black-Levi', group: 'Oxford-Black', target: '未投放', matchType: '—', state: '未覆盖' }
-        ],
-        agentReview: {
-          decision: 'pass_with_warning',
-          decisionLabel: '风险提示放行',
-          warningTags: ['多产品组部分已覆盖', '未校验实时库存'],
-          reason: '目标广告组关联多款颜色，仅棕色款在另组已有精准覆盖，建议采纳时选择棕色相关手动广告组承接。',
-          evidenceIds: ['EV-201', 'EV-204']
-        },
-        time: '今天 09:00',
-        changed: false,
-        status: 'pending'
-      },
-      {
-        id: 3,
-        category: '添加关键词',
-        sourceType: 'manual',
-        scene: '高转化词收割（演示采纳前二次校验拦截）',
-        campaign: 'BM-MOX-SBOX26022M-T1-Bright',
-        group: 'KW_Seasonal_Paused',
-        store: 'topshoesUS',
-        market: 'US',
-        flag: '🇺🇸',
-        productId: 'PROD-BM-SBOX26022M',
-        productName: 'Bruno Marc Men Wide Dress Shoes',
-        owner: 'Bright',
-        content: 'mens wide dress shoes black',
-        meta: '关键词精准匹配投放',
-        bid: '$1.32',
-        defaultBid: 1.32,
-        hitWindow: '14d',
-        hitWindows: ['14d', '30d'],
-        metrics: {
-          '14d': { clicks: 29, spend: 38.28, orders: 5, sales: 265.00, roas: 6.92, cpc: 1.32, cvr: 17.24 },
-          '30d': { clicks: 51, spend: 68.34, orders: 8, sales: 424.00, roas: 6.20, cpc: 1.34, cvr: 15.69 },
-          '90d': { clicks: 89, spend: 120.15, orders: 12, sales: 636.00, roas: 5.29, cpc: 1.35, cvr: 13.48 }
-        },
-        lastOrderDate: '2026-11-27',
-        orderDays30d: 7,
-        targetGroups: [
-          { campaign_id: 'US-topshoesUS-keyword-paused', campaign_name: 'BM-MOX-SBOX26022M-T1-Bright', ad_group_id: 'US-topshoesUS-keyword-paused-g0', ad_group_name: 'KW_Seasonal_Paused', marketplace: 'US', store: 'topshoesUS', targeting_type: '手动', state: 'PAUSED' }
-        ],
-        pluralMembers: [
-          { term: 'mens wide dress shoes black', clicks30d: 51, spend30d: 68.34, orders30d: 8, roas30d: 6.20, status: '当前命中候选' }
-        ],
-        crossCampaignCoverage: [
-          { campaign: 'BM-MOX-SBOX26022M-Old', group: 'Wide-Test', target: 'mens wide dress shoes black', matchType: '精准', state: 'PAUSED（他组曾暂停）' }
-        ],
-        agentReview: {
-          decision: 'pass_with_warning',
-          decisionLabel: '风险提示放行',
-          warningTags: ['他组有暂停同词', '默认目标组已暂停'],
-          reason: '商品确认提供黑色宽楦变体；但历史活动存在已暂停同词记录，且默认广告组已暂停，采纳前需确认新投放组。',
-          evidenceIds: ['EV-301', 'EV-305']
-        },
-        time: '昨天',
-        changed: true,
-        status: 'pending'
-      },
-      {
-        id: 4,
-        category: '添加否定关键词',
-        sourceType: 'manual',
-        scene: '阻断低效词（含单复数 90 天边角订单提醒）',
-        campaign: 'BM-MOX-SBOX26007M-Broad-KW',
-        group: 'SBOX26007M-Broad',
-        store: 'topshoesUS',
-        market: 'US',
-        flag: '🇺🇸',
-        productId: 'PROD-BM-SBOX26007M',
-        productName: 'Bruno Marc Men Chukka Boots',
-        owner: 'Fannie',
-        content: 'suede chelsea boot mens',
-        meta: '广告组级 · 精准否定',
-        bid: '—',
-        defaultBid: null,
-        hitWindow: '30d',
-        hitWindows: ['30d', '90d'],
-        metrics: {
-          '14d': { clicks: 24, spend: 21.60, orders: 0, sales: 0, roas: 0, cpc: 0.90, cvr: 0 },
-          '30d': { clicks: 56, spend: 52.08, orders: 0, sales: 0, roas: 0, cpc: 0.93, cvr: 0 },
-          '90d': { clicks: 108, spend: 101.52, orders: 0, sales: 0, roas: 0, cpc: 0.94, cvr: 0 }
-        },
-        lastOrderDate: '无（近90天对应复数出单 1 次）',
-        orderDays30d: 0,
-        targetGroups: [
-          { campaign_id: 'US-topshoesUS-neg-1', campaign_name: 'BM-MOX-SBOX26007M-Broad-KW', ad_group_id: 'US-topshoesUS-neg-1-g0', ad_group_name: 'SBOX26007M-Broad', marketplace: 'US', store: 'topshoesUS', targeting_type: '否定广告组级', state: 'ENABLED' }
-        ],
-        pluralMembers: [
-          { term: 'suede chelsea boot mens', clicks30d: 56, spend30d: 52.08, orders30d: 0, roas30d: 0, status: '命中否定（90天 0 单）' },
-          { term: 'suede chelsea boots mens', clicks30d: 14, spend30d: 12.60, orders30d: 0, roas30d: 0, status: '90天有 1 单（合并仍 < 2 单）' }
-        ],
-        crossCampaignCoverage: [
-          { campaign: 'BM-MOX-SBOX26007M-Broad-KW', group: 'SBOX26007M-Broad', target: '暂未添加精确/词组否定', matchType: '—', state: '未覆盖' }
-        ],
-        agentReview: {
-          decision: 'pass_with_warning',
-          decisionLabel: '风险提示放行',
-          warningTags: ['复数 90 天有 1 单'],
-          reason: '当前产品为系带 Chukka 靴非切尔西靴，已排除已有精确与词组否定；注意其复数形式在 90 天有过 1 单，请确认是否否定。',
-          evidenceIds: ['EV-402', 'EV-406']
-        },
-        time: '今天 09:00',
-        changed: false,
-        status: 'pending'
-      },
-      {
-        id: 5,
-        category: '添加否定关键词',
-        sourceType: 'manual',
-        scene: '排除明显无关购买意图词',
-        campaign: 'BM-MOX-SBOX26007M-Broad-KW',
-        group: 'SBOX26007M-Broad',
-        store: 'topshoesUS',
-        market: 'US',
-        flag: '🇺🇸',
-        productId: 'PROD-BM-SBOX26007M',
-        productName: 'Bruno Marc Men Chukka Boots',
-        owner: 'Fannie',
-        content: 'free shoes repair kit',
-        meta: '广告组级 · 精准否定',
-        bid: '—',
-        defaultBid: null,
-        hitWindow: '14d',
-        hitWindows: ['14d'],
-        metrics: {
-          '14d': { clicks: 27, spend: 23.49, orders: 0, sales: 0, roas: 0, cpc: 0.87, cvr: 0 },
-          '30d': { clicks: 41, spend: 35.67, orders: 0, sales: 0, roas: 0, cpc: 0.87, cvr: 0 },
-          '90d': { clicks: 63, spend: 54.81, orders: 0, sales: 0, roas: 0, cpc: 0.87, cvr: 0 }
-        },
-        lastOrderDate: '无',
-        orderDays30d: 0,
-        targetGroups: [
-          { campaign_id: 'US-topshoesUS-neg-1', campaign_name: 'BM-MOX-SBOX26007M-Broad-KW', ad_group_id: 'US-topshoesUS-neg-1-g0', ad_group_name: 'SBOX26007M-Broad', marketplace: 'US', store: 'topshoesUS', targeting_type: '否定广告组级', state: 'ENABLED' }
-        ],
-        pluralMembers: [
-          { term: 'free shoes repair kit', clicks30d: 41, spend30d: 35.67, orders30d: 0, roas30d: 0, status: '命中否定' }
-        ],
-        crossCampaignCoverage: [],
-        agentReview: {
-          decision: 'pass',
-          decisionLabel: '复核通过',
-          warningTags: [],
-          reason: '搜索意图为免费鞋履修补工具，与正价男靴商品无关；单复数及 30/90 天均无转化。',
-          evidenceIds: ['EV-501']
-        },
-        time: '今天 09:00',
-        changed: false,
-        status: 'pending'
-      },
-      {
-        id: 6,
-        category: '添加商品投放',
-        sourceType: 'manual',
-        scene: '捕捉高转化竞品详情页流量',
-        campaign: 'BM-MOX-SBOX26035M-PAT-Levi',
-        group: 'SBOX26035M-ASIN-Core',
-        store: 'topshoesUS',
-        market: 'US',
-        flag: '🇺🇸',
-        productId: 'PROD-BM-SBOX26035M',
-        productName: 'Bruno Marc Men Oxford Shoes',
-        owner: 'Levi',
-        content: 'ASIN B0D8K41H2M',
-        meta: '商品精准定向',
-        bid: '$0.76',
-        defaultBid: 0.76,
-        hitWindow: '30d',
-        hitWindows: ['30d', '90d'],
-        metrics: {
-          '14d': { clicks: 18, spend: 13.68, orders: 2, sales: 98.00, roas: 7.16, cpc: 0.76, cvr: 11.11 },
-          '30d': { clicks: 42, spend: 31.92, orders: 7, sales: 343.00, roas: 10.75, cpc: 0.76, cvr: 16.67 },
-          '90d': { clicks: 84, spend: 65.52, orders: 12, sales: 588.00, roas: 8.97, cpc: 0.78, cvr: 14.29 }
-        },
-        lastOrderDate: '2026-11-25',
-        orderDays30d: 6,
-        targetGroups: [
-          { campaign_id: 'US-topshoesUS-product-1', campaign_name: 'BM-MOX-SBOX26035M-PAT-Levi', ad_group_id: 'US-topshoesUS-product-1-g0', ad_group_name: 'SBOX26035M-ASIN-Core', marketplace: 'US', store: 'topshoesUS', targeting_type: '手动', state: 'ENABLED' }
-        ],
-        pluralMembers: [],
-        crossCampaignCoverage: [
-          { campaign: 'BM-MOX-SBOX26035M-PAT-Levi', group: 'ASIN-Core', target: '暂未定向该 ASIN', matchType: '—', state: '未覆盖' }
-        ],
-        agentReview: {
-          decision: 'pass',
-          decisionLabel: '复核通过',
-          warningTags: [],
-          reason: '已核验为外部竞品正装牛津鞋 ASIN（非自家商品），款式与价格带具备替代竞争力。',
-          evidenceIds: ['EV-601', 'EV-602']
-        },
-        time: '今天 09:00',
-        changed: false,
-        status: 'pending'
-      },
-      {
-        id: 7,
-        category: '添加否定商品投放',
-        sourceType: 'manual',
-        scene: '排除高花费无转化竞品页流量',
-        campaign: 'BM-MLS-SBSP26004M-Auto-Yuna',
-        group: 'SBSP26004M-Auto',
-        store: 'topshoesUS',
-        market: 'US',
-        flag: '🇺🇸',
-        productId: 'PROD-BM-SBSP26004M',
-        productName: 'Bruno Marc Men Sneakers',
-        owner: 'Yuna',
-        content: 'ASIN B07M9K2PX8',
-        meta: '广告组级 · 否定商品精准',
-        bid: '—',
-        defaultBid: null,
-        hitWindow: '14d',
-        hitWindows: ['14d', '30d'],
-        metrics: {
-          '14d': { clicks: 25, spend: 28.50, orders: 0, sales: 0, roas: 0, cpc: 1.14, cvr: 0 },
-          '30d': { clicks: 54, spend: 61.56, orders: 0, sales: 0, roas: 0, cpc: 1.14, cvr: 0 },
-          '90d': { clicks: 79, spend: 90.06, orders: 0, sales: 0, roas: 0, cpc: 1.14, cvr: 0 }
-        },
-        lastOrderDate: '无',
-        orderDays30d: 0,
-        targetGroups: [
-          { campaign_id: 'US-topshoesUS-neg-2', campaign_name: 'BM-MLS-SBSP26004M-Auto-Yuna', ad_group_id: 'US-topshoesUS-neg-2-g0', ad_group_name: 'SBSP26004M-Auto', marketplace: 'US', store: 'topshoesUS', targeting_type: '否定广告组级', state: 'ENABLED' }
-        ],
-        pluralMembers: [],
-        crossCampaignCoverage: [],
-        agentReview: {
-          decision: 'pass',
-          decisionLabel: '复核通过',
-          warningTags: [],
-          reason: '外部低价竞品 ASIN，14/30/90 天累计 79 次点击无转化，且无其他关联保护。',
-          evidenceIds: ['EV-701']
-        },
-        time: '昨天',
-        changed: false,
-        status: 'pending'
-      }
+    const categories=[
+      '全部','添加关键词','添加否定关键词','添加商品投放','添加否定商品投放',
+      '暂停广告活动','暂停广告组','暂停推广商品','暂停关键词定向','暂停商品分类定向','暂停商品定向','调整预算'
+    ];
+    const items=[
+      {id:1,category:'添加关键词',scene:'发现高潜力关键词，收割增量销售机会',campaign:'DPK-KRB-KKUMRB2506-KW-T1-11-Sylvie.Li',store:'dreampairsEU',market:'UK',flag:'🇬🇧',content:'kids green wellies',meta:'关键词精准匹配投放',bid:'£0.34',group:'KKUMRB2506',targetGroups:[{campaign_id:'UK-dreampairsEU-keyword-0',campaign_name:'SP_Growth_Keyword',ad_group_id:'UK-dreampairsEU-keyword-0-g0',ad_group_name:'KW_Core',marketplace:'UK',store:'dreampairsEU',targeting_type:'手动'}],reason:'该搜索词过去 14 天产生 5 个订单，且 ACOS 低于广告组均值。',time:'昨天',changed:false,status:'pending',metrics:{"14d":{"impressions":"1,420","clicks":32,"spend":"£10.88","orders":5,"roas":"4.60","cpc":"£0.34"},"30d":{"impressions":"2,890","clicks":61,"spend":"£21.35","orders":9,"roas":"4.22","cpc":"£0.35"},"90d":{"impressions":"6,540","clicks":138,"spend":"£46.92","orders":19,"roas":"4.05","cpc":"£0.34"}}},
+      {id:2,category:'添加关键词',scene:'发现高潜力关键词，收割增量销售机会',campaign:'DPK-KRB-KKUMRB2506-KW-T1-11-Sylvie.Li',store:'dreampairsEU',market:'UK',flag:'🇬🇧',content:'wellies size 10',meta:'关键词精准匹配投放',bid:'£0.35',group:'KKUMRB2506',reason:'高相关搜索词连续转化，建议独立投放以获取更多流量。',time:'昨天',changed:false,status:'pending',metrics:{"14d":{"impressions":"980","clicks":21,"spend":"£7.35","orders":3,"roas":"4.08","cpc":"£0.35"},"30d":{"impressions":"2,150","clicks":46,"spend":"£16.10","orders":6,"roas":"3.73","cpc":"£0.35"},"90d":{"impressions":"5,120","clicks":108,"spend":"£37.80","orders":14,"roas":"3.70","cpc":"£0.35"}}},
+      {id:3,category:'添加关键词',scene:'发现高潜力关键词，收割增量销售机会',campaign:'BM-MLS-SBLS26020M-T3-Lynn',store:'topshoesUS',market:'US',flag:'🇺🇸',content:'mens slip on shoes size 13',meta:'关键词精准匹配投放',bid:'$1.29',group:'loafers',reason:'该词转化率高于同类关键词 31%，近 7 天流量持续上升。',time:'昨天',changed:true,status:'pending',metrics:{"14d":{"impressions":"3,260","clicks":68,"spend":"$87.72","orders":8,"roas":"4.56","cpc":"$1.29"},"30d":{"impressions":"6,410","clicks":134,"spend":"$171.52","orders":15,"roas":"4.37","cpc":"$1.28"},"90d":{"impressions":"14,800","clicks":302,"spend":"$383.54","orders":31,"roas":"4.04","cpc":"$1.27"}}},
+      {id:4,category:'添加关键词',scene:'发现高潜力关键词，收割增量销售机会',campaign:'NMUMMT2502-N8-Manual-BD-T2-MEN-OUTDOOR',store:'dreampairsEU',market:'ES',flag:'🇪🇸',content:'norvit 8 hombre',meta:'关键词广泛匹配投放',bid:'€0.08',group:'NMUMMT2502-N8',reason:'相关搜索词存在稳定点击与订单，建议拓展覆盖。',time:'昨天',changed:false,status:'pending',metrics:{"14d":{"impressions":"1,840","clicks":35,"spend":"€2.80","orders":4,"roas":"6.43","cpc":"€0.08"},"30d":{"impressions":"3,910","clicks":74,"spend":"€6.66","orders":8,"roas":"5.41","cpc":"€0.09"},"90d":{"impressions":"9,240","clicks":172,"spend":"€15.48","orders":17,"roas":"4.94","cpc":"€0.09"}}},
+      {id:5,category:'添加商品投放',scene:'捕捉竞品详情页流量，拓展转化入口',campaign:'BM-MOX-SBOX26035M-Color-Levi',store:'topshoesUS',market:'US',flag:'🇺🇸',content:'ASIN B0D8K41H2M',meta:'商品精准定向',bid:'$0.76',group:'SBOX26035M',targetGroups:[{campaign_id:'US-topshoesUS-product-1',campaign_name:'SP_Test_Product',ad_group_id:'US-topshoesUS-product-1-g0',ad_group_name:'ASIN_Core',marketplace:'US',store:'topshoesUS',targeting_type:'手动'}],reason:'该竞品详情页与商品高度相关，过去 30 天有 9 次辅助转化。',time:'今天',changed:false,status:'pending',metrics:{"14d":{"impressions":"2,450","clicks":41,"spend":"$31.16","orders":5,"roas":"4.81","cpc":"$0.76"},"30d":{"impressions":"5,180","clicks":86,"spend":"$65.36","orders":9,"roas":"4.13","cpc":"$0.76"},"90d":{"impressions":"11,640","clicks":192,"spend":"$144.00","orders":18,"roas":"3.75","cpc":"$0.75"}}},
+      {id:6,category:'添加商品投放',scene:'扩展高效类目覆盖，获取新增流量',campaign:'DP-WOMEN-BOOTS-CAT-AUTO',store:'dreampairsEU',market:'UK',flag:'🇬🇧',content:'Women’s Ankle Boots',meta:'类目定向 · 品牌细化',bid:'£0.42',group:'ANKLE-BOOTS',reason:'目标类目 ROAS 达到 4.2，仍有充足展示增长空间。',time:'今天',changed:false,status:'pending',metrics:{"14d":{"impressions":"4,120","clicks":76,"spend":"£31.92","orders":7,"roas":"4.20","cpc":"£0.42"},"30d":{"impressions":"8,760","clicks":158,"spend":"£66.36","orders":14,"roas":"4.01","cpc":"£0.42"},"90d":{"impressions":"19,300","clicks":340,"spend":"£142.80","orders":29,"roas":"3.86","cpc":"£0.42"}}},
+      {id:7,category:'添加否定商品投放',scene:'排除低效商品流量，减少无效花费',campaign:'BM-MLS-SBSP26004M-Auto-Yuna',store:'topshoesUS',market:'US',flag:'🇺🇸',content:'ASIN B07M9K2PX8',meta:'否定商品精准匹配',bid:'—',group:'SBSP26004M',reason:'累计 24 次点击未产生订单，已消耗 $31.40。',time:'今天',changed:false,status:'pending',metrics:{"14d":{"impressions":"1,310","clicks":18,"spend":"$23.58","orders":0,"roas":"0.00","cpc":"$1.31"},"30d":{"impressions":"1,980","clicks":24,"spend":"$31.40","orders":0,"roas":"0.00","cpc":"$1.31"},"90d":{"impressions":"3,420","clicks":41,"spend":"$52.89","orders":1,"roas":"0.95","cpc":"$1.29"}}},
+      {id:8,category:'添加否定关键词',scene:'阻断低相关搜索流量，改善投放效率',campaign:'BM-MOX-SBOX26007M-BRAND-KW',store:'topshoesUS',market:'US',flag:'🇺🇸',content:'free shoes samples',meta:'否定词组匹配',bid:'—',group:'BRAND-KW',reason:'搜索意图与商品购买场景不匹配，连续 18 次点击无转化。',time:'今天',changed:false,status:'pending',metrics:{"14d":{"impressions":"1,120","clicks":18,"spend":"$14.40","orders":0,"roas":"0.00","cpc":"$0.80"},"30d":{"impressions":"2,050","clicks":29,"spend":"$23.20","orders":0,"roas":"0.00","cpc":"$0.80"},"90d":{"impressions":"4,180","clicks":54,"spend":"$42.66","orders":1,"roas":"0.82","cpc":"$0.79"}}},
+      {id:9,category:'暂停广告活动',scene:'及时止损低效活动，释放预算空间',campaign:'ES-NORVIT-OLD-SEASON-SP',store:'dreampairsEU',market:'ES',flag:'🇪🇸',content:'暂停广告活动',meta:'近 14 天 ACOS 86.4%',bid:'日预算 €35',group:'全部广告组',reason:'活动连续两周显著高于目标 ACOS，且转化趋势仍在下降。',time:'今天',changed:true,status:'pending',metrics:{"14d":{"impressions":"6,840","clicks":112,"spend":"€95.20","orders":3,"roas":"1.16","cpc":"€0.85"},"30d":{"impressions":"14,200","clicks":235,"spend":"€197.40","orders":7,"roas":"1.31","cpc":"€0.84"},"90d":{"impressions":"38,600","clicks":618,"spend":"€506.76","orders":22,"roas":"1.61","cpc":"€0.82"}}},
+      {id:10,category:'暂停广告组',scene:'暂停持续低效单元，集中优质流量',campaign:'US-MENS-LOAFERS-MANUAL',store:'topshoesUS',market:'US',flag:'🇺🇸',content:'广告组 BROAD-LOW-CVR',meta:'过去 30 天 0 订单',bid:'已花费 $47.20',group:'BROAD-LOW-CVR',reason:'点击量充足但无转化，建议暂停并复盘搜索词。',time:'昨天',changed:false,status:'pending',metrics:{"14d":{"impressions":"1,650","clicks":26,"spend":"$27.30","orders":0,"roas":"0.00","cpc":"$1.05"},"30d":{"impressions":"2,940","clicks":45,"spend":"$47.20","orders":0,"roas":"0.00","cpc":"$1.05"},"90d":{"impressions":"5,820","clicks":88,"spend":"$91.52","orders":2,"roas":"1.09","cpc":"$1.04"}}},
+      {id:11,category:'暂停推广商品',scene:'下架不可售商品，避免无效曝光',campaign:'UK-KIDS-WELLIES-AUTO',store:'dreampairsEU',market:'UK',flag:'🇬🇧',content:'SKU KRB2506-GRN-10',meta:'可售库存 0',bid:'—',group:'KIDS-WELLIES',reason:'该 SKU 已断货，建议补货前暂停推广。',time:'今天',changed:false,status:'pending',metrics:{"14d":{"impressions":"860","clicks":14,"spend":"£5.60","orders":0,"roas":"0.00","cpc":"£0.40"},"30d":{"impressions":"2,140","clicks":36,"spend":"£14.40","orders":2,"roas":"2.78","cpc":"£0.40"},"90d":{"impressions":"6,450","clicks":112,"spend":"£43.68","orders":8,"roas":"3.66","cpc":"£0.39"}}},
+      {id:12,category:'暂停关键词定向',scene:'清理高消耗词，降低账户 ACOS',campaign:'US-WOMENS-PUMPS-EXACT',store:'topshoesUS',market:'US',flag:'🇺🇸',content:'designer pumps luxury',meta:'关键词精准匹配',bid:'$1.68',group:'PUMPS-EXACT',reason:'近 21 天累计 38 次点击，仅产生 1 个低毛利订单。',time:'今天',changed:false,status:'pending',metrics:{"14d":{"impressions":"1,540","clicks":27,"spend":"$45.36","orders":1,"roas":"1.10","cpc":"$1.68"},"30d":{"impressions":"2,280","clicks":38,"spend":"$63.84","orders":1,"roas":"0.78","cpc":"$1.68"},"90d":{"impressions":"5,410","clicks":89,"spend":"$147.74","orders":4,"roas":"1.35","cpc":"$1.66"}}},
+      {id:13,category:'暂停商品分类定向',scene:'停止低效类目扩展，控制流量质量',campaign:'ES-OUTDOOR-CATEGORY-SP',store:'dreampairsEU',market:'ES',flag:'🇪🇸',content:'Outdoor Shoes',meta:'类目定向 · 价格细化',bid:'€0.31',group:'OUTDOOR-CAT',reason:'细分类目转化率低于账户均值 58%。',time:'昨天',changed:false,status:'pending',metrics:{"14d":{"impressions":"2,790","clicks":42,"spend":"€13.02","orders":1,"roas":"1.54","cpc":"€0.31"},"30d":{"impressions":"5,620","clicks":85,"spend":"€26.35","orders":2,"roas":"1.52","cpc":"€0.31"},"90d":{"impressions":"12,900","clicks":194,"spend":"€58.20","orders":6,"roas":"2.06","cpc":"€0.30"}}},
+      {id:14,category:'暂停商品定向',scene:'暂停无转化竞品定向，及时止损',campaign:'US-MENS-OXFORD-PAT',store:'topshoesUS',market:'US',flag:'🇺🇸',content:'ASIN B09KQ61X4P',meta:'商品精准定向',bid:'$0.92',group:'COMPETITOR-ASIN',reason:'累计花费已超过目标获客成本的 1.7 倍。',time:'昨天',changed:false,status:'pending',metrics:{"14d":{"impressions":"1,480","clicks":29,"spend":"$26.68","orders":0,"roas":"0.00","cpc":"$0.92"},"30d":{"impressions":"3,120","clicks":58,"spend":"$53.36","orders":1,"roas":"0.94","cpc":"$0.92"},"90d":{"impressions":"6,890","clicks":124,"spend":"$112.84","orders":3,"roas":"1.33","cpc":"$0.91"}}},
+      {id:15,category:'调整预算',scene:'补充高效活动预算，承接增量需求',campaign:'US-TOPSHOES-BRAND-SP',store:'topshoesUS',market:'US',flag:'🇺🇸',content:'日预算 $80 → $110',meta:'建议上调 37.5%',bid:'预计新增 12–18 单/周',group:'全部广告组',reason:'活动过去 7 天平均于 16:00 前耗尽预算，ROAS 5.6。',time:'今天',changed:true,status:'pending',metrics:{"14d":{"impressions":"18,400","clicks":310,"spend":"$341.00","orders":42,"roas":"5.60","cpc":"$1.10"},"30d":{"impressions":"39,200","clicks":652,"spend":"$717.20","orders":88,"roas":"5.52","cpc":"$1.10"},"90d":{"impressions":"108,500","clicks":"1,810","spend":"$1,954.80","orders":236,"roas":"5.43","cpc":"$1.08"}}},
+      {id:16,category:'调整预算',scene:'收缩低效活动预算，改善资金效率',campaign:'UK-SEASONAL-CLEARANCE-SP',store:'dreampairsEU',market:'UK',flag:'🇬🇧',content:'日预算 £60 → £40',meta:'建议下调 33.3%',bid:'预计节省 £140/周',group:'全部广告组',reason:'季末搜索需求下降，预算利用率和转化率同步走低。',time:'昨天',changed:false,status:'done',metrics:{"14d":{"impressions":"5,240","clicks":74,"spend":"£42.18","orders":2,"roas":"1.42","cpc":"£0.57"},"30d":{"impressions":"12,600","clicks":182,"spend":"£101.92","orders":6,"roas":"1.77","cpc":"£0.56"},"90d":{"impressions":"36,400","clicks":520,"spend":"£286.00","orders":21,"roas":"2.20","cpc":"£0.55"}}}
     ];
 
-    const $ = s => document.querySelector(s);
-    const $$ = s => [...document.querySelectorAll(s)];
-    const winLabel = w => w === '14d' ? '14天' : w === '30d' ? '30天' : '90天';
-    const money = (v, m) => (m === 'UK' ? '£' : m === 'ES' ? '€' : '$') + Number(v || 0).toFixed(2);
-    const displayType = x => {
-      if (x.category === '添加关键词') return '添加关键词 · ' + (x.meta.includes('词组') ? '词组匹配' : x.meta.includes('广泛') ? '广泛匹配' : '精准匹配');
-      if (x.category === '添加否定关键词') return '添加否定关键词 · ' + (x.meta.includes('词组') ? '词组否定' : '精准否定');
-      if (x.category === '添加商品投放') return '添加商品投放 · ' + (x.meta.includes('类目') ? '类目定向' : '商品精准定向');
-      if (x.category === '添加否定商品投放') return '添加否定商品投放 · 精准否定';
-      return x.category;
-    };
-
-    /* 采纳 / 目标组选择 / 竞价二次确认 / 否定确认 / 拒绝原因 模块 */
-    window.Harvest = (() => {
-      const eligible = x => ['添加关键词', '添加商品投放'].includes(x.category);
-      const isNegative = x => ['添加否定关键词', '添加否定商品投放'].includes(x.category);
-      const kind = x => x.category.includes('关键词') ? 'keyword' : 'product';
-      const label = x => eligible(x) ? (x.targetGroups?.length ? '收割' : '收割-待补充') : '';
-
-      function catalog(row) {
-        const prefix = [row.market, row.store, kind(row)].join('-');
-        const names = [
-          { id: prefix + '-0', name: row.campaign.includes('Auto') ? 'BM-MOX-SBOX26035M-Color-Levi' : row.campaign, type: '手动', state: '有效', portfolio: '增长', budget: '$120 / 日', groups: [
-            { id: prefix + '-0-g0', name: kind(row) === 'keyword' ? 'KW_Core_Exact' : 'ASIN_Core' },
-            { id: prefix + '-0-g1', name: kind(row) === 'keyword' ? 'KW_Expand_Manual' : 'ASIN_Test' }
-          ]},
-          { id: prefix + '-1', name: 'SP_Growth_' + (kind(row) === 'keyword' ? 'Keyword' : 'Product'), type: '手动', state: '有效', portfolio: '增长', budget: '$150 / 日', groups: [
-            { id: prefix + '-1-g0', name: kind(row) === 'keyword' ? 'loafers_exact_core' : 'SBOX26035M-ASIN-Core' },
-            { id: prefix + '-1-g1', name: kind(row) === 'keyword' ? 'KW_Wide_Core' : 'ASIN_Competitor' }
-          ]},
-          { id: prefix + '-2', name: 'SP_Discovery_Auto', type: '自动', state: '有效', portfolio: '测试', budget: '$45 / 日', groups: [
-            { id: prefix + '-2-g0', name: 'Auto-Close' }
-          ]}
-        ];
-        return names.map(c => ({ ...c, market: row.market, store: row.store }));
-      }
-
-      function compatible(rows) {
-        return rows.length > 0 && rows.every(x => eligible(x) && x.market === rows[0].market && x.store === rows[0].store && kind(x) === kind(rows[0]) && x.status === 'pending');
-      }
-
-      function preCheckTargets(rows, targets) {
-        const issues = [];
-        for (const t of targets) {
-          if (t.state === 'PAUSED' || String(t.ad_group_name).includes('Paused')) {
-            issues.push(`目标广告组「${t.ad_group_name}」当前已暂停，请先更换为有效广告组。`);
-          }
-        }
-        for (const r of rows) {
-          for (const t of targets) {
-            if (r.id === 1 && t.ad_group_name === 'loafers_phrase') {
-              issues.push(`同产品在其他组已开启相同词形，请确认目标位置。`);
-            }
-          }
-        }
-        return { ok: issues.length === 0, issues };
-      }
-
-      function openConfirmModal(rows, initialTargets, onConfirm, { allowPickTargets = false } = {}) {
-        if (!compatible(rows)) {
-          showToast('请选择同一站点、店铺和投放类型（关键词或商品）的待处理收割建议', 'warn');
-          return;
-        }
-        if (document.querySelector('.harvest-mask')) return;
-
-        const campaigns = catalog(rows[0]);
-        let step = (initialTargets && initialTargets.length) ? 2 : 1;
-        const chosen = new Set((initialTargets || []).map(t => t.ad_group_id));
-        const closed = new Set();
-        const filters = { query: '', type: '', state: '有效', portfolio: '' };
-        let customTargets = initialTargets ? initialTargets.map(t => ({ ...t })) : [];
-
-        const configs = rows.map(x => ({
-          id: x.id,
-          match: x.meta.includes('类目') ? '类目定向' : x.meta.includes('词组') ? '词组匹配' : x.meta.includes('广泛') ? '广泛匹配' : '精准匹配',
-          defaultBid: Number(x.defaultBid || (String(x.bid).match(/[\d.]+/) || [0.5])[0]),
-          bid: Number(x.defaultBid || (String(x.bid).match(/[\d.]+/) || [0.5])[0]).toFixed(2)
-        }));
-
-        const mask = document.createElement('div');
-        mask.className = 'harvest-mask';
-        const previous = document.activeElement;
-        const close = () => { document.removeEventListener('keydown', keys); mask.remove(); previous?.focus(); };
-        const keys = e => { if (e.key === 'Escape') close(); };
-
-        const currentTargets = () => {
-          if (customTargets.length && chosen.size === 0) return customTargets;
-          const fromTree = campaigns.flatMap(c => c.groups.filter(g => chosen.has(g.id)).map(g => ({
-            campaign_id: c.id, campaign_name: c.name, ad_group_id: g.id, ad_group_name: g.name,
-            marketplace: c.market, store: c.store, targeting_type: c.type, state: 'ENABLED'
-          })));
-          return fromTree.length ? fromTree : customTargets;
-        };
-
-        function panes() {
-          const list = campaigns.filter(c => (!filters.query || (c.name + ' ' + c.groups.map(g => g.name).join(' ')).toLowerCase().includes(filters.query.toLowerCase())) && (!filters.type || c.type === filters.type) && (!filters.state || c.state === filters.state) && (!filters.portfolio || c.portfolio === filters.portfolio));
-          mask.querySelector('#hp-left').innerHTML = list.map(c => {
-            const enabled = c.type === '手动';
-            return '<div class="hp-row"><span class="hp-blue"><button type="button" data-expand="' + c.id + '">' + (closed.has(c.id) ? '›' : '⌄') + '</button> ● SP ' + esc(c.name) + (enabled ? '' : ' <small>自动 · 不可添加</small>') + '</span><span>' + esc(c.store) + '</span><span>' + esc(c.budget) + '</span><input data-campaign="' + c.id + '" type="checkbox" ' + (c.groups.every(g => chosen.has(g.id)) ? 'checked ' : '') + (enabled ? '' : 'disabled') + '></div>' +
-              (closed.has(c.id) ? '' : c.groups.map(g => '<div class="hp-row hp-child"><span class="hp-blue">● ' + esc(g.name) + '</span><span></span><span></span><input type="checkbox" data-group="' + c.id + '" data-gid="' + g.id + '" ' + (chosen.has(g.id) ? 'checked ' : '') + (enabled ? '' : 'disabled') + '></div>').join(''));
-          }).join('') || '<div class="hp-empty">没有符合条件的广告活动</div>';
-          mask.querySelector('#hp-count').textContent = chosen.size;
-          const tgs = currentTargets();
-          mask.querySelector('#hp-right').innerHTML = tgs.map(t => '<div class="hp-row"><span class="hp-blue">' + esc(t.campaign_name) + '<br>　● ' + esc(t.ad_group_name) + '</span><span>' + esc(t.store) + '</span><span>有效</span><button type="button" data-remove="' + t.ad_group_id + '">移除</button></div>').join('') || '<div class="hp-empty">请从左侧选择手动广告组</div>';
-          mask.querySelector('[data-next]').disabled = !chosen.size;
-        }
-
-        function render() {
-          const tgs = currentTargets();
-          const check = preCheckTargets(rows, tgs);
-          mask.innerHTML = `<section class="harvest-modal ${step === 2 && !allowPickTargets ? 'compact' : ''}" role="dialog" aria-modal="true" aria-labelledby="hp-title">
-            <header>
-              <h2 id="hp-title">${step === 1 ? '选择目标广告活动 / 广告组' : '确认添加到投放与竞价二次确认'}</h2>
-              <button type="button" data-close aria-label="关闭">×</button>
-            </header>
-            <div class="harvest-body">
-              <div class="harvest-note">已选 <b>${rows.length}</b> 条建议 · ${esc(rows[0].market)} / ${esc(rows[0].store)}。${step === 1 ? '自动广告不可直接添加关键词或商品投放。' : '请核对下方完整提交内容及出价后确认提交（竞价支持修改并二次确认）。'}</div>
-              ${step === 1 ? `
-                <div class="harvest-title">目标广告活动 / 广告组</div>
-                <div class="harvest-columns">
-                  <section class="harvest-pane">
-                    <div class="harvest-filters">
-                      <input id="hp-query" placeholder="请输入广告活动名">
-                      <select disabled><option>${esc(rows[0].store)}</option></select>
-                      <select data-filter="type"><option value="">投放类型：全部</option><option>手动</option><option>自动</option></select>
-                    </div>
-                    <div class="hp-row hp-head"><span>广告活动 / 广告组</span><span>店铺</span><span>预算</span><span></span></div>
-                    <div id="hp-left" class="hp-tree"></div>
-                  </section>
-                  <section class="harvest-pane">
-                    <div class="hp-summary"><span>已选 <span id="hp-count">0</span> 个广告组</span><button type="button" data-clear>全部移除</button></div>
-                    <div class="hp-row hp-head"><span>广告活动 / 广告组</span><span>店铺</span><span>状态</span><span></span></div>
-                    <div id="hp-right" class="hp-tree"></div>
-                  </section>
-                </div>
-              ` : `
-                <div class="harvest-title" style="display:flex;justify-content:space-between;align-items:center">
-                  <span>目标广告位置（${tgs.length}）</span>
-                  <button type="button" data-change-target>${allowPickTargets ? '返回重选目标组' : '更换目标组'}</button>
-                </div>
-                <div style="background:#f7f9fb;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px">
-                  ${tgs.map(t => `<div>活动：<b>${esc(t.campaign_name)}</b> ／ 广告组：<b>${esc(t.ad_group_name)}</b> ${t.state === 'PAUSED' ? '<span class="pill-tag danger">已暂停</span>' : '<span class="pill-tag success">开启</span>'}</div>`).join('')}
-                </div>
-                <div class="harvest-title">提交内容与竞价二次确认</div>
-                <div class="hp-review hp-head"><span>投放对象</span><span>所属产品 / 建议来源</span><span>匹配 / 定向类型</span><span>提交竞价（支持修改）</span></div>
-                ${rows.map((x, i) => {
-                  const cfg = configs[i];
-                  const val = Number(cfg.bid);
-                  const edited = Number.isFinite(val) && Math.abs(val - cfg.defaultBid) > 0.001;
-                  return `<div class="hp-review">
-                    <span><b>${esc(x.content)}</b></span>
-                    <span class="hp-muted">${esc(x.productName)}<br>来源：${esc(x.campaign)}</span>
-                    <select data-match="${i}">${(kind(x) === 'keyword' ? ['精准匹配', '词组匹配', '广泛匹配'] : [cfg.match]).map(v => `<option ${v === cfg.match ? 'selected' : ''}>${v}</option>`).join('')}</select>
-                    <div>
-                      <input type="number" min="0.01" step="0.01" data-bid="${i}" value="${esc(cfg.bid)}" aria-label="确认竞价 ${esc(x.content)}">
-                      <span class="bid-diff ${edited ? 'changed' : ''}" id="bidDiff-${i}">${edited ? `已调整：${money(cfg.defaultBid, x.market)} → ${money(val, x.market)}` : `默认建议价（${winLabel(x.hitWindow)} CPC）：${money(cfg.defaultBid, x.market)}`}</span>
-                    </div>
-                  </div>`;
-                }).join('')}
-                <div class="check-banner ${check.ok ? 'ok' : 'block'}">
-                  <div>
-                    <strong>${check.ok ? '✓ 执行前二次校验通过' : '⛔ 执行前二次校验拦截'}</strong>
-                    <div>${check.ok ? '目标广告活动/广告组有效；同站点店铺下该产品暂无重复开启投放；词面与目标商品基础属性匹配。' : check.issues.map(esc).join('<br>')}</div>
-                  </div>
-                  ${check.ok ? '' : '<button type="button" data-change-target>更换为有效目标组</button>'}
-                </div>
-                <p class="hp-error" id="hp-error" role="alert"></p>
-              `}
-            </div>
-            <footer>
-              <span class="hp-muted">来源活动保持不变；原型仅模拟确认提交，不连接真实 Amazon Ads</span>
-              <div style="display:flex;gap:8px">
-                <button type="button" data-close>取消</button>
-                ${step === 1 ? '<button type="button" class="hp-primary" data-next disabled>下一步：核对提交内容与竞价</button>' : `<button type="button" class="hp-primary" data-confirm ${check.ok ? '' : 'disabled'}>确认提交到投放</button>`}
-              </div>
-            </footer>
-          </section>`;
-
-          if (step === 1) {
-            mask.querySelector('#hp-query').value = filters.query;
-            mask.querySelector('[data-filter="type"]').value = filters.type;
-            panes();
-          }
-        }
-
-        mask.oninput = e => {
-          if (e.target.id === 'hp-query') { filters.query = e.target.value; panes(); }
-          if (e.target.hasAttribute('data-bid')) {
-            const idx = +e.target.dataset.bid;
-            configs[idx].bid = e.target.value;
-            const cfg = configs[idx], x = rows[idx], val = Number(cfg.bid);
-            const diffEl = mask.querySelector('#bidDiff-' + idx);
-            if (diffEl) {
-              const edited = Number.isFinite(val) && Math.abs(val - cfg.defaultBid) > 0.001;
-              diffEl.className = 'bid-diff ' + (edited ? 'changed' : '');
-              diffEl.textContent = edited ? `已调整：${money(cfg.defaultBid, x.market)} → ${money(val, x.market)}` : `默认建议价（${winLabel(x.hitWindow)} CPC）：${money(cfg.defaultBid, x.market)}`;
-            }
-          }
-        };
-
-        mask.onchange = e => {
-          const t = e.target;
-          if (t.dataset.filter) { filters[t.dataset.filter] = t.value; panes(); }
-          if (t.dataset.match !== undefined) configs[+t.dataset.match].match = t.value;
-          if (t.hasAttribute('data-gid') || t.dataset.campaign) {
-            const cid = t.dataset.campaign || t.dataset.group;
-            const c = campaigns.find(c => c.id === cid);
-            if (c?.type !== '手动') return;
-            const ids = t.hasAttribute('data-gid') ? [t.dataset.gid] : c.groups.map(g => g.id);
-            ids.forEach(id => { if (t.checked) chosen.add(id); else chosen.delete(id); });
-            customTargets = [];
-            panes();
-          }
-        };
-
-        mask.onclick = e => {
-          const b = e.target.closest('button');
-          if (e.target === mask || b?.hasAttribute('data-close')) return close();
-          if (!b) return;
-          if (b.dataset.expand) { closed.has(b.dataset.expand) ? closed.delete(b.dataset.expand) : closed.add(b.dataset.expand); panes(); }
-          if (b.dataset.remove) { chosen.delete(b.dataset.remove); customTargets = customTargets.filter(t => t.ad_group_id !== b.dataset.remove); panes(); }
-          if (b.hasAttribute('data-clear')) { chosen.clear(); customTargets = []; panes(); }
-          if (b.hasAttribute('data-next') && chosen.size) { step = 2; render(); }
-          if (b.hasAttribute('data-change-target')) { step = 1; render(); }
-          if (b.hasAttribute('data-confirm')) {
-            const tgs = currentTargets();
-            const check = preCheckTargets(rows, tgs);
-            if (!check.ok || !tgs.length || configs.some(c => !Number.isFinite(+c.bid) || +c.bid <= 0)) {
-              mask.querySelector('#hp-error').textContent = '请确保目标位置有效且出价大于 0。';
-              return;
-            }
-            onConfirm({
-              targets: tgs,
-              configs: configs.map(c => ({ ...c, bid: +Number(c.bid).toFixed(2) })),
-              confirmedAt: new Date().toISOString()
-            });
-            close();
-          }
-        };
-
-        document.body.appendChild(mask);
-        document.addEventListener('keydown', keys);
-        render();
-      }
-
-      function openNegativeModal(rows, onConfirm) {
-        if (document.querySelector('.harvest-mask')) return;
-        const mask = document.createElement('div');
-        mask.className = 'harvest-mask';
-        const close = () => { document.removeEventListener('keydown', keys); mask.remove(); };
-        const keys = e => { if (e.key === 'Escape') close(); };
-        const warnings = rows.flatMap(r => r.agentReview?.warningTags || []);
-        mask.innerHTML = `<section class="harvest-modal compact" role="dialog" aria-modal="true">
-          <header><h2>确认添加否定投放</h2><button type="button" data-close aria-label="关闭">×</button></header>
-          <div class="harvest-body">
-            <div class="harvest-note">已检查同层级开启状态精准与词组否定，并合并校验单复数表现，未发现直接冲突。</div>
-            ${rows.map(x => `<div style="border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px;font-size:13px">
-              <div><b>${esc(x.content)}</b> · <span class="pill-tag info">${esc(displayType(x))}</span></div>
-              <div style="margin-top:4px;color:var(--muted)">执行位置：${esc(x.campaign)} / ${esc(x.group)}</div>
-              <div style="margin-top:4px;color:#4a586b">复核依据：${esc(x.agentReview?.reason || '')}</div>
-            </div>`).join('')}
-            ${warnings.length ? `<div class="check-banner" style="background:var(--orange-bg);border:1px solid #f7d99c;color:#92400e"><div><strong>⚠ 注意风险提示</strong><div>${warnings.map(esc).join(' · ')}，请确认后再提交否定。</div></div></div>` : `<div class="check-banner ok"><div><strong>✓ 执行前二次校验通过</strong><div>目标广告活动/广告组有效，当前未重复添加该否定。</div></div></div>`}
-          </div>
-          <footer><span class="hp-muted">仅模拟提交确认，不修改真实 Amazon Ads</span><div style="display:flex;gap:8px"><button type="button" data-close>取消</button><button type="button" class="hp-primary" data-neg-confirm>确认添加否定</button></div></footer>
-        </section>`;
-        mask.onclick = e => {
-          const b = e.target.closest('button');
-          if (e.target === mask || b?.hasAttribute('data-close')) return close();
-          if (b?.hasAttribute('data-neg-confirm')) { onConfirm(); close(); }
-        };
-        document.body.appendChild(mask);
-        document.addEventListener('keydown', keys);
-      }
-
-      function openRejectModal(rows, onConfirm) {
-        if (document.querySelector('.harvest-mask')) return;
-        const quickReasons = ['已有投放覆盖', '自有品牌词', '不投自家商品', '商品不匹配', '核心词保护', '样本偏少', '其他'];
-        let chosenReason = '';
-        const mask = document.createElement('div');
-        mask.className = 'harvest-mask';
-        const close = () => { document.removeEventListener('keydown', keys); mask.remove(); };
-        const keys = e => { if (e.key === 'Escape') close(); };
-        mask.innerHTML = `<section class="harvest-modal compact" role="dialog" aria-modal="true">
-          <header><h2>拒绝建议原因（${rows.length} 条）</h2><button type="button" data-close aria-label="关闭">×</button></header>
-          <div class="harvest-body">
-            <p style="margin:0 0 10px;color:var(--muted);font-size:13px">对象：${rows.map(r => esc(r.content)).join('、')}。拒绝原因仅作为历史反馈证据，不会自动升级为全公司规则。</p>
-            <div class="reason-chips">${quickReasons.map(r => `<button type="button" class="reason-chip" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div>
-            <textarea id="rejectText" rows="3" style="width:100%" placeholder="可补充具体拒绝说明（例如：该色暂不推 / 他组已独立投放）"></textarea>
-            <p class="hp-error" id="rejectError"></p>
-          </div>
-          <footer><span class="hp-muted">拒绝后本轮不再重复推送</span><div style="display:flex;gap:8px"><button type="button" data-close>取消</button><button type="button" class="hp-primary" data-reject-confirm>确认拒绝</button></div></footer>
-        </section>`;
-        mask.onclick = e => {
-          const b = e.target.closest('button');
-          if (e.target === mask || b?.hasAttribute('data-close')) return close();
-          if (!b) return;
-          if (b.dataset.r) {
-            chosenReason = chosenReason === b.dataset.r ? '' : b.dataset.r;
-            mask.querySelectorAll('.reason-chip').forEach(c => c.classList.toggle('active', c.dataset.r === chosenReason));
-            mask.querySelector('#rejectError').textContent = '';
-          }
-          if (b.hasAttribute('data-reject-confirm')) {
-            const text = mask.querySelector('#rejectText').value.trim();
-            if (!chosenReason && !text) {
-              mask.querySelector('#rejectError').textContent = '请选择至少一个拒绝原因或填写补充说明。';
-              return;
-            }
-            onConfirm([chosenReason, text].filter(Boolean).join('：'));
-            close();
-          }
-        };
-        document.body.appendChild(mask);
-        document.addEventListener('keydown', keys);
-      }
-
-      function adopt(row, onConfirm) {
-        if (eligible(row)) {
-          openConfirmModal([row], row.targetGroups || [], onConfirm, { allowPickTargets: !(row.targetGroups && row.targetGroups.length) });
-          return;
-        }
-        if (isNegative(row)) {
-          openNegativeModal([row], onConfirm);
-          return;
-        }
-        onConfirm({});
-      }
-
-      return { eligible, isNegative, label, open: openConfirmModal, adopt, openNegativeModal, openRejectModal, compatible };
-    })();
-
-    let activeCategory = '全部', optStatusFilter = 'pending', currentView = 'card', selected = new Set();
-    const activeWindowByCard = new Map();
-
-    function visibleItems() {
-      const q = ($('#optSearch')?.value || '').trim().toLowerCase();
-      return items.filter(x => {
-        const statusOk = optStatusFilter === 'pending' ? x.status === 'pending' : x.status !== 'pending';
-        const catOk = activeCategory === '全部' || x.category === activeCategory;
-        const qOk = !q || [x.campaign, x.group, x.content, x.productName, x.agentReview?.reason || ''].some(v => v.toLowerCase().includes(q));
-        return statusOk && catOk && qOk;
-      });
+    let activeCategory='全部', currentView='card', selected=new Set();
+    const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+    const escapeHtml=s=>String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+    const displayType=x=>{const action=x.category.includes('否定关键词')?'添加到关键词':x.category.includes('关键词')?'添加到关键词':x.category.includes('否定商品')?'添加到商品投放':x.category.includes('商品')?'添加到商品投放':x.category;const mt=x.category.includes('否定')?(x.meta.includes('词组')?'词组否定':'精准否定'):(x.meta.includes('精准')?'精准匹配':x.meta.includes('词组')?'词组匹配':x.meta.includes('广泛')?'广泛匹配':x.meta.replace(/投放|定向/g,'').trim());return action+' · '+mt};
+    const cardWin={}, mFallback={impressions:'1,174',clicks:24,spend:'$15.60',orders:3,roas:'3.85',cpc:'$0.65'};
+    function metricsHtml(x){const w=cardWin[x.id]||'14d',m=x.metrics?.[w]||x.metrics?.['14d']||mFallback;return `<div class="metrics-box"><div class="metrics-head"><span>指标表现（只读）</span><div class="metrics-tabs">${['14d','30d','90d'].map(k=>`<button type="button" class="metrics-tab ${w===k?'active':''}" data-mwin="${x.id}" data-win="${k}">${k.replace('d','天')}</button>`).join('')}</div></div><div class="metrics-grid"><span class="metric-cell">曝光<b>${escapeHtml(m.impressions)}</b></span><span class="metric-cell">点击<b>${escapeHtml(m.clicks)}</b></span><span class="metric-cell">花费<b>${escapeHtml(m.spend)}</b></span><span class="metric-cell">订单<b>${escapeHtml(m.orders)}</b></span><span class="metric-cell">ROAS<b>${escapeHtml(m.roas)}</b></span><span class="metric-cell">CPC<b>${escapeHtml(m.cpc)}</b></span></div></div>`}
+    function visibleItems(){
+      const q='', store='all', status='pending';
+      return items.filter(x=>(activeCategory==='全部'||x.category===activeCategory)&&(store==='all'||x.market===store)&&(status==='all'||x.status===status)&&(!q||[x.campaign,x.store,x.content,x.scene,x.group].some(v=>v.toLowerCase().includes(q))));
     }
-
-    function categoryCount(cat) {
-      return items.filter(x => (cat === '全部' || x.category === cat) && (optStatusFilter === 'pending' ? x.status === 'pending' : x.status !== 'pending')).length;
+    function categoryCount(cat){return items.filter(x=>(cat==='全部'||x.category===cat)&&x.status==='pending').length}
+    function renderTabs(){
+      $('#categoryTabs').innerHTML=categories.map(c=>`<button class="category-tab ${c===activeCategory?'active':''}" data-category="${c}">${c}<span class="n">${categoryCount(c)}</span></button>`).join('');
+      $$('.category-tab').forEach(b=>b.onclick=()=>{activeCategory=b.dataset.category;selected.clear();renderAll()});
     }
-
-    function renderTabs() {
-      $('#categoryTabs').innerHTML = categories.map(c => `<button class="category-tab ${c === activeCategory ? 'active' : ''}" data-category="${c}">${c}<span class="n">${categoryCount(c)}</span></button>`).join('');
-      $$('.category-tab').forEach(b => b.onclick = () => { activeCategory = b.dataset.category; selected.clear(); renderAll(); });
+    function cardTemplate(x){return `<article class="recommend-card" data-id="${x.id}">
+      <input class="rec-check" type="checkbox" aria-label="选择建议" data-select="${x.id}" ${selected.has(x.id)?'checked':''}>
+      <div class="rec-main"><div class="rec-eyebrow"><span class="suggestion">建议</span>${x.changed?'<span class="changed">今日有变更</span>':''}<span class="time">${x.time}</span></div>
+      <h3 class="rec-title">${escapeHtml(x.scene)}</h3><div class="content-box">
+      ${Harvest.eligible(x)?(x.targetGroups?.length?x.targetGroups.map(t=>`<div class="campaign-line"><span class="sp-tag">SP</span><span class="ellipsis">${escapeHtml(t.campaign_name)}</span></div>`).join(""):""):`<div class="campaign-line"><span class="sp-tag">SP</span><span class="ellipsis">${escapeHtml(x.campaign)}</span></div>`}
+      <div class="detail-line">${x.content.startsWith('ASIN ')?'商品':x.category.includes('关键词')?'关键词':x.category.includes('商品')?'优化对象':'建议动作'}：<b>${x.content.startsWith('ASIN ')?`<span class="asin-inline"><img src="https://images-na.ssl-images-amazon.com/images/P/${x.content.slice(5)}.01._SL75_.jpg" onerror="this.style.display='none'" alt="">${escapeHtml(x.content)}</span>`:x.category.includes('关键词')?`<a href="https://www.amazon.com/s?k=${encodeURIComponent(x.content)}" target="_blank" rel="noopener">${escapeHtml(x.content)}</a>`:escapeHtml(x.content)}</b></div>
+      <div class="detail-line">建议类型：<b>${escapeHtml(displayType(x))}</b></div>
+      ${x.category.includes('否定')?'':`<div class="detail-line">出价：<b>${escapeHtml(x.bid)}</b></div>`}
+      ${Harvest.eligible(x)?(x.targetGroups?.length?x.targetGroups.map(t=>`<div class="detail-line">广告组：<b>${escapeHtml(t.ad_group_name)}</b></div>`).join(""):""):`<div class="detail-line">广告组：<b>${escapeHtml(x.group)}</b></div>`}${metricsHtml(x)}<div class="reason-preview" title="${escapeHtml(x.reason)}">建议原因：${escapeHtml(x.reason)}</div></div></div>
+      <footer class="rec-foot"><span class="flag">${x.flag}</span><span class="store-name">${escapeHtml(x.store)}_${escapeHtml(x.store)}</span><div class="rec-actions"><button class="detail-btn" data-detail="${x.id}">查看详情</button>${x.status==='pending'?`<button class="action-btn" data-action="reject" data-id="${x.id}">拒绝</button><button class="action-btn adopt" data-action="adopt" data-id="${x.id}">采纳</button>`:'<span class="status done">已处理</span>'}</div></footer></article>`}
+    function tableTemplate(data){return `<table><thead><tr><th style="width:42px"><input id="selectAll" type="checkbox" aria-label="全选"></th><th>广告活动</th><th>店铺</th><th>建议场景</th><th>建议动作</th><th>动作内容</th><th>指标表现(14天)</th><th>建议原因</th><th>建议时间</th><th>状态</th><th>操作</th></tr></thead><tbody>${data.map(x=>`<tr><td><input type="checkbox" data-select="${x.id}" ${selected.has(x.id)?'checked':''}></td><td><div class="table-campaign"><span class="sp-tag">SP</span><span class="ellipsis">${escapeHtml(x.campaign)}</span></div></td><td><span>${x.flag} ${escapeHtml(x.store)}</span></td><td><span class="ellipsis" title="${escapeHtml(x.scene)}">${escapeHtml(x.scene)}</span></td><td>${escapeHtml(x.category)}</td><td class="table-content"><b>${escapeHtml(x.content)}</b><br>${escapeHtml(x.meta)}${x.category.includes('否定')?'':`<br>${escapeHtml(x.bid)}`}</td><td>${(()=>{const m=x.metrics?.['14d']||mFallback;return `点击 ${escapeHtml(m.clicks)} · 花费 ${escapeHtml(m.spend)}<br>订单 ${escapeHtml(m.orders)} · ROAS ${escapeHtml(m.roas)}`})()}</td><td><span class="ellipsis" title="${escapeHtml(x.reason)}">${escapeHtml(x.reason)}</span></td><td>2026-09-11<br>09:15:19</td><td><span class="status ${x.status==='done'?'done':''}">${x.status==='done'?'已处理':'待处理'}</span></td><td>${x.status==='pending'?`<div class="row-actions"><button class="icon-action reject" title="拒绝" data-action="reject" data-id="${x.id}">×</button><button class="icon-action" title="采纳" data-action="adopt" data-id="${x.id}">✓</button><button class="icon-action" title="详情" data-detail="${x.id}">⋯</button></div>`:'—'}</td></tr>`).join('')}</tbody></table>`}
+    function showCampaignDetail(id){const x=items.find(i=>i.id===id);if(!x)return;detailItem=x;$('#modalMask').classList.add('campaign-page','show');$('#modalContent').innerHTML='<div class="campaign-tabs"><span>广告组</span><span>预算</span><span>自动化</span><span>推广商品</span><span>投放</span><span>否定投放</span><span class="active">搜索词</span><span>竞价调整</span><span>操作日志</span></div><div style="padding:22px 28px"><div class="ai-detail-panel"><div class="ai-detail-head"><strong>AI通知 <span class="badge red">1</span></strong><button class="ghost" id="aiToggle">收起⌃</button></div><div id="aiMessage" class="ai-detail-body"><strong>发现优化机会，建议处理该广告活动</strong><p style="margin:8px 0;color:#647185">优化对象：'+escapeHtml(x.content)+' · 建议动作：'+escapeHtml(x.category)+'</p><p style="margin:0;color:#8b97a7">建议原因：'+escapeHtml(x.reason)+'</p></div></div><div style="border:1px solid var(--line);border-radius:10px;overflow:auto"><table style="min-width:900px"><thead><tr><th>用户搜索词</th><th>投放</th><th>广告组</th><th>ABA排名</th><th>曝光量</th><th>点击量</th><th>点击率</th></tr></thead><tbody><tr><td style="color:var(--blue)">'+escapeHtml(x.content)+'</td><td>紧密匹配</td><td>'+escapeHtml(x.group)+'</td><td style="color:var(--blue)">3,598</td><td>1,174</td><td>24</td><td>2.04%</td></tr><tr><td style="color:var(--blue)">work boots for men</td><td>紧密匹配</td><td>'+escapeHtml(x.group)+'</td><td style="color:var(--blue)">14,921</td><td>542</td><td>11</td><td>2.03%</td></tr></tbody></table></div></div>';$('#modalContent').insertAdjacentHTML('afterbegin','<div style="padding:18px 28px;border-bottom:1px solid var(--line);background:#fff"><strong style="font-size:18px;color:var(--ink)">SP · '+escapeHtml(x.campaign)+'</strong><span style="margin-left:24px;color:#7c899a">状态：<b style="color:var(--green)">投放中</b>　预算：$80/日　投放方式：自动　广告组合：'+escapeHtml(x.group)+'</span></div>');$('#aiToggle').onclick=()=>{$('#aiMessage').classList.toggle('hidden');$('#aiToggle').textContent=$('#aiMessage').classList.contains('hidden')?'展开⌄':'收起⌃'}}
+    function bindDynamic(){
+      $$('[data-select]').forEach(cb=>cb.onchange=()=>{const id=+cb.dataset.select;cb.checked?selected.add(id):selected.delete(id);updateSelection()});
+      $$('[data-action]').forEach(b=>b.onclick=()=>handleAction(+b.dataset.id,b.dataset.action));
+      $$('[data-mwin]').forEach(b=>b.onclick=()=>{cardWin[+b.dataset.mwin]=b.dataset.win;renderResults()});
+      $$('[data-detail]').forEach(b=>b.onclick=()=>{const x=items.find(i=>i.id===+b.dataset.detail);if(x)location.href='广告活动详情-AI通知.html?context='+encodeURIComponent(JSON.stringify({current:x,recommendations:items}))});
+      $$('[data-campaign-detail]').forEach(b=>b.onclick=()=>showCampaignDetail(+b.dataset.campaignDetail));
+      const all=$('#selectAll');if(all){const data=visibleItems().filter(x=>x.status==='pending');all.checked=data.length>0&&data.every(x=>selected.has(x.id));all.onchange=()=>{data.forEach(x=>all.checked?selected.add(x.id):selected.delete(x.id));renderResults()}}
     }
-
-    function cardTemplate(x) {
-      const w = activeWindowByCard.get(x.id) || x.hitWindow || '14d';
-      const m = x.metrics[w] || x.metrics['14d'];
-      const isHarvest = Harvest.eligible(x);
-      const hasTargets = x.targetGroups && x.targetGroups.length > 0;
-      const harvestBadge = isHarvest ? `<span class="pill-tag ${hasTargets ? 'info' : 'warn'}">${Harvest.label(x)}</span>` : '';
-      const warningTags = (x.agentReview?.warningTags || []).map(t => `<span class="pill-tag warn">⚠ ${esc(t)}</span>`).join('');
-      const reviewWarn = x.agentReview?.decision === 'pass_with_warning';
-      const statusBadge = x.status === 'approved' ? '<span class="status done">已采纳</span>' : x.status === 'rejected' ? '<span class="status rejected">已拒绝</span>' : '';
-
-      return `<article class="recommend-card" data-id="${x.id}">
-        ${x.status === 'pending' ? `<input class="rec-check" type="checkbox" aria-label="选择建议" data-select="${x.id}" ${selected.has(x.id) ? 'checked' : ''}>` : ''}
-        <div class="rec-main">
-          <div class="rec-eyebrow">
-            <span class="pill-tag info">${esc(x.category)}</span>
-            ${harvestBadge}
-            <span class="pill-tag ${reviewWarn ? 'warn' : 'success'}">${esc(x.agentReview?.decisionLabel || '复核通过')}</span>
-            ${x.changed ? '<span class="pill-tag neutral">今日有更新</span>' : ''}
-            <span class="time">${esc(x.time)}</span>
-          </div>
-          <h3 class="rec-title">${esc(x.scene)}</h3>
-          <div class="content-box">
-            <div class="detail-line">
-              <span>对象：</span>
-              <b>${x.content.startsWith('ASIN ') ? `<span class="asin-inline"><img src="https://images-na.ssl-images-amazon.com/images/P/${x.content.slice(5)}.01._SL75_.jpg" onerror="this.style.display='none'" alt="">${esc(x.content)}</span>` : x.category.includes('关键词') ? `<a href="https://www.amazon.com/s?k=${encodeURIComponent(x.content)}" target="_blank" rel="noopener">${esc(x.content)}</a>` : esc(x.content)}</b>
-              <span class="pill-tag neutral">${esc(displayType(x))}</span>
-              ${isHarvest ? `<span class="ads-num">默认竞价 <b>${esc(x.bid)}</b></span>` : ''}
-            </div>
-            <div class="detail-line"><span>产品：</span><b>${esc(x.productName)}</b> <span style="color:var(--muted)">（负责人：${esc(x.owner)}）</span></div>
-            <div class="detail-line"><span>来源：</span><span>${esc(x.campaign)} / ${esc(x.group)}</span></div>
-            <div class="detail-line">
-              <span>建议投放：</span>
-              ${isHarvest ? (hasTargets ? x.targetGroups.map(t => `<b>${esc(t.campaign_name)} / ${esc(t.ad_group_name)}</b> ${t.state === 'PAUSED' ? '<span class="pill-tag danger">目标组已暂停</span>' : ''}`).join('；') : '<span class="pill-tag warn">待补充（采纳时选择目标广告组）</span>') : `<b>${esc(x.campaign)} / ${esc(x.group)}</b>`}
-            </div>
-
-            <div class="metrics-panel" data-metrics-card="${x.id}">
-              <div class="metrics-head">
-                <span style="font-size:12px;font-weight:700;color:var(--ink)">指标表现（只读）</span>
-                <div class="win-tabs">
-                  ${['14d', '30d', '90d'].map(k => `<button type="button" class="win-tab ${k === w ? 'active' : ''}" data-win-card="${x.id}" data-win="${k}">${winLabel(k)}${x.hitWindows.includes(k) ? '<span class="win-hit-dot" title="命中窗口"></span>' : ''}</button>`).join('')}
-                </div>
-              </div>
-              <div class="metrics-grid ads-num">
-                <div class="metric-cell"><span>点击</span><strong>${m.clicks}</strong></div>
-                <div class="metric-cell"><span>花费</span><strong>${money(m.spend, x.market)}</strong></div>
-                <div class="metric-cell"><span>订单</span><strong>${m.orders}</strong></div>
-                <div class="metric-cell"><span>ROAS</span><strong>${m.roas ? m.roas.toFixed(2) : '—'}</strong></div>
-                <div class="metric-cell"><span>CPC</span><strong>${money(m.cpc, x.market)}</strong></div>
-              </div>
-              <div class="metrics-foot">
-                <span>最近出单：<b>${esc(x.lastOrderDate)}</b></span>
-                <span>近30天出单天数：<b>${x.orderDays30d} 天</b></span>
-              </div>
-            </div>
-
-            <div class="review-box ${reviewWarn ? 'warn' : ''}">
-              <div class="review-head">
-                <strong style="color:var(--ink)">Agent 复核结论</strong>
-                ${warningTags}
-              </div>
-              <p class="review-text">${esc(x.agentReview?.reason || '')}</p>
-              ${x.rejectReason ? `<p class="review-text" style="color:var(--red);margin-top:4px">拒绝原因：${esc(x.rejectReason)}</p>` : ''}
-            </div>
-          </div>
-        </div>
-        <footer class="rec-foot">
-          <span class="flag">${x.flag}</span>
-          <span class="store-name">${esc(x.market)} / ${esc(x.store)}</span>
-          <div class="rec-actions">
-            <button class="detail-btn" data-detail="${x.id}">证据详情</button>
-            ${x.status === 'pending' ? `<button class="action-btn" data-action="reject" data-id="${x.id}">拒绝</button><button class="action-btn adopt" data-action="adopt" data-id="${x.id}">采纳</button>` : statusBadge}
-          </div>
-        </footer>
-      </article>`;
+    function renderResults(){
+      const data=visibleItems();
+      $('#emptyState').classList.toggle('hidden',data.length>0);
+      $('#cardView').classList.toggle('hidden',currentView!=='card'||!data.length);
+      $('#tableView').classList.toggle('hidden',currentView!=='table'||!data.length);
+      if(data.length){if(currentView==='card')$('#cardView').innerHTML=data.map(cardTemplate).join('');else $('#tableView').innerHTML=tableTemplate(data)}
+      bindDynamic();updateSelection();
     }
+    function renderAll(){renderTabs();renderResults();const pending=items.filter(x=>x.status==='pending').length;$('#pendingTotal').textContent=`${pending} 待处理`;$('#overviewOptCount').textContent=pending}
+    function updateSelection(){const n=selected.size;$('#selectedCount').textContent=n?`(${n})`:''}
+    function handleAction(id,action){const x=items.find(i=>i.id===id);if(!x||x.status!=='pending')return;if(action==='adopt'&&Harvest.eligible(x)){Harvest.adopt(x,result=>{const cfg=result.configs.find(c=>c.id===x.id);if(cfg&&Number.isFinite(cfg.bid))x.bid=Harvest.fmtBid(x,cfg.bid);x.targetGroups=result.targets;x.harvestResult=result;x.status='approved';selected.delete(id);renderAll();showToast(`已采纳（模拟），出价 ${x.bid}，未提交真实广告`,'success')});return}x.status=action==='adopt'?'approved':'rejected';selected.delete(id);showToast(action==='adopt'?'建议已采纳（模拟），未提交真实广告':'已拒绝该条建议','success');renderAll()}
+    let detailItem=null;function showDetail(id){const x=items.find(i=>i.id===id);if(!x)return;detailItem=x;$('#modalContent').innerHTML=`<dl><dt>建议场景</dt><dd>${escapeHtml(x.scene)}</dd><dt>广告活动</dt><dd>${escapeHtml(x.campaign)}</dd><dt>建议动作</dt><dd>${escapeHtml(x.category)}</dd><dt>动作内容</dt><dd>${escapeHtml(x.content)} · ${escapeHtml(x.meta)}</dd><dt>建议原因</dt><dd>${escapeHtml(x.reason)}</dd><dt>店铺</dt><dd>${x.flag} ${escapeHtml(x.store)}</dd></dl>`;$('#modalMask').classList.add('show')}
+    let toastTimer;function showToast(msg,type='info'){const t=$('#toast');t.textContent=msg;t.className=`toast ${type} show`;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400)};window.showToast=showToast;
 
-    function tableTemplate(data) {
-      return `<table>
-        <thead><tr>
-          <th style="width:42px"><input id="selectAll" type="checkbox" aria-label="全选"></th>
-          <th>建议动作 / 对象</th>
-          <th>产品 / 建议投放位置</th>
-          <th>核心表现（命中窗口）</th>
-          <th>Agent 复核结论与风险</th>
-          <th>状态</th>
-          <th>操作</th>
-        </tr></thead>
-        <tbody>
-          ${data.map(x => {
-            const hm = x.metrics[x.hitWindow] || x.metrics['14d'];
-            const hasTargets = x.targetGroups && x.targetGroups.length > 0;
-            const targetText = Harvest.eligible(x) ? (hasTargets ? x.targetGroups.map(t => `${t.campaign_name} / ${t.ad_group_name}`).join('；') : '待补充（采纳时选组）') : `${x.campaign} / ${x.group}`;
-            return `<tr>
-              <td>${x.status === 'pending' ? `<input type="checkbox" data-select="${x.id}" ${selected.has(x.id) ? 'checked' : ''}>` : ''}</td>
-              <td class="table-content">
-                <b>${esc(x.content)}</b><br>
-                <span class="pill-tag info">${esc(displayType(x))}</span>
-                ${Harvest.eligible(x) ? `<div style="margin-top:4px">默认竞价 <b>${esc(x.bid)}</b></div>` : ''}
-              </td>
-              <td>
-                <b>${esc(x.productName)}</b><br>
-                <span style="color:var(--muted)">目标：${esc(targetText)}</span>
-              </td>
-              <td class="ads-num">
-                <span class="pill-tag neutral">命中 ${winLabel(x.hitWindow)}</span><br>
-                点击 <b>${hm.clicks}</b> · 花费 <b>${money(hm.spend, x.market)}</b><br>
-                订单 <b>${hm.orders}</b> · ROAS <b>${hm.roas ? hm.roas.toFixed(2) : '—'}</b><br>
-                <span style="color:var(--muted)">最近出单：${esc(x.lastOrderDate)}</span>
-              </td>
-              <td>
-                <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px">
-                  <span class="pill-tag ${x.agentReview?.decision === 'pass_with_warning' ? 'warn' : 'success'}">${esc(x.agentReview?.decisionLabel)}</span>
-                  ${(x.agentReview?.warningTags || []).map(t => `<span class="pill-tag warn">⚠ ${esc(t)}</span>`).join('')}
-                </div>
-                <div>${esc(x.agentReview?.reason || '')}</div>
-              </td>
-              <td><span class="status ${x.status === 'approved' ? 'done' : x.status === 'rejected' ? 'rejected' : ''}">${x.status === 'approved' ? '已采纳' : x.status === 'rejected' ? '已拒绝' : '待处理'}</span></td>
-              <td>
-                <div class="row-actions">
-                  <button class="icon-action" title="证据详情" data-detail="${x.id}">⋯</button>
-                  ${x.status === 'pending' ? `<button class="icon-action" title="采纳" data-action="adopt" data-id="${x.id}">✓</button><button class="icon-action reject" title="拒绝" data-action="reject" data-id="${x.id}">×</button>` : ''}
-                </div>
-              </td>
-            </tr>`;
-          }).join('')}
-        </tbody>
-      </table>`;
-    }
-
-    let detailItem = null;
-    function showDetailDrawer(id) {
-      const x = items.find(i => i.id === id);
-      if (!x) return;
-      detailItem = x;
-      const winRows = ['14d', '30d', '90d'].map(k => {
-        const m = x.metrics[k];
-        const hit = x.hitWindows.includes(k);
-        return `<tr class="${hit ? 'is-hit' : ''}">
-          <td>${winLabel(k)} ${hit ? '<span class="pill-tag success">命中</span>' : ''}</td>
-          <td class="ads-num">${m.clicks}</td>
-          <td class="ads-num">${money(m.spend, x.market)}</td>
-          <td class="ads-num">${m.orders}</td>
-          <td class="ads-num">${money(m.sales, x.market)}</td>
-          <td class="ads-num">${m.roas ? m.roas.toFixed(2) : '—'}</td>
-          <td class="ads-num">${money(m.cpc, x.market)}</td>
-          <td class="ads-num">${m.cvr ? m.cvr.toFixed(2) + '%' : '0%'}</td>
-        </tr>`;
-      }).join('');
-
-      $('#modalContent').innerHTML = `
-        <div class="drawer-section">
-          <h4><span>基本信息与建议目标</span><span class="pill-tag info">${esc(displayType(x))}</span></h4>
-          <dl class="kv-grid">
-            <dt>优化对象</dt><dd><b>${esc(x.content)}</b></dd>
-            <dt>关联产品</dt><dd>${esc(x.productName)}（负责人：${esc(x.owner)}）</dd>
-            <dt>来源位置</dt><dd>${esc(x.campaign)} / ${esc(x.group)}</dd>
-            <dt>建议位置</dt><dd>${Harvest.eligible(x) ? (x.targetGroups?.length ? x.targetGroups.map(t => `${esc(t.campaign_name)} / ${esc(t.ad_group_name)}`).join('；') : '<span class="pill-tag warn">收割-待补充（采纳时选组）</span>') : `${esc(x.campaign)} / ${esc(x.group)}`}</dd>
-            ${Harvest.eligible(x) ? `<dt>默认竞价</dt><dd>${esc(x.bid)}（取最短命中窗口 CPC，采纳弹窗支持修改与二次确认）</dd>` : ''}
-          </dl>
-        </div>
-
-        <div class="drawer-section">
-          <h4><span>14 / 30 / 90 天全量表现对比</span><span style="font-size:12px;color:var(--muted)">最近出单：${esc(x.lastOrderDate)} · 近30天出单 ${x.orderDays30d} 天</span></h4>
-          <div style="overflow:auto">
-            <table class="mini-table">
-              <thead><tr><th>窗口</th><th>点击</th><th>花费</th><th>订单</th><th>销售额</th><th>ROAS</th><th>CPC</th><th>CVR</th></tr></thead>
-              <tbody>${winRows}</tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="drawer-section">
-          <h4><span>单复数组成员明细（对接 US 关键词资产）</span></h4>
-          ${x.pluralMembers?.length ? `<div style="overflow:auto"><table class="mini-table">
-            <thead><tr><th>词形原词</th><th>30天点击</th><th>30天花费</th><th>30天订单</th><th>30天 ROAS</th><th>规则判定说明</th></tr></thead>
-            <tbody>${x.pluralMembers.map(p => `<tr><td><b>${esc(p.term)}</b></td><td class="ads-num">${p.clicks30d}</td><td class="ads-num">${money(p.spend30d, x.market)}</td><td class="ads-num">${p.orders30d}</td><td class="ads-num">${p.roas30d ? p.roas30d.toFixed(2) : '—'}</td><td>${esc(p.status)}</td></tr>`).join('')}</tbody>
-          </table></div>` : '<div style="color:var(--muted);font-size:13px">本对象为 ASIN，无单复数词形分组。</div>'}
-        </div>
-
-        <div class="drawer-section">
-          <h4><span>同产品跨活动投放与否定覆盖明细（${esc(x.market)} / ${esc(x.store)}）</span></h4>
-          ${x.crossCampaignCoverage?.length ? `<div style="overflow:auto"><table class="mini-table">
-            <thead><tr><th>广告活动</th><th>广告组</th><th>已有对象</th><th>匹配类型</th><th>当前状态</th></tr></thead>
-            <tbody>${x.crossCampaignCoverage.map(c => `<tr><td>${esc(c.campaign)}</td><td>${esc(c.group)}</td><td>${esc(c.target)}</td><td>${esc(c.matchType)}</td><td>${esc(c.state)}</td></tr>`).join('')}</tbody>
-          </table></div>` : '<div style="color:var(--muted);font-size:13px">当前站点店铺下该产品暂无其他已开启或已否定覆盖记录。</div>'}
-        </div>
-
-        <div class="drawer-section">
-          <h4><span>Agent 复核结论与风险点</span><span class="pill-tag ${x.agentReview?.decision === 'pass_with_warning' ? 'warn' : 'success'}">${esc(x.agentReview?.decisionLabel)}</span></h4>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">${(x.agentReview?.warningTags || []).map(t => `<span class="pill-tag warn">⚠ ${esc(t)}</span>`).join('')}</div>
-          <p style="margin:0 0 6px;font-size:13px">${esc(x.agentReview?.reason || '')}</p>
-          <div style="font-size:12px;color:var(--muted)">引用证据编号：${(x.agentReview?.evidenceIds || []).join(', ')}</div>
-        </div>
-      `;
-      $('#drawerAdoptBtn').style.display = x.status === 'pending' ? '' : 'none';
-      $('#drawerRejectBtn').style.display = x.status === 'pending' ? '' : 'none';
-      $('#modalMask').classList.add('show');
-    }
-
-    function bindDynamic() {
-      $$('[data-win-card]').forEach(btn => btn.onclick = () => {
-        activeWindowByCard.set(+btn.dataset.winCard, btn.dataset.win);
-        renderResults();
-      });
-      $$('[data-select]').forEach(cb => cb.onchange = () => {
-        const id = +cb.dataset.select;
-        cb.checked ? selected.add(id) : selected.delete(id);
-        updateSelection();
-      });
-      $$('[data-action]').forEach(b => b.onclick = () => handleAction(+b.dataset.id, b.dataset.action));
-      $$('[data-detail]').forEach(b => b.onclick = () => showDetailDrawer(+b.dataset.detail));
-      const all = $('#selectAll');
-      if (all) {
-        const data = visibleItems().filter(x => x.status === 'pending');
-        all.checked = data.length > 0 && data.every(x => selected.has(x.id));
-        all.onchange = () => { data.forEach(x => all.checked ? selected.add(x.id) : selected.delete(x.id)); renderResults(); };
-      }
-    }
-
-    function renderResults() {
-      const data = visibleItems();
-      $('#emptyState').classList.toggle('hidden', data.length > 0);
-      $('#cardView').classList.toggle('hidden', currentView !== 'card' || !data.length);
-      $('#tableView').classList.toggle('hidden', currentView !== 'table' || !data.length);
-      if (data.length) {
-        if (currentView === 'card') $('#cardView').innerHTML = data.map(cardTemplate).join('');
-        else $('#tableView').innerHTML = tableTemplate(data);
-      }
-      bindDynamic();
-      updateSelection();
-    }
-
-    function renderAll() {
-      renderTabs();
-      renderResults();
-      const pending = items.filter(x => x.status === 'pending').length;
-      $('#pendingTotal').textContent = `${pending} 待处理`;
-      $('#overviewOptCount').textContent = pending;
-    }
-
-    function updateSelection() {
-      const n = selected.size;
-      $('#selectedCount').textContent = n ? `(${n})` : '';
-    }
-
-    function applyAdoptResult(rows, result) {
-      rows.forEach((x, idx) => {
-        if (result?.targets?.length) x.targetGroups = result.targets;
-        if (result?.configs?.[idx]) x.bid = money(result.configs[idx].bid, x.market);
-        x.status = 'approved';
-        selected.delete(x.id);
-      });
-      renderAll();
-      showToast(`已确认提交 ${rows.length} 条建议（模拟提交，未修改真实广告）`, 'success');
-    }
-
-    function handleAction(id, action) {
-      const x = items.find(i => i.id === id);
-      if (!x || x.status !== 'pending') return;
-      if (action === 'adopt') {
-        Harvest.adopt(x, result => applyAdoptResult([x], result));
-        return;
-      }
-      if (action === 'reject') {
-        Harvest.openRejectModal([x], reason => {
-          x.status = 'rejected';
-          x.rejectReason = reason;
-          selected.delete(id);
-          renderAll();
-          showToast('已拒绝并记录原因', 'info');
-        });
-      }
-    }
-
-    $$('.view-btn').forEach(b => b.onclick = () => {
-      currentView = b.dataset.view;
-      $$('.view-btn').forEach(x => x.classList.toggle('active', x === b));
-      renderResults();
-      showToast(`已切换为${currentView === 'card' ? '卡片' : '表格'}视图`);
-    });
-
-    $('#optSearch').oninput = renderResults;
-    $$('#optStatusSeg button').forEach(b => b.onclick = () => {
-      $$('#optStatusSeg button').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      optStatusFilter = b.dataset.status;
-      selected.clear();
-      renderAll();
-    });
-
-    $('#batchAdopt').onclick = () => {
-      const rows = items.filter(x => selected.has(x.id) && x.status === 'pending');
-      if (!rows.length) { showToast('请先选择待处理建议', 'warn'); return; }
-      const harvestRows = rows.filter(Harvest.eligible);
-      const negRows = rows.filter(Harvest.isNegative);
-      if (harvestRows.length && negRows.length) {
-        showToast('请将收割投放与否定建议分开批量采纳', 'warn');
-        return;
-      }
-      if (harvestRows.length) {
-        const allHaveTargets = harvestRows.every(r => r.targetGroups?.length);
-        Harvest.open(harvestRows, allHaveTargets ? harvestRows[0].targetGroups : [], result => applyAdoptResult(harvestRows, result), { allowPickTargets: !allHaveTargets });
-        return;
-      }
-      if (negRows.length) {
-        Harvest.openNegativeModal(negRows, () => applyAdoptResult(negRows, {}));
-      }
-    };
-
-    $('#collapseBtn').onclick = () => $('#optimizerSection').classList.toggle('collapsed');
-    $('#modalClose').onclick = $('#modalOk').onclick = () => $('#modalMask').classList.remove('show');
-    $('#modalMask').onclick = e => { if (e.target === e.currentTarget) e.currentTarget.classList.remove('show'); };
-    $('#drawerAdoptBtn').onclick = () => { if (detailItem) { $('#modalMask').classList.remove('show'); handleAction(detailItem.id, 'adopt'); } };
-    $('#drawerRejectBtn').onclick = () => { if (detailItem) { $('#modalMask').classList.remove('show'); handleAction(detailItem.id, 'reject'); } };
-    $('#campaignDetailBtn').onclick = () => {
-      if (!detailItem) return;
-      location.href = '广告活动详情-AI通知.html?context=' + encodeURIComponent(JSON.stringify({ current: detailItem, recommendations: items }));
-    };
-
-    $('#overviewOptNav').onclick = () => $('#optimizerSection').scrollIntoView({ behavior: 'smooth' });
-    $('#ruleLink').onclick = () => showToast('通知规则设置为原型演示入口');
-    $('#noticeSearch').onclick = () => showToast('已按当前条件刷新通知', 'success');
-    $('#noticeReset').onclick = () => showToast('通知筛选条件已重置');
-    $$('.notice-detail-btn').forEach(b => b.onclick = () => showToast('通知详情入口已演示，请查看下方 AI 一键优化模块'));
-    $$('#noticeStatusSeg button').forEach(b => b.onclick = () => {
-      $$('#noticeStatusSeg button').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      showToast(`通知列表已切换至${b.textContent}`);
-    });
-    $$('.mini-tab').forEach(b => b.onclick = () => { $$('.mini-tab').forEach(x => x.classList.remove('active')); b.classList.add('active'); });
-    $$('[data-scroll]').forEach(a => a.onclick = () => { $$('.nav-menu').forEach(x => x.classList.remove('active')); a.classList.add('active'); });
+    $$('.view-btn').forEach(b=>b.onclick=()=>{currentView=b.dataset.view;$$('.view-btn').forEach(x=>x.classList.toggle('active',x===b));renderResults();showToast(`已切换为${currentView==='card'?'卡片':'表格'}视图`)});
+    $('#batchAdopt').onclick=()=>{const rows=items.filter(x=>selected.has(x.id)&&x.status==='pending');if(!rows.length){showToast('请先选择待处理建议');return}const eligible=rows.filter(Harvest.eligible);if(eligible.length===1){Harvest.adopt(eligible[0],result=>{const cfg=result.configs.find(c=>c.id===eligible[0].id);if(cfg&&Number.isFinite(cfg.bid))eligible[0].bid=Harvest.fmtBid(eligible[0],cfg.bid);eligible[0].targetGroups=result.targets;eligible[0].harvestResult=result;eligible[0].status='approved';selected.delete(eligible[0].id);renderAll();showToast('已批量采纳（模拟），未提交真实广告','success')});return}if(eligible.length>1){const fn=eligible.every(x=>x.targetGroups?.length)?Harvest.openConfirm:Harvest.open;fn(eligible,result=>{eligible.forEach(x=>{const cfg=result.configs.find(c=>c.id===x.id);if(cfg&&Number.isFinite(cfg.bid))x.bid=Harvest.fmtBid(x,cfg.bid);x.targetGroups=result.targets;x.harvestResult=result;x.status='approved';selected.delete(x.id)});renderAll();showToast('已批量采纳（模拟），未提交真实广告','success')});return}rows.forEach(x=>{x.status='approved';selected.delete(x.id)});renderAll();showToast('已批量采纳（模拟），未提交真实广告','success')};
+    $('#collapseBtn').onclick=()=>$('#optimizerSection').classList.toggle('collapsed');
+    $('#modalClose').onclick=$('#modalOk').onclick=()=>$('#modalMask').classList.remove('show');$('#modalMask').onclick=e=>{if(e.target===e.currentTarget)e.currentTarget.classList.remove('show')};
+    $('#campaignDetailBtn').onclick=()=>{if(!detailItem)return;$('#modalContent').innerHTML=`<div class="modal-detail-header"><h3 style="margin:0 0 8px;color:var(--ink)">${escapeHtml(detailItem.campaign)}</h3><div style="color:#7c899a">${detailItem.flag} ${escapeHtml(detailItem.store)} · 广告活动详情</div></div><div style="margin-top:18px;border:1px solid var(--line);border-radius:9px;overflow:hidden"><div style="padding:14px 16px;background:#f7f9fb;display:flex;justify-content:space-between;align-items:center"><strong style="color:var(--ink)">AI通知</strong><button class="ghost" id="aiToggle">收起</button></div><div id="aiMessage" style="padding:16px">发现高潜力优化机会：${escapeHtml(detailItem.content)}。建议动作：${escapeHtml(detailItem.category)}。<br><span style="color:#8b97a7">依据：${escapeHtml(detailItem.reason)}</span></div></div>`;$('#campaignDetailBtn').textContent='返回建议详情';$('#aiToggle').onclick=()=>{const m=$('#aiMessage'),b=$('#aiToggle');m.classList.toggle('hidden');b.textContent=m.classList.contains('hidden')?'展开':'收起'};$('#campaignDetailBtn').onclick=()=>showDetail(detailItem.id)};
+    $('#ruleLink').onclick=()=>showToast('通知规则设置为原型演示入口');
+    $('#noticeSearch').onclick=()=>showToast('已按当前条件刷新通知','success');
+    $('#noticeReset').onclick=()=>showToast('通知筛选条件已重置');
+    $$('.segmented button').forEach(b=>b.onclick=()=>{$$('.segmented button').forEach(x=>x.classList.remove('active'));b.classList.add('active');showToast(`已切换至${b.textContent}`)});
+    $$('.mini-tab').forEach(b=>b.onclick=()=>{$$('.mini-tab').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
+    $$('[data-scroll]').forEach(a=>a.onclick=()=>{$$('.nav-menu').forEach(x=>x.classList.remove('active'));a.classList.add('active')});
     renderAll();
   </script>
 </body>
 </html>
+
+
+
+
+
+
+413:
