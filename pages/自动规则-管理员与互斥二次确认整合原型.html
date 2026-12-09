@@ -342,12 +342,18 @@
     .group-delete { display: flex; justify-content: flex-end; margin-bottom: 10px; }
     .original-condition { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
     .original-condition .and { width: 25px; text-align: center; color: var(--muted); }
-    .original-condition select { height: 32px; width: 200px; }
+    .original-condition select { height: 32px; width: 245px; max-width: 100%; }
     .original-condition select.operator { width: 110px; }
     .original-condition input { width: 160px; height: 32px; }
     .group-or { text-align: center; color: #9ba9bc; font-size: 11px; margin: 6px 0; }
     .add-condition { margin-left: 35px; background: var(--blue-soft); color: var(--blue); border-color: #d9ecff; padding: 6px 14px; font-size: 12px; }
     .add-block { width: 100%; color: var(--blue); background: var(--blue-soft); border-color: #b3d8ff; height: 34px; padding: 5px; }
+    .us-inv-field { margin-top: 16px; padding-top: 14px; border-top: 1px dashed #e7ebf2; }
+    .us-inv-label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 13px; }
+    .us-inv-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink); cursor: pointer; user-select: none; }
+    .us-inv-check input[type="checkbox"] { height: 14px; width: 14px; accent-color: var(--blue); margin: 0; }
+    .us-inv-badge { display: inline-block; margin-top: 4px; padding: 1px 7px; border-radius: 4px; font-size: 12px; background: var(--blue-soft); color: var(--blue); border: 1px solid #d9ecff; }
+    .us-inv-badge.muted-badge { background: #f4f4f5; color: var(--muted); border-color: #e4e7ed; }
     .rule-drawer > footer { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-top: 1px solid var(--line-light); }
 
     /* 应用管理 & 广告活动详情联动 */
@@ -817,6 +823,7 @@
 
       const logoData = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBmaWxsPSJub25lIiB2ZXJzaW9uPSIxLjEiIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48Zz48ZyBzdHlsZT0ib3BhY2l0eTowOyI+PHBhdGggZD0iTTAsMzIuNUwwLDcuNUMwLDMuMzU3ODY0MSwzLjM1Nzg2NDEsMCw3LjUsMEwzMi41LDBDMzYuNjQyMTM2LDAsNDAsMy4zNTc4NjQxLDQwLDcuNUw0MCwzMi41QzQwLDM2LjY0MjEzNiwzNi42NDIxMzYsNDAsMzIuNSw0MEw3LjUsNDBDMy4zNTc4NjQxLDQwLDAsMzYuNjQyMTM2LDAsMzIuNVoiIGZpbGw9IiNGNUY3RkEiIGZpbGwtb3BhY2l0eT0iMSIvPjwvZz48Zz48ZyB0cmFuc2Zvcm09Im1hdHJpeCgtMC44NjU3MTYxNTkzNDM3MTk1LC0wLjUwMDUzNTMwOTMxNDcyNzgsLTAuNDk5NDY0ODY5NDk5MjA2NTQsMC44NjYzMzQxNDAzMDA3NTA3LDQ2Ljk0MTE5OTkyNjY5Nzg5LDEyLjU5MDY1NjI4MzE0OTA4NykiPjxwYXRoIGQ9Ik0yNi42ODE4NTQ3NDgwNDY4NzQsOC4zMjI2NDUxODczNzc5M0MyNC42MTEyMDA2NDgwNDY4NzUsOC4zMjI2NDUxODczNzc5MywyMi45MzI2MDQwNzQ1MzY4NzYsMTAuMDAxMjQxNjg3Mzc3OTI5LDIyLjkzMjYwNDA3NDUzNjg3NiwxMi4wNzE4OTUzODczNzc5M0wyMi45MzE4NTQyNDgwNDY4NzUsMTIuMDcxODk1Mzg3Mzc3OTNMMjIuOTMxODU0MjQ4MDQ2ODc1LDMyLjI3MTk1OTE4NzM3NzkzTDIyLjkzMjYwNDA3NDUzNjg3NiwzMi4yNzE5NTkxODczNzc5M0MyMi45MzI2MDQwNzQ1MzY4NzYsMzQuMzQyNjA5MTg3Mzc3OTMsMjQuNjExMjAwNjQ4MDQ2ODc1LDM2LjAyMTIxMDE4NzM3NzkzLDI2LjY4MTg1NDc0ODA0Njg3NCwzNi4wMjEyMTAxODczNzc5M0MyOC43NTI1MDgxNDgwNDY4NzUsMzYuMDIxMjEwMTg3Mzc3OTMsMzAuNDMxMTA1MTQ4MDQ2ODc1LDM0LjM0MjYwOTE4NzM3NzkzLDMwLjQzMTEwNTE0ODA0Njg3NSwzMi4yNzE5NTkxODczNzc5M0wzMC40MzE4NTUyNDgwNDY4NzYsMzIuMjcxOTU5MTg3Mzc3OTNMMzAuNDMxODU1MjQ4MDQ2ODc2LDEyLjA3MTg5NTM4NzM3NzkzTDMwLjQzMTEwNTE0ODA0Njg3NSwxMi4wNzE4OTUzODczNzc5M0MzMC40MzExMDUxNDgwNDY4NzUsMTAuMDAxMjQxNjg3Mzc3OTI5LDI4Ljc1MjUwODE0ODA0Njg3NSw4LjMyMjY0NTE4NzM3NzkzLDI2LjY4MTg1NDc0ODA0Njg3NCw4LjMyMjY0NTE4NzM3NzkzWiIgZmlsbC1ydWxlPSJldmVub2RkIiBmaWxsPSIjNDA5RUZGIiBmaWxsLW9wYWNpdHk9IjEiLz48L2c+PGcgdHJhbnNmb3JtPSJtYXRyaXgoMC44NjU3MTYxNTkzNDM3MTk1LC0wLjUwMDUzNTMwOTMxNDcyNzgsMC40OTk0NjQ4Njk0OTkyMDY1NCwwLjg2NjMzNDE0MDMwMDc1MDcsLTIuNDUyMzUxNzQ2Njc4OTE0NCw3LjQ2NTk0MzM2MDA3NjcyMTUpIj48cGF0aCBkPSJNMTYuNDQzMzkwMzkyNTc4MTI0LDguMzIyNjQ1MTg3Mzc3OTNDMTQuMzcyNzM2MjkyNTc4MTI1LDguMzIyNjQ1MTg3Mzc3OTMsMTIuNjk0MTM5NzE5MDY4MTI2LDEwLjAwMTI0MTY4NzM3NzkyOSwxMi42OTQxMzk3MTkwNjgxMjYsMTIuMDcxODk1Mzg3Mzc3OTNMMTIuNjkzMzg5ODkyNTc4MTI1LDEyLjA3MTg5NTM4NzM3NzkzTDEyLjY5MzM4OTg5MjU3ODEyNSwyMi4xNzE5MjcxODczNzc5MzJMMTIuNjk0MTM5NzE5MDY4MTI2LDIyLjE3MTkyNzE4NzM3NzkzMkMxMi42OTQxMzk3MTkwNjgxMjYsMjQuMjQyNTgwMTg3Mzc3OTMyLDE0LjM3MjczNjI5MjU3ODEyNSwyNS45MjExNzcxODczNzc5MywxNi40NDMzOTAzOTI1NzgxMjQsMjUuOTIxMTc3MTg3Mzc3OTNDMTguNTE0MDQzNzkyNTc4MTI1LDI1LjkyMTE3NzE4NzM3NzkzLDIwLjE5MjY0MDc5MjU3ODEyNSwyNC4yNDI1ODAxODczNzc5MzIsMjAuMTkyNjQwNzkyNTc4MTI1LDIyLjE3MTkyNzE4NzM3NzkzMkwyMC4xOTMzOTA4OTI1NzgxMjYsMjIuMTcxOTI3MTg3Mzc3OTMyTDIwLjE5MzM5MDg5MjU3ODEyNiwxMi4wNzE4OTUzODczNzc5M0wyMC4xOTI2NDA3OTI1NzgxMjUsMTIuMDcxODk1Mzg3Mzc3OTNDMjAuMTkyNjQwNzkyNTc4MTI1LDEwLjAwMTI0MTY4NzM3NzkyOSwxOC41MTQwNDM3OTI1NzgxMjUsOC4zMjI2NDUxODczNzc5MywxNi40NDMzOTAzOTI1NzgxMjQsOC4zMjI2NDUxODczNzc5M1oiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZmlsbD0iIzFFRTlCNyIgZmlsbC1vcGFjaXR5PSIxIi8+PC9nPjxnPjxwYXRoIGQ9Ik0xNi43MjY4NDQ1ODI0MjE4NzYsMzAuNjI2MDgyMzg3Mzc3OTNDMTYuODU2ODQ0MzgyNDIxODc2LDMwLjI0NDIwNzM4NzM3NzkzLDE2Ljk5NDk2OTU4MjQyMTg3NCwyOS44NTQyMDc5ODczNzc5MywxNy4xMzMwOTQ1ODI0MjE4NzYsMjkuNDY0MjA3Njg3Mzc3OTNMMTkuNzI0OTY5ODgyNDIxODc0LDI5LjQ2NDIwNzY4NzM3NzkzQzE5Ljg3MTIxOTY4MjQyMTg3NCwyOS44NjIzMzIzODczNzc5MywyMC4wMDkzNDQ1ODI0MjE4NzUsMzAuMjQ0MjA3Mzg3Mzc3OTMsMjAuMTM5MzQ0NjgyNDIxODc1LDMwLjYyNjA4MjM4NzM3NzkzTDIyLjI0MzcxOTU4MjQyMTg3NSwzMC42MjYwODIzODczNzc5M0wxOS45NTI0NjkzODI0MjE4NzQsMjQuNzI3MzMyODI3Mzc3OTNMMTYuOTYyNDY5NTgyNDIxODc1LDI0LjcyNzMzMjgyNzM3NzkzTDE0LjY4NzQ2OTQ4MjQyMTg3NSwzMC42MjYwODIzODczNzc5M0wxNi43MjY4NDQ1ODI0MjE4NzYsMzAuNjI2MDgyMzg3Mzc3OTNaTTE3LjU5NjIxOTU4MjQyMTg3NCwyOC4xOTY3MDc2ODczNzc5M0MxNy44NzI0Njk2ODI0MjE4NzYsMjcuNDQ5MjA3NTg3Mzc3OTMsMTguMTQ4NzE5NTgyNDIxODc2LDI2LjcwMTcwNzM4NzM3NzkzLDE4LjQzMzA5NDQ4MjQyMTg3NSwyNS45NjIzMzI0ODczNzc5MjhDMTguNzA5MzQ0MzgyNDIxODc1LDI2LjcwMTcwNzM4NzM3NzkzLDE4Ljk5MzcxOTU4MjQyMTg3NSwyNy40NDkyMDc1ODczNzc5MywxOS4yNjE4NDQ2ODI0MjE4NzQsMjguMTk2NzA3Njg3Mzc3OTNMMTcuNTk2MjE5NTgyNDIxODc0LDI4LjE5NjcwNzY4NzM3NzkzWk0yNS4zNTU1OTQ0ODI0MjE4NzUsMjQuNjM3OTU3NDUzMzc3OTNDMjQuNjg5MzQ0NDgyNDIxODczLDI0LjYzNzk1NzQ1MzM3NzkzLDIzLjcyMjQ3MDI4MjQyMTg3NCwyNC42Mzc5NTc0NTMzNzc5MywyMi43NTU1OTQyODI0MjE4NzUsMjQuNzE5MjA3NTI3Mzc3OTNDMjIuODM2ODQ0NDgyNDIxODc0LDI2LjYyODU4MjY4NzM3NzkzLDIyLjgzNjg0NDQ4MjQyMTg3NCwyOC42MjczMzI2ODczNzc5MywyMi43NTU1OTQyODI0MjE4NzUsMzAuNjE3OTU4MDg3Mzc3OTNDMjMuNzcxMjE5MjgyNDIxODc1LDMwLjYyNjA4MjM4NzM3NzkzLDI0Ljc4Njg0NDQ4MjQyMTg3NywzMC42MjYwODIzODczNzc5MywyNS43Mzc0Njk0ODI0MjE4NzYsMzAuNjI2MDgyMzg3Mzc3OTNDMjguMTY2ODQ1NDgyNDIxODc3LDMwLjYyNjA4MjM4NzM3NzkzLDI5LjM2MTIxOTQ4MjQyMTg3MywyOS40MTU0NTc2ODczNzc5MywyOS4zNjEyMTk0ODI0MjE4NzMsMjcuNjM2MDgyNjg3Mzc3OTNDMjkuMzYxMjE5NDgyNDIxODczLDI1Ljg2NDgzMjY4NzM3NzkzLDI4LjUzMjQ2OTQ4MjQyMTg3NCwyNC42Mzc5NTc0NTMzNzc5MywyNS4zNTU1OTQ0ODI0MjE4NzUsMjQuNjM3OTU3NDUzMzc3OTNaTTI0Ljc4Njg0NDQ4MjQyMTg3NywyOS4wMDkyMDc2ODczNzc5M0wyNC43ODY4NDQ0ODI0MjE4NzcsMjYuMzAzNTgyMzg3Mzc3OTNDMjUuMTc2ODQ1NDgyNDIxODc1LDI2LjI1NDgzMjc4NzM3NzkzLDI1LjU3NDk3MDQ4MjQyMTg3NSwyNi4yNTQ4MzI3ODczNzc5MywyNS45NjQ5Njk0ODI0MjE4NzUsMjYuMjU0ODMyNzg3Mzc3OTNDMjcuMDM3NDcwNDgyNDIxODc0LDI2LjI1NDgzMjc4NzM3NzkzLDI3LjIyNDM0NjQ4MjQyMTg3NSwyNi45NTM1ODI3ODczNzc5MywyNy4yMjQzNDY0ODI0MjE4NzUsMjcuNjM2MDgyNjg3Mzc3OTNDMjcuMjI0MzQ2NDgyNDIxODc1LDI4LjMzNDgzMjM4NzM3NzkzLDI3LjA3ODA5NDQ4MjQyMTg3NSwyOS4wMDkyMDc2ODczNzc5MywyNS45NjQ5Njk0ODI0MjE4NzUsMjkuMDA5MjA3Njg3Mzc3OTNMMjQuNzg2ODQ0NDgyNDIxODc3LDI5LjAwOTIwNzY4NzM3NzkzWk0zMS45NDQ5Njk0ODI0MjE4NzUsMzAuNTc3MzMyNDg3Mzc3OTNDMzIuMzgzNzIwNDgyNDIxODgsMzAuNjY2NzA3NDg3Mzc3OTMsMzIuOTkzMDk1NDgyNDIxODgsMzAuNzA3MzMyNTg3Mzc3OTMsMzMuNzczMDk0NDgyNDIxODc1LDMwLjcwNzMzMjU4NzM3NzkzQzM1Ljk1MDU5MzQ4MjQyMTg4LDMwLjcwNzMzMjU4NzM3NzkzLDM3LjExMjQ3MDQ4MjQyMTg4LDMwLjEzMDQ1NzM4NzM3NzkzLDM3LjExMjQ3MDQ4MjQyMTg4LDI4LjU3MDQ1Nzg4NzM3NzkzQzM3LjExMjQ3MDQ4MjQyMTg4LDI3LjQ5Nzk1NzY4NzM3NzkzLDM2LjE1MzcyMDQ4MjQyMTg3NSwyNi45Njk4MzI2ODczNzc5MywzMy44Mjk5Njk0ODI0MjE4NywyNi45Njk4MzI2ODczNzc5M0MzMi44NzEyMTk0ODI0MjE4OCwyNi45Njk4MzI2ODczNzc5MywzMi4zOTE4NDM0ODI0MjE4NzYsMjYuNzkxMDgyNTg3Mzc3OTMsMzIuMzkxODQzNDgyNDIxODc2LDI2LjUzOTIwNzY4NzM3NzkyOEMzMi4zOTE4NDM0ODI0MjE4NzYsMjYuMzE5ODMyNDg3Mzc3OTMsMzIuNTc4NzIwNDgyNDIxODcsMjYuMTQxMDgyNDg3Mzc3OTMsMzMuNjk5OTcwNDgyNDIxODc1LDI2LjE0MTA4MjQ4NzM3NzkzQzM0LjQ5NjIxOTQ4MjQyMTg4LDI2LjE0MTA4MjQ4NzM3NzkzLDM1Ljg0NDk3MDQ4MjQyMTg3LDI2LjQ0OTgzMjU4NzM3NzkzLDM2LjQyOTk2OTQ4MjQyMTg3NSwyNi45MjEwODI2ODczNzc5M0MzNi42MTY4NDY0ODI0MjE4OCwyNi4zNzY3MDc1ODczNzc5MywzNi43NDY4NDU0ODI0MjE4NzUsMjUuOTYyMzMyNDg3Mzc3OTI4LDM3LjAwNjg0MzQ4MjQyMTg3LDI1LjM2OTIwNzQ5NzM3NzkzQzM2LjA1NjIyMTQ4MjQyMTg3NiwyNC44NzM1ODIzNjczNzc5MjgsMzQuODA0OTY5NDgyNDIxODc1LDI0LjU2NDgzMjY4NzM3NzkzLDMzLjY2NzQ2OTQ4MjQyMTg4LDI0LjU2NDgzMjY4NzM3NzkzQzMxLjg4ODA5MzQ4MjQyMTg3NiwyNC41NjQ4MzI2ODczNzc5MywzMC4zOTMwOTQ0ODI0MjE4NzMsMjUuMTQ5ODMyNjA3Mzc3OTMsMzAuMzkzMDk0NDgyNDIxODczLDI2LjcwMTcwNzM4NzM3NzkzQzMwLjM5MzA5NDQ4MjQyMTg3MywyNy43MzM1ODI0ODczNzc5MywzMS4zNDM3MTk0ODI0MjE4NzUsMjguMTY0MjA3NDg3Mzc3OTMsMzMuNTQ1NTk1NDgyNDIxODc0LDI4LjE2NDIwNzQ4NzM3NzkzQzM0LjYxODA5NTQ4MjQyMTg4LDI4LjE2NDIwNzQ4NzM3NzkzLDM1LjA1Njg0NDQ4MjQyMTg4LDI4LjM1OTIwNzU4NzM3NzkzLDM1LjA1Njg0NDQ4MjQyMTg4LDI4LjY1OTgzMjk4NzM3NzkzQzM1LjA1Njg0NDQ4MjQyMTg4LDI4Ljc5Nzk1NzM4NzM3NzkzLDM0LjgzNzQ3MTQ4MjQyMTg3NiwyOS4wMzM1ODI2ODczNzc5MywzMy44Mjk5Njk0ODI0MjE4NywyOS4wMzM1ODI2ODczNzc5M0MzMi45OTMwOTU0ODI0MjE4OCwyOS4wMzM1ODI2ODczNzc5MywzMS44NjM3MTk0ODI0MjE4NzUsMjguNzg5ODMzMDg3Mzc3OTMsMzEuMDY3NDcwNDgyNDIxODc1LDI4LjMyNjcwNzg4NzM3NzkzQzMwLjgzOTk2OTQ4MjQyMTg3NSwyOC45NTIzMzI5ODczNzc5MywzMC42Mjg3MTk0ODI0MjE4NzUsMjkuMzc0ODMyNTg3Mzc3OTMsMzAuMjU0OTcwNDgyNDIxODc1LDI5LjkyNzMzMjg4NzM3NzkzQzMwLjkzNzQ2OTQ4MjQyMTg3NSwzMC4yNzY3MDc2ODczNzc5MywzMS40OTgwOTQ0ODI0MjE4NzcsMzAuNDg3OTU3OTg3Mzc3OTMsMzEuOTQ0OTY5NDgyNDIxODc1LDMwLjU3NzMzMjQ4NzM3NzkzWiIgZmlsbD0iIzMwMzEzMyIgZmlsbC1vcGFjaXR5PSIxIi8+PC9nPjxnPjxwYXRoIGQ9Ik0xNC43NDQxOTQ2MjY0MjE4NzUsMTAuMDAwNDYzNDg3Mzc3OTNDMTYuNDY5MzYwMDgyNDIxODc2LDEwLjAwMDQ2MzQ4NzM3NzkzLDE3Ljg2ODE2OTk4MjQyMTg3NSw4LjYwMjQ4NDQ4NzM3NzkyOSwxNy44NjkxOTQ0ODI0MjE4NzUsNi44NzczMTk1NzQzNTU5M0MxNy44NzAyMDYwODI0MjE4NzMsOC41ODAzNzQ2ODczNzc5MywxOS4yMzQ2OTM5ODI0MjE4NzQsOS45NjkwMzQ2ODczNzc5MywyMC45Mzc0Njk0ODI0MjE4NzUsOS45OTk5NDg0ODczNzc5M0wyMC45Mzc0Njk0ODI0MjE4NzUsMTAuMDAwOTc4NDg3Mzc3OTNDMTkuMjM1MzIyNDgyNDIxODc1LDEwLjAzMTg4MTA4NzM3NzkzLDE3Ljg3MTA4NzA4MjQyMTg3MywxMS40MTk1NjYxODczNzc5MywxNy44NjkxOTYxODI0MjE4NzQsMTMuMTIxOTkyMDg3Mzc3OTNDMTcuODY3Mjc5MDgyNDIxODc0LDExLjM5NzQ1ODU4NzM3NzkzLDE2LjQ2ODcyOTg4MjQyMTg3NiwxMC4wMDA0NjM0ODczNzc5MywxNC43NDQxOTQ2MjY0MjE4NzUsMTAuMDAwNDYzNDg3Mzc3OTNaTTE0LjY4NzQ2OTQ4MjQyMTg3NSwxMC4wMDA5Nzg0ODczNzc5M0MxNC43MDYzNzU5MTc0MjE4NzUsMTAuMDAwNjM1MTg3Mzc3OTMsMTQuNzI1Mjg1MDc1NDIxODc0LDEwLjAwMDQ2MzQ4NzM3NzkzLDE0Ljc0NDE5NDYyNjQyMTg3NSwxMC4wMDA0NjM0ODczNzc5M0MxNC43MjUyODUwNzU0MjE4NzQsMTAuMDAwNDYzNDg3Mzc3OTMsMTQuNzA2Mzc1OTE3NDIxODc1LDEwLjAwMDI5MTc4NzM3NzkyOSwxNC42ODc0Njk0ODI0MjE4NzUsOS45OTk5NDg0ODczNzc5M0wxNC42ODc0Njk0ODI0MjE4NzUsMTAuMDAwOTc4NDg3Mzc3OTNaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMSIvPjwvZz48L2c+PC9nPjwvc3ZnPg==";
 
+      const SITES = ["US", "CA", "MX", "DE", "UK", "FR"];
       const types = ["分时预算", "分时竞价", "预算优化", "广告活动优化", "商品优化", "投放优化", "广告位优化", "搜索词优化"];
       const actions = {
         "广告活动优化": ["提高预算", "降低预算", "暂停"],
@@ -826,7 +833,33 @@
         "搜索词优化": ["添加到否定投放"]
       };
       const metrics = ["点击量", "广告订单量", "曝光量", "广告花费", "广告销售额", "ACOS", "ROAS", "点击率", "转化率", "点击成本"];
-      const productMetrics = ["MSKU FBA可售", "SKC FBA可售", "Style FBA可售", "MSKU可售天数", "SKC可售天数", "Style可售天数"];
+      const productMetrics = [
+        "MSKU FBA可售", "SKC FBA可售", "Style FBA可售",
+        "MSKU可售天数", "SKC可售天数", "Style可售天数",
+        "同SKC下MSKU可售天数≤x天占比", "同SKC下MSKU可售天数≥x天占比",
+        "同Style下MSKU可售天数≤x天占比", "同Style下MSKU可售天数≥x天占比"
+      ];
+
+      function getTemplateSites(obj) {
+        if (!obj) return [];
+        if (Array.isArray(obj.sites)) return obj.sites.filter(Boolean);
+        return String(obj.site || "").split(/[、,，\s]+/).map(s => s.trim()).filter(Boolean);
+      }
+      function formatSites(obj) {
+        const list = getTemplateSites(obj);
+        return list.length ? list.join("、") : "—";
+      }
+      function hasCaOrMx(obj) {
+        return getTemplateSites(obj).some(s => s === "CA" || s === "MX");
+      }
+      function getUsInvSummary(rules) {
+        const blocks = (rules || []).flatMap(r => r.blocks || []);
+        if (!blocks.length) return "否";
+        const onCount = blocks.filter(b => Boolean(b.includeUsInventory)).length;
+        if (onCount === 0) return "否";
+        if (onCount === blocks.length) return "是";
+        return "部分开启";
+      }
 
       // 互斥规则引擎：分时预算与预算优化视为同一互斥类型，其余各自类型内互斥
       function getMutexGroup(type) {
@@ -963,11 +996,38 @@
         { id: 10, name: "US自动否词规则V2", type: "搜索词优化", sub: "搜索词-词", site: "US", on: false, rules: 1, creator: "Dylan.Shi", createdAt: "2026-11-15 11:30:00", modifier: "Dylan.Shi", updatedAt: "2026-11-25 15:00:00", admins: ["Lisa.Wang"], execution: "自动执行" },
         { id: 4, name: "顶部广告位效率优化", type: "广告位优化", sub: "", site: "US", on: false, rules: 1, creator: "Lisa.Wang", createdAt: "2026-11-11 14:20:00", modifier: "Lisa.Wang", updatedAt: "2026-11-21 10:00:00", admins: ["Dylan.Shi"], execution: "自动执行" },
         { id: 5, name: "成熟款预算扩量", type: "广告活动优化", sub: "", site: "US", on: true, rules: 1, creator: "Dylan.Shi", createdAt: "2026-11-12 09:05:00", modifier: "Alex.Chen", updatedAt: "2026-11-23 16:40:00", admins: [], execution: "自动执行" },
-        { id: 1, name: "库存缺口开启暂停 · 示例", type: "商品优化", sub: "", site: "CA", on: true, rules: 2, creator: "Dylan.Shi", createdAt: "2026-11-10 09:30:00", modifier: "Dylan.Shi", updatedAt: "2026-11-10 09:30:00", admins: ["Lisa.Wang"], execution: "自动执行" },
-        { id: 7, name: "夜间分时竞价 · 示例", type: "分时竞价", sub: "", site: "CA", on: true, rules: 1, creator: "Kevin.Li", createdAt: "2026-11-13 08:45:00", modifier: "Kevin.Li", updatedAt: "2026-11-13 08:45:00", admins: [], notification: "有错误时通知", notifyUsers: ["Kevin.Li"], execution: "自动执行", dayparting: { baseMode: "applied", baseAdjustType: "降低%", baseAdjustValue: "5", baseFixedValue: "", viewMode: "calendar", bidBlocks: DP_WEEK_LABELS.map((_, di) => [{ mode: "reduce", value: 25 }, { mode: "none", value: 0 }, { mode: "raise", value: di < 5 ? 15 : 5 }, { mode: "none", value: 0 }]), rollback: "基准竞价", rollbackFixedValue: "", excludeDates: [] } }
+        { id: 1, name: "库存缺口开启暂停 · 示例", type: "商品优化", sub: "", site: "CA", sites: ["CA"], on: true, rules: 2, creator: "Dylan.Shi", createdAt: "2026-11-10 09:30:00", modifier: "Dylan.Shi", updatedAt: "2026-11-10 09:30:00", admins: ["Lisa.Wang"], execution: "自动执行" },
+        {
+          id: 11, name: "北美库存联动启停 · 含US库存示例", type: "商品优化", sub: "商品", site: "US、CA、MX", sites: ["US", "CA", "MX"], on: true, rules: 2,
+          creator: "Dylan.Shi", createdAt: "2026-12-08 10:00:00", modifier: "Dylan.Shi", updatedAt: "2026-12-08 10:00:00",
+          admins: ["Lisa.Wang"], notification: "运行完通知", notifyUsers: ["Dylan.Shi"], execution: "自动执行",
+          originalRules: [
+            {
+              name: "库存不足-暂停", object: "商品",
+              blocks: [{
+                action: "暂停", mode: "按%", amount: "", limit: "", sync: true,
+                range: "过去7天", excludeOn: false, exclude: "3", scope: "MSKU",
+                position: "搜索结果顶部（首页）", negative: "精准否定", destination: "搜索词所属的广告组",
+                includeUsInventory: true,
+                groups: [[{ metric: "MSKU可售天数", op: "<=", value: "10" }, { metric: "MSKU FBA可售", op: "<=", value: "5" }]]
+              }]
+            },
+            {
+              name: "库存恢复-开启", object: "商品",
+              blocks: [{
+                action: "开启", mode: "按%", amount: "", limit: "", sync: true,
+                range: "过去7天", excludeOn: false, exclude: "3", scope: "MSKU",
+                position: "搜索结果顶部（首页）", negative: "精准否定", destination: "搜索词所属的广告组",
+                includeUsInventory: true,
+                groups: [[{ metric: "MSKU FBA可售", op: ">=", value: "15" }]]
+              }]
+            }
+          ]
+        },
+        { id: 7, name: "夜间分时竞价 · 示例", type: "分时竞价", sub: "", site: "CA", sites: ["CA"], on: true, rules: 1, creator: "Kevin.Li", createdAt: "2026-11-13 08:45:00", modifier: "Kevin.Li", updatedAt: "2026-11-13 08:45:00", admins: [], notification: "有错误时通知", notifyUsers: ["Kevin.Li"], execution: "自动执行", dayparting: { baseMode: "applied", baseAdjustType: "降低%", baseAdjustValue: "5", baseFixedValue: "", viewMode: "calendar", bidBlocks: DP_WEEK_LABELS.map((_, di) => [{ mode: "reduce", value: 25 }, { mode: "none", value: 0 }, { mode: "raise", value: di < 5 ? 15 : 5 }, { mode: "none", value: 0 }]), rollback: "基准竞价", rollbackFixedValue: "", excludeDates: [] } }
       ];
 
-      // 12 条广告活动（10 条 US + 2 条 CA），支撑分页、筛选、互斥冲突演示
+      // 14 条广告活动（10 条 US + 3 条 CA + 1 条 MX），支撑分页、筛选、互斥冲突与 CA/MX US 库存示例
       let campaigns = [
         { id: "cmp-1", name: "SP · 春季女鞋 · 手动关键词", adType: "SP", site: "US / demo-store", budget: "$25.00", style: "WALK-ARCH-001", portfolio: "Women Walking", status: "开启", targetingType: "手动广告", lastApplied: "2026-11-24 10:00:00", items: [6, 2, 3] },
         { id: "cmp-2", name: "SP · 男鞋核心款 · 自动投放", adType: "SP", site: "US / demo-store", budget: "$30.00", style: "RUN-FLEX-008", portfolio: "Men Running", status: "开启", targetingType: "自动广告", lastApplied: "2026-11-23 15:20:00", items: [9, 4] },
@@ -980,10 +1040,13 @@
         { id: "cmp-9", name: "SP · 清仓老款高跟鞋 · 自动", adType: "SP", site: "US / demo-store", budget: "$12.00", style: "PUMP-CLS-011", portfolio: "Women Pumps", status: "暂停", targetingType: "自动广告", lastApplied: "2026-11-16 08:50:00", items: [6] },
         { id: "cmp-10", name: "SP · 品牌词防守 · 精准投放", adType: "SP", site: "US / demo-store", budget: "$35.00", style: "WALK-ARCH-001", portfolio: "Brand Defense", status: "开启", targetingType: "手动广告", lastApplied: "2026-11-15 10:25:00", items: [8, 2] },
         { id: "cmp-11", name: "SP · 女靴 · 手动商品投放", adType: "SP", site: "CA / demo-store", budget: "$20.00", style: "BOOT-ANKL-005", portfolio: "Women Boots", status: "开启", targetingType: "手动广告", lastApplied: "2026-11-14 09:30:00", items: [1, 7] },
-        { id: "cmp-12", name: "SP · 加拿大男靴 · 自动投放", adType: "SP", site: "CA / demo-store", budget: "$16.00", style: "HIKE-TRAIL-009", portfolio: "Men Outdoor", status: "开启", targetingType: "自动广告", lastApplied: "2026-11-13 14:10:00", items: [1] }
+        { id: "cmp-12", name: "SP · 加拿大男靴 · 自动投放", adType: "SP", site: "CA / demo-store", budget: "$16.00", style: "HIKE-TRAIL-009", portfolio: "Men Outdoor", status: "开启", targetingType: "自动广告", lastApplied: "2026-11-13 14:10:00", items: [1] },
+        { id: "cmp-13", name: "SP · 墨西哥女鞋 · 手动关键词", adType: "SP", site: "MX / demo-store", budget: "$18.00", style: "WALK-ARCH-001", portfolio: "Women Walking", status: "开启", targetingType: "手动广告", lastApplied: "2026-12-08 11:20:00", items: [11] },
+        { id: "cmp-14", name: "SP · 加拿大健步鞋 · 自动投放", adType: "SP", site: "CA / demo-store", budget: "$22.00", style: "WALK-CLOUD-002", portfolio: "Women Walking", status: "开启", targetingType: "自动广告", lastApplied: "2026-12-08 11:30:00", items: [] }
       ];
 
       let operationLogs = [
+        { name: "北美库存联动启停 · 含US库存示例", action: "新增", before: "—", after: "类型：商品优化；适用站点：US、CA、MX；计算US库存：是；规则数：2", time: "2026-12-08 10:00:00", operator: "Dylan.Shi" },
         { name: "高花费无转化 · 降低关键词竞价", action: "修改", before: "管理员：无；状态：进行中", after: "管理员：Mia.Zhou、Kevin.Li；状态：进行中", time: "2026-11-10 10:15:00", operator: "Dylan.Shi" },
         { name: "顶部广告位效率优化", action: "修改", before: "管理员：无", after: "管理员：Dylan.Shi", time: "2026-11-11 14:20:00", operator: "Lisa.Wang" },
         { name: "夜间预算分配 · 分时预算", action: "新增", before: "—", after: "类型：分时预算；适用站点：US；管理员：Dylan.Shi", time: "2026-11-12 10:00:00", operator: "Mia.Zhou" }
@@ -1057,6 +1120,7 @@
       let campaignView = null;
       let adminPickerOpen = false, adminQuery = "";
       let notifyPickerOpen = false, notifyQuery = "";
+      let sitePickerOpen = false, siteQuery = "";
 
       // 弹窗1（应用广告活动）与弹窗2（二次确认）状态
       const applyState = {
@@ -1134,7 +1198,7 @@
           </div>
           <div id="extra-filters" ${state.extraOpen ? "" : "hidden"}>
             <div class="extra-filter-row">
-              <select id="filter-site" aria-label="适用站点"><option value="">全部适用站点</option>${options(["US", "CA", "DE", "UK", "FR"], state.site)}</select>
+              <select id="filter-site" aria-label="适用站点"><option value="">全部适用站点</option>${options(SITES, state.site)}</select>
               <select id="filter-person-type" aria-label="人员维度">
                 <option value="creator" ${state.personType === "creator" ? "selected" : ""}>创建人</option>
                 <option value="modifier" ${state.personType === "modifier" ? "selected" : ""}>修改人</option>
@@ -1180,7 +1244,7 @@
           if (state.q && !t.name.toLowerCase().includes(state.q.toLowerCase())) return false;
           if (state.type && t.type !== state.type) return false;
           if (state.status && state.status !== (t.on ? "进行中" : "已暂停")) return false;
-          if (state.site && t.site !== state.site) return false;
+          if (state.site && !getTemplateSites(t).includes(state.site)) return false;
           if (state.person) {
             if (state.personType === "creator" && t.creator !== state.person) return false;
             if (state.personType === "modifier" && t.modifier !== state.person) return false;
@@ -1219,7 +1283,7 @@
                       <td>${esc(t.type)}</td>
                       <td>${t.on ? "进行中" : "已暂停"}</td>
                       <td>—</td>
-                      <td>${esc(t.site)}</td>
+                      <td>${esc(formatSites(t))}</td>
                       <td><button class="text" data-count="${t.id}">${count}</button></td>
                       <td>${renderAdminCell(t.admins)}</td>
                       <td>${esc(t.creator || "—")}</td>
@@ -1326,7 +1390,10 @@
 
       // 模板设置页（新增/编辑/查看/复制）及管理员字段
       function defaultBlock(type) {
-        return { action: (actions[type] || ["提高预算"])[0], mode: "按%", amount: "", limit: "", sync: true, range: "昨天", excludeOn: false, exclude: "3", scope: "MSKU", position: "搜索结果顶部（首页）", negative: "精准否定", destination: "搜索词所属的广告组", groups: [[{ metric: "点击量", op: ">=", value: "10.00" }, { metric: "广告订单量", op: "<=", value: "20.00" }]] };
+        const defaultGroups = type === "商品优化"
+          ? [[{ metric: "MSKU FBA可售", op: "<=", value: "3" }]]
+          : [[{ metric: "点击量", op: ">=", value: "10.00" }, { metric: "广告订单量", op: "<=", value: "20.00" }]];
+        return { action: (actions[type] || ["提高预算"])[0], mode: "按%", amount: "", limit: "", sync: true, range: "昨天", excludeOn: false, exclude: "3", scope: "MSKU", position: "搜索结果顶部（首页）", negative: "精准否定", destination: "搜索词所属的广告组", includeUsInventory: false, groups: defaultGroups };
       }
       function makeRule(type, sub) {
         return { name: "", object: sub || ({ "商品优化": "商品", "广告活动优化": "广告活动", "广告位优化": "广告位", "搜索词优化": "搜索词-词", "投放优化": "投放-关键词" }[type] || "广告活动"), blocks: [defaultBlock(type)] };
@@ -1336,11 +1403,13 @@
         const t = id ? getTemplateById(id) : null;
         const resolvedType = type || t.type;
         const rawNotif = t?.notification || "不通知";
+        const initialSites = getTemplateSites(t);
         draft = {
           id: copy ? null : t?.id,
           type: resolvedType,
           name: copy ? (t.name + "-复制") : (t?.name || ""),
-          site: t?.site || "",
+          sites: initialSites,
+          site: initialSites.join("、"),
           notification: rawNotif === "执行完通知" ? "运行完通知" : rawNotif,
           notifyUsers: t?.notifyUsers ? structuredClone(t.notifyUsers) : [currentUser],
           execution: t?.execution || "",
@@ -1359,6 +1428,8 @@
         adminQuery = "";
         notifyPickerOpen = false;
         notifyQuery = "";
+        sitePickerOpen = false;
+        siteQuery = "";
         state.menu = false;
         page = "template";
         if (t && !isDaypartingType(draft.type) && !draft.rules.length) {
@@ -1368,6 +1439,7 @@
           if (draft.type === "商品优化") {
             r.name = "库存不足-暂停";
             r.blocks[0].action = "暂停";
+            r.blocks[0].includeUsInventory = false;
             r.blocks[0].groups = [[{ metric: "MSKU FBA可售", op: "<=", value: "3" }]];
             const r2 = structuredClone(r);
             r2.name = "库存恢复-开启";
@@ -1390,7 +1462,7 @@
       const adminCheckSvg = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.2 8.4l3.1 3.1L12.8 4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
       function renderCollapsedPickerCore(cfg) {
-        const { prefix, selected, query, open, placeholder, isReadOnly, readonlyEmpty = '<span class="muted" style="padding-left:4px">—</span>' } = cfg;
+        const { prefix, items = users.map(u => u.name), emptyText = "无匹配成员", selected, query, open, placeholder, isReadOnly, readonlyEmpty = '<span class="muted" style="padding-left:4px">—</span>' } = cfg;
         if (isReadOnly) {
           const readonlyTags = selected.length
             ? `<span class="admin-tag"><span class="admin-tag-label">${esc(selected[0])}</span></span>${selected.length > 1 ? `<span class="admin-tag admin-tag-count" title="${esc(selected.slice(1).join("、"))}">+ ${selected.length - 1}</span>` : ""}`
@@ -1398,19 +1470,19 @@
           return `<div class="admin-picker readonly"><div class="admin-box readonly" title="${esc(selected.join("、"))}">${readonlyTags}</div></div>`;
         }
         const q = query.trim().toLowerCase();
-        const filtered = users.filter(u => !q || u.name.toLowerCase().includes(q));
+        const filtered = items.filter(name => !q || name.toLowerCase().includes(q));
         const collapsedTags = selected.length
           ? `<span class="admin-tag" title="${esc(selected[0])}"><span class="admin-tag-label">${esc(selected[0])}</span><button type="button" data-remove-${prefix}="${esc(selected[0])}" aria-label="移除${esc(selected[0])}">×</button></span>${selected.length > 1 ? `<span class="admin-tag admin-tag-count" title="${esc(selected.slice(1).join("、"))}">+ ${selected.length - 1}</span>` : ""}`
           : "";
-        return `<div class="admin-picker ${open ? "open" : ""} ${selected.length ? "has-value" : ""}" id="${prefix}-picker"><div class="admin-box" id="${prefix}-box" title="${esc(selected.join("、"))}">${collapsedTags}<input class="admin-search-input" id="${prefix}-search" value="${esc(query)}" placeholder="${selected.length ? "" : placeholder}" autocomplete="off" /></div><span class="admin-suffix"><span class="admin-caret">${adminCaretSvg}</span>${selected.length ? `<button type="button" class="admin-clear" id="${prefix}-clear" title="清空" aria-label="清空">${adminClearSvg}</button>` : ""}</span>${open ? `<div class="admin-popover"><div class="admin-menu" id="${prefix}-menu">${filtered.length ? filtered.map(u => {
-          const checked = selected.includes(u.name);
-          return `<button type="button" class="admin-menu-item ${checked ? "selected" : ""}" data-pick-${prefix}="${esc(u.name)}"><span>${esc(u.name)}</span>${checked ? `<span class="admin-check" aria-hidden="true">${adminCheckSvg}</span>` : ""}</button>`;
-        }).join("") : '<div class="muted" style="padding:12px 20px;text-align:center;font-size:12px">无匹配成员</div>'}</div></div>` : ""}</div>`;
+        return `<div class="admin-picker ${open ? "open" : ""} ${selected.length ? "has-value" : ""}" id="${prefix}-picker"><div class="admin-box" id="${prefix}-box" title="${esc(selected.join("、"))}">${collapsedTags}<input class="admin-search-input" id="${prefix}-search" value="${esc(query)}" placeholder="${selected.length ? "" : placeholder}" autocomplete="off" /></div><span class="admin-suffix"><span class="admin-caret">${adminCaretSvg}</span>${selected.length ? `<button type="button" class="admin-clear" id="${prefix}-clear" title="清空" aria-label="清空">${adminClearSvg}</button>` : ""}</span>${open ? `<div class="admin-popover"><div class="admin-menu" id="${prefix}-menu">${filtered.length ? filtered.map(name => {
+          const checked = selected.includes(name);
+          return `<button type="button" class="admin-menu-item ${checked ? "selected" : ""}" data-pick-${prefix}="${esc(name)}"><span>${esc(name)}</span>${checked ? `<span class="admin-check" aria-hidden="true">${adminCheckSvg}</span>` : ""}</button>`;
+        }).join("") : `<div class="muted" style="padding:12px 20px;text-align:center;font-size:12px">${esc(emptyText)}</div>`}</div></div>` : ""}</div>`;
       }
 
       function bindCollapsedPickerCore(cfg) {
-        if (readOnly) return;
-        const { prefix, getList, setList, getOpen, setOpen, getQuery, setQuery, refreshFn } = cfg;
+        if (readOnly || cfg.disabled) return;
+        const { prefix, getList, setList, getOpen, setOpen, getQuery, setQuery, refreshFn, onChange } = cfg;
         const box = document.getElementById(`${prefix}-box`);
         const search = document.getElementById(`${prefix}-search`);
         if (!box || !search) return;
@@ -1447,6 +1519,7 @@
           const list = getList();
           if (e.key === "Backspace" && !getQuery() && list.length) {
             list.pop();
+            if (onChange) onChange(list);
             refreshFn();
             focusInput();
           }
@@ -1454,7 +1527,9 @@
         document.querySelectorAll(`[data-remove-${prefix}]`).forEach(btn => btn.onclick = e => {
           e.stopPropagation();
           const name = btn.getAttribute(`data-remove-${prefix}`);
-          setList(getList().filter(x => x !== name));
+          const next = getList().filter(x => x !== name);
+          setList(next);
+          if (onChange) onChange(next);
           refreshFn();
           if (getOpen()) focusInput();
         });
@@ -1464,6 +1539,7 @@
           const list = getList();
           const idx = list.indexOf(name);
           if (idx >= 0) list.splice(idx, 1); else list.push(name);
+          if (onChange) onChange(list);
           refreshFn();
           focusInput();
         });
@@ -1472,19 +1548,68 @@
           e.stopPropagation();
           setList([]);
           setQuery("");
+          if (onChange) onChange([]);
           refreshFn();
           if (getOpen()) focusInput();
         };
       }
 
+      function renderSiteFieldHTML(disabled = false) {
+        const selected = getTemplateSites(draft);
+        return `<div class="original-field"><label class="req">适用站点</label>${renderCollapsedPickerCore({
+          prefix: "site", items: SITES, emptyText: "无匹配站点", selected, query: siteQuery, open: sitePickerOpen && !disabled, placeholder: "请选择适用站点", isReadOnly: readOnly || disabled
+        })}</div>`;
+      }
+
+      function refreshSiteField(disabled = false) {
+        const container = document.getElementById("site-field-slot");
+        if (!container) return;
+        const prevScroll = document.getElementById("site-menu")?.scrollTop || 0;
+        container.innerHTML = renderSiteFieldHTML(disabled);
+        const nextMenu = document.getElementById("site-menu");
+        if (nextMenu && prevScroll) nextMenu.scrollTop = prevScroll;
+        bindSiteFieldEvents(disabled);
+      }
+
+      function bindSiteFieldEvents(disabled = false) {
+        bindCollapsedPickerCore({
+          prefix: "site",
+          disabled,
+          getList: () => draft.sites || (draft.sites = getTemplateSites(draft)),
+          setList: v => { draft.sites = v; },
+          getOpen: () => sitePickerOpen,
+          setOpen: v => { sitePickerOpen = v; },
+          getQuery: () => siteQuery,
+          setQuery: v => { siteQuery = v; },
+          refreshFn: () => refreshSiteField(disabled),
+          onChange: nextList => {
+            draft.sites = nextList;
+            draft.site = nextList.join("、");
+            if (draft.type === "商品优化" && !hasCaOrMx(draft)) {
+              let cleared = false;
+              (draft.rules || []).forEach(r => (r.blocks || []).forEach(b => {
+                if (b.includeUsInventory) {
+                  b.includeUsInventory = false;
+                  cleared = true;
+                }
+              }));
+              if (cleared) showToast("当前适用站点不含 CA/MX，已自动取消规则中的「计算US库存」", "info");
+            }
+            const savedRulesEl = document.querySelector(".saved-rules");
+            if (savedRulesEl && draft && !isDaypartingType(draft.type)) {
+              savedRulesEl.innerHTML = draft.rules.map(renderSavedRule).join("");
+              document.querySelectorAll("[data-rule-edit]").forEach(b => b.onclick = () => openRule(Number(b.dataset.ruleEdit)));
+              document.querySelectorAll("[data-rule-delete]").forEach(b => b.onclick = () => confirmBox("提示", "确定删除此规则？", () => { draft.rules.splice(Number(b.dataset.ruleDelete), 1); templatePage(); }));
+            }
+          }
+        });
+      }
+
       function renderAdminFieldHTML() {
         const selected = draft.admins || [];
-        const hint = readOnly
-          ? "除创建人、修改人及其上级外，被设为管理员的成员也可对该模板执行编辑、启停、应用、删除及待确认任务确认。"
-          : "选填。除创建人、修改人及其上级外，被设为管理员的成员也可对该模板执行编辑、启停、应用、删除及待确认任务确认。";
         return `<div class="original-field"><label>管理员</label>${renderCollapsedPickerCore({
           prefix: "admin", selected, query: adminQuery, open: adminPickerOpen, placeholder: "请选择管理员", isReadOnly: readOnly
-        })}<div class="field-hint">${hint}</div></div>`;
+        })}</div>`;
       }
 
       function refreshAdminField() {
@@ -1574,7 +1699,8 @@
         return text;
       }
       function renderSavedRule(r, i) {
-        return `<article class="exact-rule"><div class="recall-header"><div class="recall-title"><span>${esc(r.name)}</span><span class="recall-target">执行对象：${esc(r.object)}</span></div>${!readOnly ? `<div class="recall-actions"><button data-rule-edit="${i}" aria-label="编辑规则${esc(r.name)}" title="编辑">${pencilSvg}</button><button data-rule-delete="${i}" aria-label="删除规则${esc(r.name)}" title="删除">${trashSvg}</button></div>` : ""}</div><div class="recall-body">${r.blocks.map(b => `<div class="recall-row"><div class="recall-summary"><div class="recall-name">${draft.type === "商品优化" ? esc(b.scope) : esc(b.action)}</div><div class="recall-description">${esc(blockDescription(b, r.object))}</div></div><div class="recall-range"><div>计算${b.range === "昨天" ? "1" : b.range.replace(/[^0-9]/g, "")}天数据</div><div class="recall-caption">${esc(b.range + (b.excludeOn ? "，排除近" + b.exclude + "天" : ""))}</div></div><span class="recall-or">或</span><div class="recall-conditions">${b.groups.map(g => `<div class="recall-condition">${g.map(c => esc(c.metric) + esc(c.op) + esc(humanNumber(c.value))).join(" 且 ")}</div>`).join("")}</div></div>`).join("")}</div></article>`;
+        const showUsInv = draft.type === "商品优化" && hasCaOrMx(draft);
+        return `<article class="exact-rule"><div class="recall-header"><div class="recall-title"><span>${esc(r.name)}</span><span class="recall-target">执行对象：${esc(r.object)}</span></div>${!readOnly ? `<div class="recall-actions"><button data-rule-edit="${i}" aria-label="编辑规则${esc(r.name)}" title="编辑">${pencilSvg}</button><button data-rule-delete="${i}" aria-label="删除规则${esc(r.name)}" title="删除">${trashSvg}</button></div>` : ""}</div><div class="recall-body">${r.blocks.map(b => `<div class="recall-row"><div class="recall-summary"><div class="recall-name">${draft.type === "商品优化" ? esc(b.scope) : esc(b.action)}</div><div class="recall-description">${esc(blockDescription(b, r.object))}</div></div><div class="recall-range"><div>计算${b.range === "昨天" ? "1" : b.range.replace(/[^0-9]/g, "")}天数据</div><div class="recall-caption">${esc(b.range + (b.excludeOn ? "，排除近" + b.exclude + "天" : ""))}</div>${showUsInv ? `<div class="us-inv-badge ${b.includeUsInventory ? "" : "muted-badge"}">${b.includeUsInventory ? "计算US库存（仅 CA/MX 生效）" : "库存计算：仅本站点"}</div>` : ""}</div>${b.groups.length > 1 ? '<span class="recall-or">或</span>' : '<span aria-hidden="true"></span>'}<div class="recall-conditions">${b.groups.map(g => `<div class="recall-condition">${g.map(c => esc(c.metric) + esc(c.op) + esc(humanNumber(c.value))).join(" 且 ")}</div>`).join("")}</div></div>`).join("")}</div></article>`;
       }
 
       // 分时出单分析与按模型生成（融合自 order-analysis-demo.html）
@@ -2348,7 +2474,7 @@
                 <label class="exclude-line"><input type="checkbox" id="exclude-date" ${draft.excludeDate ? "checked" : ""} /> 排除日期</label>
                 ${draft.excludeDate ? dpRenderExclusionsHTML(dp) : ""}
               </div>
-              <div class="original-field"><label class="req">适用站点</label><select id="template-site" ${existingSiteDisabled ? "disabled" : ""}><option value="">请选择</option>${options(["US", "CA", "DE", "UK", "FR"], draft.site)}</select></div>
+              <div id="site-field-slot">${renderSiteFieldHTML(existingSiteDisabled)}</div>
               <div id="notify-field-slot">${renderNotifyFieldHTML()}</div>
               <div id="admin-field-slot">${renderAdminFieldHTML()}</div>
             </div>
@@ -2409,12 +2535,12 @@
           oaRenderTables();
           bindOaSectionEvents();
         }
+        bindSiteFieldEvents(existingSiteDisabled);
         bindAdminFieldEvents();
         bindNotifyFieldEvents();
         if (readOnly) return;
 
         $("#template-name").oninput = e => draft.name = e.target.value;
-        $("#template-site").onchange = e => draft.site = e.target.value;
         document.querySelectorAll("[name=valid]").forEach(r => r.onchange = () => { draft.dateMode = r.value; templatePage(); });
         $("#exclude-date").onchange = e => {
           draft.excludeDate = e.target.checked;
@@ -2548,7 +2674,7 @@
                 ${draft.dateMode === "指定日期" ? `<div class="date-line"><input type="date" id="start" value="${esc(draft.start)}" /> 至 <input type="date" id="end" value="${esc(draft.end)}" /></div>` : ""}
                 <label class="exclude-line"><input type="checkbox" id="exclude-date" ${draft.excludeDate ? "checked" : ""} /> 排除日期</label>
               </div>
-              <div class="original-field"><label class="req">适用站点</label><select id="template-site" ${existingSiteDisabled ? "disabled" : ""}><option value="">请选择</option>${options(["US", "CA", "DE", "UK", "FR"], draft.site)}</select></div>
+              <div id="site-field-slot">${renderSiteFieldHTML(existingSiteDisabled)}</div>
               <div id="notify-field-slot">${renderNotifyFieldHTML()}</div>
               <div class="original-field"><label>执行方式</label><select id="execution"><option value="">请选择</option>${options(["自动执行", "人工确认"], draft.execution)}</select></div>
               <div id="admin-field-slot">${renderAdminFieldHTML()}</div>
@@ -2568,11 +2694,11 @@
 
         $(".crumb").innerHTML = "效率工具 / 优化规则 <span>/ " + (readOnly ? "查看优化规则" : (draft.id ? "编辑优化规则" : "创建优化规则")) + "</span>";
         $("#cancel-template").onclick = () => { closeOaEditPopover(); closeOaModelModal(); draft = null; $(".crumb").innerHTML = "效率工具 <span>/ 自动化规则</span>"; render(); };
+        bindSiteFieldEvents(existingSiteDisabled);
         bindAdminFieldEvents();
         bindNotifyFieldEvents();
         if (readOnly) return;
         $("#template-name").oninput = e => draft.name = e.target.value;
-        $("#template-site").onchange = e => draft.site = e.target.value;
         $("#execution").onchange = e => draft.execution = e.target.value;
         document.querySelectorAll("[name=valid]").forEach(e => e.onchange = () => { draft.dateMode = e.value; templatePage(); });
         $("#exclude-date").onchange = e => { draft.excludeDate = e.target.checked; templatePage(); };
@@ -2610,7 +2736,8 @@
       function drawRule() {
         const type = draft.type;
         const metricsForType = type === "商品优化" ? [...productMetrics, ...metrics] : metrics;
-        $("#modal-root").innerHTML = `<div class="drawer-backdrop"><section class="rule-drawer" role="dialog" aria-modal="true" aria-label="新增规则"><header><span>${ruleIndex >= 0 ? "编辑" : "新增"}规则：${esc(ruleDraft.name || "未命名规则")}</span><button class="close" id="rule-close">×</button></header><div class="drawer-scroll"><div class="rule-basics"><div><label class="req">规则名称</label><input id="rule-name" placeholder="请输入规则名称" value="${esc(ruleDraft.name)}" /></div><div><label class="req">执行对象</label><select id="rule-object" ${objectOptions().length === 1 ? "disabled" : ""}>${options(objectOptions(), ruleDraft.object)}</select></div></div>${ruleDraft.blocks.map((b, i) => `<div class="original-block"><div class="block-heading"><b>规则${i + 1}</b><span class="spacer"></span><button class="text" data-copy-block="${i}" title="复制规则">▢</button><button class="text danger" data-remove-block="${i}" ${ruleDraft.blocks.length === 1 ? "disabled" : ""} title="删除规则">⌫</button></div><div class="block-body"><label>执行操作</label><div class="original-action">${type === "商品优化" ? `<select data-block="${i}" data-key="scope">${options(["MSKU", "SKC", "Style"], b.scope)}</select><span>执行</span>` : ""}<select data-action="${i}">${options(actions[type] || ["提高预算", "降低预算", "暂停"], b.action)}</select>${/提高|降低/.test(b.action) && type !== "广告位优化" ? `<select class="mode" data-block="${i}" data-key="mode">${options(["按%", "按金额"], b.mode)}</select><input type="number" data-block="${i}" data-key="amount" value="${esc(b.amount)}" placeholder="请输入" /><span>${b.mode === "按%" ? "%" : ""}</span><span>${b.action.startsWith("提高") ? "最高不超过" : "最低不低于"}</span><input type="number" data-block="${i}" data-key="limit" value="${esc(b.limit)}" placeholder="限制值" /><label class="sync"><input type="checkbox" data-sync="${i}" ${b.sync ? "checked" : ""} /> 同步修改基准${type === "广告活动优化" ? "预算" : "竞价"}</label>` : ""}${type === "广告位优化" ? `<select data-block="${i}" data-key="position">${options(["搜索结果顶部（首页）", "商品页面"], b.position)}</select><input type="number" data-block="${i}" data-key="amount" value="${esc(b.amount)}" placeholder="请输入" /><span>个百分点</span>` : ""}${type === "搜索词优化" ? `${ruleDraft.object !== "搜索词-ASIN" ? `<select data-block="${i}" data-key="negative">${options(["精准否定", "词组否定"], b.negative)}</select>` : ""}<span>否定到</span><select class="destination" data-block="${i}" data-key="destination">${options(["搜索词所属的广告组", "搜索词所属的广告活动的全部广告组", "指定广告组"], b.destination)}</select>${b.destination === "指定广告组" ? `<button data-target="${i}">选择广告组</button><span>${esc(b.target || "")}</span>` : ""}` : ""}</div><label class="req">数据范围</label><div class="original-range"><select data-block="${i}" data-key="range">${options(["昨天", "过去3天", "过去5天", "过去7天", "过去10天", "过去14天", "过去21天", "过去30天", "过去60天", "过去90天"], b.range)}</select><label><input type="checkbox" data-exclude="${i}" ${b.excludeOn ? "checked" : ""} /> 排除近</label><select class="exclude" data-block="${i}" data-key="exclude" ${b.excludeOn ? "" : "disabled"}><option value="">请选择</option>${options(["1", "2", "3", "5", "7"], b.excludeOn ? b.exclude : "")}</select><span>天</span></div><label>指标条件</label>${b.groups.map((g, j) => `${j ? '<div class="group-or">或</div>' : ""}<div class="original-condition-group"><div class="group-delete"><button class="text danger" data-remove-group="${i}:${j}" ${b.groups.length === 1 ? "disabled" : ""}>删除分组</button></div>${g.map((c, k) => `<div class="original-condition"><span class="and">${k ? "&" : ""}</span><select data-cond="${i}:${j}:${k}" data-key="metric">${options(metricsForType, c.metric)}</select><select class="operator" data-cond="${i}:${j}:${k}" data-key="op">${options([">=", "<=", ">", "<", "="], c.op)}</select><input type="number" data-cond="${i}:${j}:${k}" data-key="value" value="${esc(c.value)}" /><button class="text danger" data-remove-cond="${i}:${j}:${k}" ${g.length === 1 ? "disabled" : ""}>删除条件</button></div>`).join("")}<button class="add-condition" data-add-cond="${i}:${j}">新增条件</button></div>`).join("")}<button data-add-group="${i}" style="margin-top:12px">新增条件组</button></div></div>`).join("")}<button class="add-block" id="add-block">＋添加规则</button></div><footer><button id="rule-cancel">取消</button><span class="spacer"></span><button id="rule-clear">清空</button><button class="primary" id="rule-confirm">确定</button></footer></section></div>`;
+        const showUsInventory = type === "商品优化" && hasCaOrMx(draft);
+        $("#modal-root").innerHTML = `<div class="drawer-backdrop"><section class="rule-drawer" role="dialog" aria-modal="true" aria-label="新增规则"><header><span>${ruleIndex >= 0 ? "编辑" : "新增"}规则：${esc(ruleDraft.name || "未命名规则")}</span><button class="close" id="rule-close">×</button></header><div class="drawer-scroll"><div class="rule-basics"><div><label class="req">规则名称</label><input id="rule-name" placeholder="请输入规则名称" value="${esc(ruleDraft.name)}" /></div><div><label class="req">执行对象</label><select id="rule-object" ${objectOptions().length === 1 ? "disabled" : ""}>${options(objectOptions(), ruleDraft.object)}</select></div></div>${ruleDraft.blocks.map((b, i) => `<div class="original-block"><div class="block-heading"><b>规则${i + 1}</b><span class="spacer"></span><button class="text" data-copy-block="${i}" title="复制规则">▢</button><button class="text danger" data-remove-block="${i}" ${ruleDraft.blocks.length === 1 ? "disabled" : ""} title="删除规则">⌫</button></div><div class="block-body"><label>执行操作</label><div class="original-action">${type === "商品优化" ? `<select data-block="${i}" data-key="scope">${options(["MSKU", "SKC", "Style"], b.scope)}</select><span>执行</span>` : ""}<select data-action="${i}">${options(actions[type] || ["提高预算", "降低预算", "暂停"], b.action)}</select>${/提高|降低/.test(b.action) && type !== "广告位优化" ? `<select class="mode" data-block="${i}" data-key="mode">${options(["按%", "按金额"], b.mode)}</select><input type="number" data-block="${i}" data-key="amount" value="${esc(b.amount)}" placeholder="请输入" /><span>${b.mode === "按%" ? "%" : ""}</span><span>${b.action.startsWith("提高") ? "最高不超过" : "最低不低于"}</span><input type="number" data-block="${i}" data-key="limit" value="${esc(b.limit)}" placeholder="限制值" /><label class="sync"><input type="checkbox" data-sync="${i}" ${b.sync ? "checked" : ""} /> 同步修改基准${type === "广告活动优化" ? "预算" : "竞价"}</label>` : ""}${type === "广告位优化" ? `<select data-block="${i}" data-key="position">${options(["搜索结果顶部（首页）", "商品页面"], b.position)}</select><input type="number" data-block="${i}" data-key="amount" value="${esc(b.amount)}" placeholder="请输入" /><span>个百分点</span>` : ""}${type === "搜索词优化" ? `${ruleDraft.object !== "搜索词-ASIN" ? `<select data-block="${i}" data-key="negative">${options(["精准否定", "词组否定"], b.negative)}</select>` : ""}<span>否定到</span><select class="destination" data-block="${i}" data-key="destination">${options(["搜索词所属的广告组", "搜索词所属的广告活动的全部广告组", "指定广告组"], b.destination)}</select>${b.destination === "指定广告组" ? `<button data-target="${i}">选择广告组</button><span>${esc(b.target || "")}</span>` : ""}` : ""}</div><label class="req">数据范围</label><div class="original-range"><select data-block="${i}" data-key="range">${options(["昨天", "过去3天", "过去5天", "过去7天", "过去10天", "过去14天", "过去21天", "过去30天", "过去60天", "过去90天"], b.range)}</select><label><input type="checkbox" data-exclude="${i}" ${b.excludeOn ? "checked" : ""} /> 排除近</label><select class="exclude" data-block="${i}" data-key="exclude" ${b.excludeOn ? "" : "disabled"}><option value="">请选择</option>${options(["1", "2", "3", "5", "7"], b.excludeOn ? b.exclude : "")}</select><span>天</span></div><label>指标条件</label>${b.groups.map((g, j) => `${j ? '<div class="group-or">或</div>' : ""}<div class="original-condition-group"><div class="group-delete"><button class="text danger" data-remove-group="${i}:${j}" ${b.groups.length === 1 ? "disabled" : ""}>删除分组</button></div>${g.map((c, k) => `<div class="original-condition"><span class="and">${k ? "&" : ""}</span><select data-cond="${i}:${j}:${k}" data-key="metric">${options(metricsForType, c.metric)}</select><select class="operator" data-cond="${i}:${j}:${k}" data-key="op">${options([">=", "<=", ">", "<", "="], c.op)}</select><input type="number" data-cond="${i}:${j}:${k}" data-key="value" value="${esc(c.value)}" /><button class="text danger" data-remove-cond="${i}:${j}:${k}" ${g.length === 1 ? "disabled" : ""}>删除条件</button></div>`).join("")}<button class="add-condition" data-add-cond="${i}:${j}">新增条件</button></div>`).join("")}<button data-add-group="${i}" style="margin-top:12px">新增条件组</button>${showUsInventory ? `<div class="us-inv-field"><label class="us-inv-label">库存计算</label><label class="us-inv-check"><input type="checkbox" data-us-inv="${i}" ${b.includeUsInventory ? "checked" : ""} /><span>计算US库存</span></label><div class="field-hint">勾选后，CA或MX的FBA可售库存=本站点+US的FBA可售库存合计，该逻辑仅对 CA、MX 站点生效。</div></div>` : ""}</div></div>`).join("")}<button class="add-block" id="add-block">＋添加规则</button></div><footer><button id="rule-cancel">取消</button><span class="spacer"></span><button id="rule-clear">清空</button><button class="primary" id="rule-confirm">确定</button></footer></section></div>`;
 
         $("#rule-close").onclick = $("#rule-cancel").onclick = () => $("#modal-root").innerHTML = "";
         $("#rule-name").oninput = e => {
@@ -2622,12 +2749,13 @@
         document.querySelectorAll("[data-action]").forEach(e => e.onchange = () => { ruleDraft.blocks[+e.dataset.action].action = e.value; drawRule(); });
         document.querySelectorAll("[data-sync]").forEach(e => e.onchange = () => ruleDraft.blocks[+e.dataset.sync].sync = e.checked);
         document.querySelectorAll("[data-exclude]").forEach(e => e.onchange = () => { ruleDraft.blocks[+e.dataset.exclude].excludeOn = e.checked; drawRule(); });
+        document.querySelectorAll("[data-us-inv]").forEach(e => e.onchange = () => { ruleDraft.blocks[+e.dataset.usInv].includeUsInventory = e.checked; });
         document.querySelectorAll("[data-cond]").forEach(e => e.onchange = () => { const [i, j, k] = e.dataset.cond.split(":"); ruleDraft.blocks[i].groups[j][k][e.dataset.key] = e.value; });
         document.querySelectorAll("[data-copy-block]").forEach(e => e.onclick = () => { ruleDraft.blocks.push(structuredClone(ruleDraft.blocks[+e.dataset.copyBlock])); drawRule(); });
         document.querySelectorAll("[data-remove-block]").forEach(e => e.onclick = () => { ruleDraft.blocks.splice(+e.dataset.removeBlock, 1); drawRule(); });
-        document.querySelectorAll("[data-add-group]").forEach(e => e.onclick = () => { ruleDraft.blocks[+e.dataset.addGroup].groups.push([{ metric: "点击量", op: ">=", value: "10.00" }]); drawRule(); });
+        document.querySelectorAll("[data-add-group]").forEach(e => e.onclick = () => { ruleDraft.blocks[+e.dataset.addGroup].groups.push([type === "商品优化" ? { metric: "MSKU FBA可售", op: "<=", value: "3" } : { metric: "点击量", op: ">=", value: "10.00" }]); drawRule(); });
         document.querySelectorAll("[data-remove-group]").forEach(e => e.onclick = () => { const [i, j] = e.dataset.removeGroup.split(":"); ruleDraft.blocks[i].groups.splice(+j, 1); drawRule(); });
-        document.querySelectorAll("[data-add-cond]").forEach(e => e.onclick = () => { const [i, j] = e.dataset.addCond.split(":"); ruleDraft.blocks[i].groups[j].push({ metric: "点击量", op: ">=", value: "10.00" }); drawRule(); });
+        document.querySelectorAll("[data-add-cond]").forEach(e => e.onclick = () => { const [i, j] = e.dataset.addCond.split(":"); ruleDraft.blocks[i].groups[j].push(type === "商品优化" ? { metric: "MSKU FBA可售", op: "<=", value: "3" } : { metric: "点击量", op: ">=", value: "10.00" }); drawRule(); });
         document.querySelectorAll("[data-remove-cond]").forEach(e => e.onclick = () => { const [i, j, k] = e.dataset.removeCond.split(":"); ruleDraft.blocks[i].groups[j].splice(+k, 1); drawRule(); });
         document.querySelectorAll("[data-target]").forEach(e => e.onclick = () => { ruleDraft.blocks[+e.dataset.target].target = "演示店铺 / 演示广告组"; drawRule(); });
         document.querySelectorAll("input[data-block], input[data-cond]").forEach(e => e.oninput = e.onchange);
@@ -2636,6 +2764,11 @@
         $("#rule-confirm").onclick = () => {
           document.querySelectorAll("[data-block]").forEach(e => ruleDraft.blocks[+e.dataset.block][e.dataset.key] = e.value);
           document.querySelectorAll("[data-cond]").forEach(e => { const [i, j, k] = e.dataset.cond.split(":"); ruleDraft.blocks[i].groups[j][k][e.dataset.key] = e.value; });
+          if (showUsInventory) {
+            document.querySelectorAll("[data-us-inv]").forEach(e => { ruleDraft.blocks[+e.dataset.usInv].includeUsInventory = e.checked; });
+          } else {
+            ruleDraft.blocks.forEach(b => { b.includeUsInventory = false; });
+          }
           if (!ruleDraft.name.trim()) { showToast("规则名称未填写，请填写后再确定", "warn"); $("#rule-name").focus(); return; }
           if (ruleDraft.blocks.some(b => (/提高|降低/.test(b.action) && (!b.amount || Number(b.amount) <= 0)) || b.groups.some(g => g.some(c => c.value === "")) || (b.excludeOn && !b.exclude) || (b.destination === "指定广告组" && !b.target))) {
             showToast("有未填写完整的规则，请补充完整", "warn"); return;
@@ -2649,7 +2782,8 @@
 
       function saveTemplate(apply) {
         const isDp = isDaypartingType(draft.type);
-        if (!draft.name.trim() || !draft.site) { showToast("模板名称、适用站点未填写，请完善", "warn"); return; }
+        const siteList = getTemplateSites(draft);
+        if (!draft.name.trim() || !siteList.length) { showToast("模板名称、适用站点未填写，请完善", "warn"); return; }
         if (!isDp && !draft.execution) { showToast("请选择执行方式", "warn"); return; }
         if (!isDp && !draft.rules.length) { showToast("请至少设置一个规则", "warn"); return; }
         if (draft.dateMode === "指定日期" && (!draft.start || !draft.end)) { showToast("请填写完整有效日期", "warn"); return; }
@@ -2675,20 +2809,25 @@
           }
         }
         if (templates.some(t => t.id !== draft.id && t.name === draft.name)) { showToast("模板名已存在，请进行修改", "warn"); return; }
+        if (draft.type === "商品优化" && !hasCaOrMx({ sites: siteList })) {
+          draft.rules.forEach(r => (r.blocks || []).forEach(b => { b.includeUsInventory = false; }));
+        }
         let t = draft.id ? getTemplateById(draft.id) : null;
         if (t && !canOperateTemplate(t)) { denyTemplateAction(); return; }
         const now = nowStr();
         const isNew = !t;
-        const prevSnapshot = t ? `类型：${t.type}；管理员：${formatAdmins(t.admins)}；规则数：${t.rules || 1}` : "—";
+        const prevUsInv = t && t.type === "商品优化" && hasCaOrMx(t) ? `；计算US库存：${getUsInvSummary(t.originalRules || [])}` : "";
+        const prevSnapshot = t ? `类型：${t.type}；适用站点：${formatSites(t)}；管理员：${formatAdmins(t.admins)}${prevUsInv}；规则数：${t.rules || 1}` : "—";
         if (!t) {
           t = { id: Date.now(), on: true, creator: currentUser, createdAt: now };
           templates.unshift(t);
         }
+        const usInvAfter = draft.type === "商品优化" && hasCaOrMx({ sites: siteList }) ? `；计算US库存：${getUsInvSummary(draft.rules)}` : "";
         const dpSummary = isDp && draft.dp
           ? `基准：${draft.dp.baseMode === "fixed" ? "固定$" + draft.dp.baseFixedValue : draft.dp.baseAdjustType + (draft.dp.baseAdjustType !== "不上浮" ? draft.dp.baseAdjustValue : "")}；回调：${draft.dp.rollback}`
           : `规则数：${draft.rules.length}`;
         Object.assign(t, {
-          name: draft.name, type: draft.type, site: draft.site, execution: isDp ? "自动执行" : draft.execution,
+          name: draft.name, type: draft.type, sites: [...siteList], site: siteList.join("、"), execution: isDp ? "自动执行" : draft.execution,
           notification: draft.notification, notifyUsers: structuredClone(draft.notifyUsers || []),
           admins: structuredClone(draft.admins || []),
           frequency: draft.frequency, week: draft.week, dateMode: draft.dateMode,
@@ -2700,7 +2839,7 @@
         });
         operationLogs.unshift({
           name: t.name, action: isNew ? "新增" : "修改", before: prevSnapshot,
-          after: `类型：${t.type}；管理员：${formatAdmins(t.admins)}；${dpSummary}`,
+          after: `类型：${t.type}；适用站点：${formatSites(t)}；管理员：${formatAdmins(t.admins)}${usInvAfter}；${dpSummary}`,
           time: now, operator: currentUser
         });
         closeOaEditPopover();
@@ -2762,10 +2901,11 @@
 
       function getFilteredCandidates() {
         const tpl = getTemplateById(applyState.templateId);
+        const tplSites = getTemplateSites(tpl);
         const f = applyState.filters;
         return campaigns.filter(c => {
           const siteCode = c.site.split(" / ")[0];
-          if (tpl && siteCode !== tpl.site) return false;
+          if (tpl && tplSites.length && !tplSites.includes(siteCode)) return false;
           if (f.batchTerms.length) {
             const hit = f.batchTerms.some(term => f.match === "exact" ? c.name === term : c.name.toLowerCase().includes(term.toLowerCase()));
             if (!hit) return false;
@@ -2798,7 +2938,8 @@
         const pageRows = candidates.slice(startIdx, startIdx + applyState.pageSize);
         const stagedCampaigns = applyState.selectedIds.map(id => campaigns.find(c => c.id === id)).filter(Boolean);
 
-        const siteMatches = campaigns.filter(c => c.site.split(" / ")[0] === tpl.site);
+        const tplSites = getTemplateSites(tpl);
+        const siteMatches = campaigns.filter(c => !tplSites.length || tplSites.includes(c.site.split(" / ")[0]));
         const uniqueStores = [...new Set(siteMatches.map(c => c.site))];
         const uniqueStyles = [...new Set(siteMatches.map(c => c.style))];
         const uniquePortfolios = [...new Set(siteMatches.map(c => c.portfolio))];
@@ -3723,7 +3864,14 @@
       function renderCampaignTemplate() {
         const { type, mode, templateId, index } = campaignView;
         if (mode === "existing" && templateId !== null) { openTemplate(null, templateId, true); return; }
-        if (mode === "new") { openTemplate(type); draft.site = campaigns[index].site.split(" / ")[0]; templatePage(); return; }
+        if (mode === "new") {
+          openTemplate(type);
+          const campSite = campaigns[index].site.split(" / ")[0];
+          draft.sites = [campSite];
+          draft.site = campSite;
+          templatePage();
+          return;
+        }
         draft = null;
         mountCampaignOptimization([]);
       }
@@ -3731,7 +3879,7 @@
         const { index, type, mode, templateId } = campaignView;
         const campaign = campaigns[index];
         const site = campaign.site.split(" / ")[0];
-        const eligible = templates.filter(t => t.type === type && (t.site === site || t.id === templateId) && (canOperateTemplate(t) || t.id === templateId));
+        const eligible = templates.filter(t => t.type === type && (getTemplateSites(t).includes(site) || t.id === templateId) && (canOperateTemplate(t) || t.id === templateId));
         const applied = appliedCampaignTemplate(type);
         const mutexBound = appliedMutexTemplates(type);
         $(".crumb").innerHTML = "广告管理 <span>/ 广告活动详情</span>";
@@ -3892,6 +4040,7 @@
         if (dd) dd.hidden = true;
         if (notifyPickerOpen) { notifyPickerOpen = false; notifyQuery = ""; refreshNotifyField(); }
         if (adminPickerOpen) { adminPickerOpen = false; adminQuery = ""; refreshAdminField(); }
+        if (sitePickerOpen) { sitePickerOpen = false; siteQuery = ""; refreshSiteField(Boolean(draft?.id) && !readOnly); }
       });
       document.addEventListener("click", e => {
         if (openRowMenuId !== null && !e.target.closest("#row-action-menu") && !e.target.closest("[data-row-more]")) {
@@ -3899,6 +4048,7 @@
         }
         if (notifyPickerOpen && !e.target.closest("#notify-picker")) { notifyPickerOpen = false; notifyQuery = ""; refreshNotifyField(); }
         if (adminPickerOpen && !e.target.closest("#admin-picker")) { adminPickerOpen = false; adminQuery = ""; refreshAdminField(); }
+        if (sitePickerOpen && !e.target.closest("#site-picker")) { sitePickerOpen = false; siteQuery = ""; refreshSiteField(Boolean(draft?.id) && !readOnly); }
         if (userMenuOpen && !e.target.closest(".user-switch-wrap")) { userMenuOpen = false; const dd = $("#user-dropdown"); if (dd) dd.hidden = true; }
         $$(".oa-range-picker.open").forEach(p => { if (!p.contains(e.target)) p.classList.remove("open"); });
         const pop = document.getElementById("oa-edit-popover");
