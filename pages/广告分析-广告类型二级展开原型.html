@@ -1002,6 +1002,7 @@ body {
 .aa-page .ads-table tbody tr.ads-sub-row:hover { background: #edf5ff; }
 .aa-page .ads-table tfoot tr.ads-summary-row td { background: #f5f7fa; }
 .aa-page .ads-table tfoot tr.ads-summary-sub td { background: #eef4fc; }
+.aa-sub-indent { display: flex; align-items: center; gap: 6px; padding-left: 24px; }
 
 .aa-popover-wrap { position: relative; display: inline-flex; }
 .aa-popover-menu {
@@ -3828,9 +3829,9 @@ body {
       render: (row, ctx) => {
         if (ctx.isSub) {
           if (col.key === fixedKey) {
-            return ui.element("div", { class: "ads-sub-tree" },
+            return ui.element("div", { class: "aa-sub-indent" },
               renderAdTypeTag(row.adType),
-              ui.element("span", { class: "ads-meta" }, row.subLabel)
+              row.subLabel ? ui.element("span", { class: "ads-meta" }, row.subLabel) : null
             );
           }
           if (col.group === "info" || !col.adSubRow) {
@@ -3876,7 +3877,7 @@ body {
       id: `${row.id}__${adType}`,
       adType,
       parentRow: row,
-      subLabel: isSummary ? `${adType} 汇总` : (adType === "SP" ? "Sponsored Products" : adType === "SB" ? "Sponsored Brands" : "Sponsored Display"),
+      subLabel: isSummary ? "汇总" : "",
       metrics: row.subMetrics[adType],
       prevMetrics: row.prevSubMetrics[adType]
     }));
