@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全部广告 / 广告分析 · 数据更新维度与更新时间示例</title>
+<style>
+:root{
+  --ads-font: Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+  --blue:#409eff; --blue-d:#146ed5; --blue-bg:#ecf5ff; --blue-bg2:#f4f9ff; --blue-bd:#b3d8ff;
+  --bg:#f5f7fa; --bg2:#f7f8fa; --bd:#dcdfe6; --bd2:#ebeef5;
+  --t1:#303133; --t2:#606266; --t3:#909399; --t4:#a8abb2;
+  --green:#52c41a; --green-bg:#f0f9eb; --green-bd:#c2e7b0;
+  --orange:#e6a23c; --orange-bg:#fff7e6; --orange-bd:#ffd591;
+  --red:#f56c6c; --red-bg:#fef0f0; --red-bd:#fbc4c4;
+  --purple:#722ed1; --purple-bg:#f9f0ff; --purple-bd:#e3d0fa;
+  --shadow:0 4px 16px rgba(36,50,70,.12); --radius:6px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font:13px/1.5 var(--ads-font);color:var(--t1);background:var(--bg);overflow:hidden}
+button,input,select{font-family:inherit}
+a{color:var(--blue);text-decoration:none;cursor:pointer}
+a:hover{color:var(--blue-d)}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+svg.ic{width:14px;height:14px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--blue-d);outline-offset:2px}
+
+/* ─── 顶部栏 ─── */
+.topbar{height:64px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.04);display:flex;align-items:center;padding:0 16px 0 0;position:relative;z-index:40}
+.topbar .logo{width:64px;flex:0 0 64px;height:64px;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:width .2s,padding-left .2s}
+body.nav-open .topbar .logo{width:196px;flex-basis:196px;justify-content:flex-start;padding-left:14px}
+.topbar .logo svg.brand-svg{width:38px;height:38px;flex:none}
+.topbar .logo b{display:none;margin-left:10px;font-size:26px;font-weight:700;color:#606266;line-height:1}
+body.nav-open .topbar .logo b{display:block}
+.hamburger{width:28px;height:28px;border:0;background:none;margin:0 10px 0 8px;display:grid;place-items:center;color:var(--t2);cursor:pointer;border-radius:4px}
+.hamburger:hover{color:var(--blue);background:var(--blue-bg)}
+.crumb{font-size:13px;color:var(--t4);white-space:nowrap}
+.crumb b{color:var(--t1);font-weight:600}
+.crumb b:last-child{color:var(--t3);font-weight:400}
+.crumb .sep{margin:0 6px;color:var(--t4)}
+.top-ad-seg{display:inline-flex;align-items:center;gap:2px;background:#f4f4f5;border-radius:4px;padding:2px;margin-left:12px;flex:none}
+.top-ad-seg button{border:0;background:transparent;color:var(--t2);font-size:12px;padding:4px 10px;border-radius:3px;cursor:pointer;line-height:1.4;white-space:nowrap;flex:none}
+.top-ad-seg button:hover{color:var(--blue)}
+.top-ad-seg button.on{background:#fff;color:var(--t1);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.topbar .sp{flex:1;min-width:10px}
+.tctrl{display:flex;align-items:center;gap:8px}
+.tdd{position:relative}
+.tbox{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--bd);border-radius:4px;color:var(--t2);background:#fff;cursor:pointer;white-space:nowrap;font-size:12px;user-select:none}
+.tbox:hover,.tbox[aria-expanded="true"]{border-color:var(--blue);color:var(--blue)}
+.tbox .cnt{background:var(--blue);color:#fff;border-radius:8px;font-size:10px;padding:1px 6px;line-height:14px;font-weight:600}
+.tbox.tz-box{background:#fff;border-color:var(--bd);gap:8px;padding:0 12px}
+.tbox.tz-box:hover,.tbox.tz-box[aria-expanded="true"]{border-color:var(--blue);color:var(--t1)}
+.tbox.tz-box .tz-abbr{color:var(--t3);font-weight:400}
+.tbox.tz-box .tz-dt{color:var(--t1);font-weight:500}
+.ticon{width:30px;height:30px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--t2);cursor:pointer;border:0;background:transparent}
+.ticon:hover{background:var(--bg2);color:var(--blue)}
+.avatar{display:flex;align-items:center;gap:6px;padding:0 2px;font-size:12px;color:var(--t2)}
+.avatar .ph{width:32px;height:32px;border-radius:50%;background:#e1e8ec;color:#6b7884;display:flex;align-items:center;justify-content:center;font-weight:600}
+
+/* ─── 单选时区时间点下拉（对齐参考图，支持冬/夏令时区分） ─── */
+.tz-pop{width:372px;max-width:calc(100vw - 24px);padding:6px 0;border-radius:6px;margin-top:6px;left:50%;right:auto;transform:translateX(-50%)}
+.tz-pop::before{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top:0;border-bottom-color:#fff;filter:drop-shadow(0 -1px 0 var(--bd))}
+.tz-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;height:38px;padding:0 16px;cursor:pointer;font-size:13px;color:var(--t1);white-space:nowrap}
+.tz-opt:hover{background:#f5f7fa}
+.tz-opt .tz-left{display:flex;align-items:center;gap:6px;color:var(--t3);min-width:0}
+.tz-opt .tz-dst{font-size:11px;padding:1px 5px;border-radius:3px;background:#f0f2f5;color:var(--t3);line-height:1.3;flex:none}
+.tz-opt .tz-country{font-size:12px;color:var(--t3)}
+.tz-opt .tz-val{color:var(--t1);font-variant-numeric:tabular-nums;flex:none}
+.tz-opt.cur .tz-left,.tz-opt.cur .tz-country,.tz-opt.cur .tz-val{color:var(--blue);font-weight:600}
+.tz-opt.cur .tz-dst{background:var(--blue-bg);color:var(--blue);font-weight:500}
+
+/* ─── 三栏级联店铺选择器（对齐截图 3，紧跟时区之后） ─── */
+.store-box{min-width:210px;justify-content:space-between;padding:0 8px 0 6px}
+.store-chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 7px;border-radius:3px;background:#f0f2f5;color:var(--t2);font-size:12px}
+.store-chip .x{color:var(--t3);font-size:12px;line-height:1;padding:0 2px;border-radius:2px}
+.store-chip .x:hover{color:var(--t1);background:#e4e7ed}
+.store-placeholder{color:var(--t4);padding-left:4px}
+.store-pop{left:0;right:auto;width:468px;max-width:calc(100vw - 32px);padding:0;overflow:hidden}
+.store-cols{display:grid;grid-template-columns:138px 150px 1fr;height:228px}
+.store-col{overflow-y:auto;border-right:1px solid var(--bd2);padding:6px 0}
+.store-col:last-child{border-right:0}
+.store-item{display:flex;align-items:center;gap:7px;height:34px;padding:0 12px;cursor:pointer;font-size:12px;color:var(--t1)}
+.store-item:hover{background:#f5f7fa}
+.store-item.active{background:var(--blue-bg);color:var(--blue);font-weight:500}
+.store-item .s-chk{width:14px;height:14px;border:1px solid #c0c4cc;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;flex:none;background:#fff}
+.store-item .s-chk.on,.store-item .s-chk.part{background:var(--blue);border-color:var(--blue);color:#fff}
+.store-item .s-chk.on::after{content:"✓";font-size:10px;line-height:1}
+.store-item .s-chk.part::after{content:"-";font-size:12px;line-height:1}
+.store-item .arr{margin-left:auto;color:var(--t4);font-size:11px}
+
+/* ─── 主体布局与侧边栏（修复点击与悬浮定位） ─── */
+.layout{display:flex;height:calc(100vh - 64px)}
+.sidebar{width:64px;background:#fff;padding:12px 8px;transition:width .2s;overflow-x:hidden;overflow-y:auto;flex:none;border-right:1px solid var(--bd2);position:relative;z-index:35}
+body.nav-open .sidebar{width:196px}
+.msearch{width:48px;height:32px;margin:0 0 12px;padding:0 8px;border:1px solid var(--bd);border-radius:18px;background:#fff;color:var(--t4);display:flex;align-items:center;gap:6px;transition:width .2s}
+body.nav-open .msearch{width:178px}
+.msearch input{width:0;min-width:0;border:0;outline:none;background:transparent;font-size:12px;color:var(--t2)}
+body.nav-open .msearch input{width:100%}
+.mgroup{margin:2px 0;position:relative}
+.mgroup>.gt,.mgroup-single>.mi{height:44px;padding:0;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:6px;color:var(--t2);font-size:13px;cursor:pointer;user-select:none}
+body.nav-open .mgroup>.gt,body.nav-open .mgroup-single>.mi{padding:0 12px;justify-content:flex-start}
+.mgroup>.gt:hover,.mgroup-single>.mi:hover{background:var(--blue-bg);color:var(--blue)}
+.mgroup>.gt .nav-lbl,.mgroup-single>.mi .nav-lbl{display:none;white-space:nowrap}
+body.nav-open .mgroup>.gt .nav-lbl,body.nav-open .mgroup-single>.mi .nav-lbl{display:inline}
+.mgroup>.gt::after{display:none;content:"⌃";margin-left:auto;font-size:11px;color:var(--t3)}
+body.nav-open .mgroup>.gt::after{display:block}
+body.nav-open .mgroup.collapsed>.gt::after{transform:rotate(180deg)}
+body:not(.nav-open) .mgroup:has(.mi.on)>.gt{background:var(--blue);color:#fff}
+.mgroup-items{display:none;background:#fafafa;padding:4px 0;border-radius:6px}
+body.nav-open .mgroup:not(.collapsed)>.mgroup-items{display:block}
+.flyout-title{display:none;padding:4px 10px 6px;font-size:11px;color:var(--t4);border-bottom:1px solid var(--bd2);margin-bottom:4px}
+body:not(.nav-open) .mgroup-items.is-flyout{
+  display:block;position:fixed;left:64px;background:#fff;min-width:168px;padding:6px;z-index:90;
+  box-shadow:0 6px 24px rgba(24,39,65,.16);border:1px solid var(--bd2);border-radius:6px
+}
+body:not(.nav-open) .mgroup-items.is-flyout::before{content:"";position:absolute;left:-14px;top:0;bottom:0;width:14px}
+body:not(.nav-open) .mgroup-items.is-flyout .flyout-title{display:block}
+.mgroup-items>.mi{height:36px;display:flex;align-items:center;padding:0 12px 0 36px;border-radius:4px;font-size:13px;color:var(--t2);cursor:pointer;white-space:nowrap;margin:2px 0}
+body:not(.nav-open) .mgroup-items.is-flyout>.mi{padding:0 12px}
+.mgroup-items>.mi:hover{background:var(--blue-bg);color:var(--blue)}
+.mi.on{background:var(--blue)!important;color:#fff!important;font-weight:500}
+.main{flex:1;min-width:0;overflow-y:auto;padding:10px 12px 32px}
+.page{display:none}
+.page.on{display:block}
+
+/* ─── 卡片与 Tab 栏（含更新状态胶囊落位） ─── */
+.card{background:#fff;border:1px solid var(--bd2);border-radius:var(--radius);margin-bottom:10px}
+.tabs-bar{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--bd2);border-bottom:1px solid var(--bd2);border-radius:var(--radius) var(--radius) 0 0;padding:0 12px 0 6px;min-height:42px}
+.tabs{display:flex;align-items:center;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:10px 12px;color:var(--t2);cursor:pointer;position:relative;white-space:nowrap;font-size:13px;flex:none}
+.tab:hover{color:var(--blue)}
+.tab.on{color:var(--blue);font-weight:600}
+.tab.on::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;background:var(--blue);border-radius:2px}
+.tabs-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none;padding:4px 0}
+
+/* ─── 数据更新状态胶囊 + Popover ─── */
+.freshness-wrap{position:relative;flex:none}
+.freshness-pill{
+  height:26px;padding:0 10px;border-radius:13px;border:1px solid var(--bd);background:#f8fafc;
+  color:var(--t2);font-size:12px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;transition:.15s
+}
+.freshness-pill:hover,.freshness-pill[aria-expanded="true"]{border-color:var(--blue);color:var(--blue);background:var(--blue-bg2)}
+.freshness-info-ic{width:13px;height:13px;color:var(--t3);flex:none}
+.freshness-pill:hover .freshness-info-ic{color:var(--blue)}
+.freshness-short{display:none}
+@media(max-width:1360px){
+  .freshness-full{display:none}
+  .freshness-short{display:inline}
+}
+.freshness-pop{
+  position:fixed;z-index:120;width:680px;max-width:calc(100vw - 24px);background:#fff;
+  border:1px solid var(--bd);border-radius:8px;box-shadow:0 10px 32px rgba(24,39,65,.16);
+  display:none;overflow:hidden
+}
+.freshness-pop.on{display:block}
+.fp-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--bd2);background:#fafbfd}
+.fp-title{font-size:14px;font-weight:600;color:var(--t1)}
+.fp-head-r{margin-left:auto;display:flex;align-items:center;gap:6px}
+.fp-tz-wrap{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--t3)}
+.fp-tz-select{height:26px;padding:0 8px;border:1px solid var(--bd);border-radius:4px;background:#fff;color:var(--t1);font-size:12px;cursor:pointer;outline:none}
+.fp-tz-select:hover,.fp-tz-select:focus{border-color:var(--blue)}
+.fp-body{padding:12px 16px;max-height:min(70vh,520px);overflow-y:auto;display:grid;gap:12px}
+.fp-table{width:100%;border-collapse:collapse;font-size:12px}
+.fp-table th{background:#f7f8fa;color:var(--t2);font-weight:600;text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd2);white-space:nowrap}
+.fp-table td{padding:8px;border-bottom:1px solid var(--bd2);color:var(--t1);vertical-align:top;line-height:1.5}
+.fp-table tr:last-child td{border-bottom:none}
+.fp-dim-name{font-weight:600;color:var(--t1);white-space:nowrap}
+.fp-pending{display:inline-block;margin-left:4px;padding:0 5px;border-radius:3px;font-size:10px;background:#f4f4f5;color:var(--t3);border:1px solid var(--bd2);vertical-align:1px}
+.fp-time-stack{display:flex;flex-direction:column;gap:3px;white-space:nowrap}
+.fp-time-row{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;line-height:1.35}
+.fp-time-row.sub{color:var(--t2)}
+.fp-tz-tag{display:inline-block;padding:0 5px;border-radius:3px;font-size:10px;background:#f0f2f5;color:var(--t3);min-width:34px;text-align:center}
+.fp-tz-tag.bj{background:var(--blue-bg);color:var(--blue-d)}
+.fp-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 16px;border-top:1px solid var(--bd2);background:#fafbfd;font-size:11px;color:var(--t3)}
+
+/* ─── 按钮 / 筛选 / 下拉 / 开关 ─── */
+.btn{height:30px;padding:0 12px;border-radius:4px;border:1px solid var(--bd);background:#fff;color:var(--t2);font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri:hover{background:#2d8cf0;border-color:#2d8cf0;color:#fff}
+.btn.more-btn{background:var(--blue-bg);color:var(--blue);border-color:#d9ecff}
+.btn.sm{height:26px;padding:0 9px;font-size:12px}
+.btn.txt{border:0;background:transparent;height:auto;padding:2px 4px;color:var(--blue);font-size:12px}
+.tgl{width:34px;height:18px;border-radius:9px;background:#dcdfe6;position:relative;cursor:pointer;transition:.2s;flex:none;border:0}
+.tgl::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tgl.on{background:var(--blue)}
+.tgl.on::after{left:18px}
+.chk{width:14px;height:14px;border:1px solid var(--bd);border-radius:3px;display:inline-block;cursor:pointer;position:relative;background:#fff;flex:none}
+.chk.on{background:var(--blue);border-color:var(--blue)}
+.chk.on::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.seg{display:inline-flex;background:#f0f2f5;border-radius:4px;padding:2px}
+.seg .s{padding:3px 10px;border-radius:3px;color:var(--t2);cursor:pointer;font-size:12px;border:0;background:transparent}
+.seg .s.on{background:var(--blue);color:#fff;font-weight:500}
+.view-dd{position:relative}
+.dd{position:absolute;top:36px;left:0;background:#fff;border:1px solid var(--bd);border-radius:6px;box-shadow:var(--shadow);padding:5px;min-width:170px;z-index:110;display:none}
+.dd.on{display:block}
+.dd .dtitle{padding:4px 10px;color:var(--t4);font-size:11px}
+.dd .di{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px;padding:4px 10px;border-radius:4px;cursor:pointer;color:var(--t2);font-size:12px;white-space:nowrap}
+.dd .di:hover{background:var(--bg2)}
+.dd .di.cur{color:var(--blue);background:var(--blue-bg);font-weight:500}
+
+/* ─── 全部广告 8 列两行筛选栏 ─── */
+.filter-grid-8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;padding:12px 14px;background:#fff;border-bottom:1px solid var(--bd2);align-items:center}
+.ads-compound{grid-column:span 2;display:flex;align-items:center;height:30px;border:1px solid var(--bd);border-radius:4px;background:#fff;min-width:0}
+.ads-compound select{height:28px;border:0;border-right:1px solid var(--bd);padding:0 6px;font-size:12px;color:var(--t2);background:#fff;outline:none;cursor:pointer}
+.ads-compound input{flex:1;width:0;min-width:0;height:28px;border:0;outline:none;padding:0 8px;font-size:12px;color:var(--t1);background:transparent}
+.ads-compound .batch-btn{width:26px;height:28px;border:0;border-left:1px solid var(--bd);background:#fff;color:var(--t3);cursor:pointer;font-size:12px}
+.ads-compound .batch-btn:hover{color:var(--blue);background:var(--blue-bg)}
+.f-sel{width:100%;min-width:0;height:30px;border:1px solid var(--bd);border-radius:4px;padding:0 8px;font-size:12px;color:var(--t3);background:#fff;outline:none;cursor:pointer}
+.f-sel.filled{color:var(--t1)}
+.f-span-2{grid-column:span 2}
+.f-actions{grid-column:span 3;display:flex;justify-content:flex-end;align-items:center;gap:8px}
+@media(max-width:1280px){
+  .filter-grid-8{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .f-actions{grid-column:span 4}
+}
+
+/* ─── 视图条、KPI 卡、图表、列表工具栏 ─── */
+.viewbar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#f7f8fa;border-bottom:1px solid var(--bd2)}
+.viewbar .sp{flex:1}
+.chart-box{background:#fff;padding:10px 14px 12px;border-bottom:1px solid var(--bd2)}
+.chart-top{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:8px}
+.mcards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:8px}
+@media(max-width:1180px){.mcards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mcard{border:1px solid var(--bd2);border-radius:5px;padding:8px 10px;background:#fff;cursor:pointer;position:relative;transition:.15s}
+.mcard:hover{border-color:#c6e2ff}
+.mcard.sel-a{border-top:2.5px solid #f5a623}
+.mcard.sel-b{border-top:2.5px solid #e8465a}
+.mcard .t{font-size:12px;color:var(--t2);display:flex;align-items:center;gap:4px}
+.mcard .v{font-size:17px;font-weight:700;color:var(--t1);margin:3px 0 2px}
+.mcard .v small{font-size:11px;font-weight:400;color:var(--t3);margin-left:4px}
+.mcard .c{font-size:11px;color:var(--t4);border-top:1px solid #f2f4f7;padding-top:4px;margin-top:4px}
+.chart-svg{width:100%;height:190px;display:block}
+.chart-svg text{font-size:10px;fill:var(--t4)}
+.chart-svg .gl{stroke:#f0f1f2}
+.toolbar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--bd2);flex-wrap:wrap}
+.toolbar .sp{flex:1}
+.tblwrap{overflow-x:auto;background:#fff}
+.tbl{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}
+.tbl th{background:#f7f8fa;color:var(--t2);font-weight:600;text-align:left;padding:9px 10px;border-bottom:1px solid var(--bd2)}
+.tbl td{padding:9px 10px;border-bottom:1px solid var(--bd2);color:var(--t1);vertical-align:middle}
+.tbl tbody tr:hover td{background:#f5f9ff}
+.tbl th.num,.tbl td.num{text-align:right}
+.tagmini{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:4px;font-size:11px;background:#f0f2f5;color:var(--t2);margin-right:5px}
+.tagmini.sp{background:var(--orange-bg);color:#d46b08;border:1px solid var(--orange-bd)}
+.tagmini.sb{background:var(--purple-bg);color:var(--purple);border:1px solid var(--purple-bd)}
+.tagmini.sd{background:#e6fffb;color:#08979c;border:1px solid #b5f5ec}
+.st-tag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;font-size:11px;background:var(--green-bg);color:#389e0d;border:1px solid var(--green-bd)}
+.st-tag.paused{background:#f4f4f5;color:var(--t3);border-color:var(--bd)}
+.cellcmp{display:none;font-size:11px;color:var(--t3);margin-top:2px}
+body.cmp-on .cellcmp{display:block}
+.foot{display:flex;align-items:center;padding:10px 14px;background:#fff;color:var(--t3);font-size:12px;border-radius:0 0 var(--radius) var(--radius)}
+.foot .sp{flex:1}
+.pager{display:flex;gap:4px;align-items:center}
+.pgbtn{min-width:24px;height:24px;border:1px solid var(--bd);border-radius:4px;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:var(--t2);padding:0 6px}
+.pgbtn.cur{border-color:var(--blue);color:var(--blue)}
+
+/* ─── 广告分析 ─── */
+.fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;background:#fff;border-bottom:1px solid var(--bd2)}
+.ana-kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:10px}
+@media(max-width:1180px){.ana-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ana-kpi{background:#fff;border:1px solid var(--bd2);border-radius:var(--radius);padding:10px 12px}
+.ana-kpi .l{font-size:12px;color:var(--t3)}
+.ana-kpi .v{font-size:18px;font-weight:700;color:var(--t1);margin:4px 0 2px}
+.ana-kpi .c{font-size:11px;color:var(--t4)}
+
+#toast{position:fixed;top:72px;left:50%;transform:translateX(-50%);background:#303133;color:#fff;border-radius:6px;padding:8px 16px;z-index:200;display:none;font-size:12px;box-shadow:0 4px 16px rgba(0,0,0,.22)}
+</style>
+</head>
+<body class="cmp-on nav-open">
+
+<svg style="display:none">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5L16.5 11"/><path d="M4 19h16"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10.5v6"/><circle cx="12" cy="7.5" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0 2.3 5.7"/><path d="M20 4v7h-7"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><path d="M6 16v-5"/><path d="M11 16V7"/><path d="M16 16v-8"/></symbol>
+  <symbol id="i-ads" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l2.5-6 2.5 6m-4-2h3M15 9v6h1.5a3 3 0 0 0 0-6z"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M7 15l4-5 4 3 5-7"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19L12 3.5Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r=".5" fill="currentColor"/></symbol>
+</svg>
+
+<!-- ═════════ 顶部栏 ═════════ -->
+<header class="topbar">
+  <div class="logo">
+    <svg class="brand-svg" xmlns="http://www.w3.org/2000/svg" fill="none" width="38" height="38" viewBox="0 0 40 40" aria-label="ADS">
+      <g transform="matrix(-0.8657,-0.5005,-0.4995,0.8663,46.94,12.59)">
+        <path d="M26.68,8.32C24.61,8.32,22.93,10.00,22.93,12.07L22.93,32.27C22.93,34.34,24.61,36.02,26.68,36.02C28.75,36.02,30.43,34.34,30.43,32.27L30.43,12.07C30.43,10.00,28.75,8.32,26.68,8.32Z" fill="#409EFF"/>
+      </g>
+      <g transform="matrix(0.8657,-0.5005,0.4995,0.8663,-2.45,7.47)">
+        <path d="M16.44,8.32C14.37,8.32,12.69,10.00,12.69,12.07L12.69,22.17C12.69,24.24,14.37,25.92,16.44,25.92C18.51,25.92,20.19,24.24,20.19,22.17L20.19,12.07C20.19,10.00,18.51,8.32,16.44,8.32Z" fill="#1EE9B7"/>
+      </g>
+    </svg>
+    <b>ADS</b>
+  </div>
+  <button type="button" class="hamburger" onclick="toggleNav()" aria-label="展开或收起菜单">
+    <svg class="ic" style="width:18px;height:18px"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <div class="crumb" id="crumb"><b>广告管理</b><span class="sep">/</span><b>全部广告</b></div>
+  <div class="top-ad-seg" id="topAdTypeSeg" role="tablist" aria-label="广告类型筛选">
+    <button type="button" class="on" onclick="setTopAdType('全部',this)">全部</button>
+    <button type="button" onclick="setTopAdType('SP',this)">SP</button>
+    <button type="button" onclick="setTopAdType('SD',this)">SD</button>
+    <button type="button" onclick="setTopAdType('SB',this)">SB</button>
+  </div>
+  <div class="sp"></div>
+  <div class="tctrl">
+    <!-- 1. 最左侧：单选时区时间点显示 -->
+    <div class="tdd">
+      <button type="button" class="tbox tz-box" id="tzClockBox" aria-expanded="false" aria-haspopup="listbox" title="点击单选切换显示时区时间" onclick="toggleDD(event,'dd-tzclock')">
+        <span class="tz-abbr" id="tzClockAbbr">PST</span>
+        <span class="tz-dt num" id="tzClockTime">-- --:--</span>
+      </button>
+      <div class="dd tz-pop" id="dd-tzclock" role="listbox" aria-label="时区单选" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <!-- 2. 三栏级联店铺选择器（紧跟时区之后，对齐格式一） -->
+    <div class="tdd">
+      <div class="tbox store-box" id="storeBox" role="button" tabindex="0" aria-expanded="false" onclick="toggleDD(event,'dd-store')">
+        <span id="storeChipWrap"></span>
+        <span style="color:var(--t4);font-size:10px">▾</span>
+      </div>
+      <div class="dd store-pop" id="dd-store" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <!-- 3. 日期筛选 -->
+    <div class="tdd">
+      <div class="tbox" onclick="toggleDD(event,'dd-date')">
+        <svg class="ic"><use href="#i-cal"/></svg>
+        <span class="tv num" id="topDateLabel">2026-11-27 ~ 2026-11-30</span>
+      </div>
+      <div class="dd" id="dd-date" style="min-width:250px;right:0;left:auto">
+        <div class="dtitle">统计日期</div>
+        <div class="di cur" onclick="setDateMode('stable',this)">2026-11-27 ~ 2026-11-30</div>
+        <div class="di" onclick="setDateMode('today',this)">2026-12-08 ~ 2026-12-08（今天）</div>
+        <div class="di" onclick="setDateMode('recent7',this)">2026-12-01 ~ 2026-12-07（近7天）</div>
+        <div class="di" onclick="setDateMode('recent14',this)">2026-11-17 ~ 2026-11-30（近14天）</div>
+      </div>
+    </div>
+
+    <!-- 4. 币种 / 全屏 / 头像 -->
+    <div class="tdd">
+      <div class="tbox" onclick="toggleDD(event,'dd-ccy')"><span id="topCcyLabel">USD</span></div>
+      <div class="dd" id="dd-ccy" style="min-width:110px;right:0;left:auto">
+        <div class="dtitle">币种</div>
+        <div class="di cur" onclick="setCcy('USD',this)">USD</div>
+        <div class="di" onclick="setCcy('CAD',this)">CAD</div>
+        <div class="di" onclick="setCcy('EUR',this)">EUR</div>
+      </div>
+    </div>
+    <button type="button" class="ticon" title="全屏" aria-label="全屏" onclick="toast('全屏切换（示例）')"><svg class="ic"><use href="#i-expand"/></svg></button>
+    <div class="avatar"><div class="ph">D</div><span class="nm">Dylan.Shi</span></div>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- ═════════ 侧边栏（默认展开；收起态使用 JS 精确齐平定位 + 180ms 延时防断触） ═════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="msearch"><svg class="ic"><use href="#i-search"/></svg><input placeholder="搜索菜单" aria-label="搜索菜单"></div>
+    <div class="mgroup">
+      <div class="gt">
+        <svg class="ic" style="width:18px;height:18px"><use href="#i-ads"/></svg><span class="nav-lbl">广告管理</span>
+      </div>
+      <div class="mgroup-items">
+        <div class="flyout-title">广告管理</div>
+        <div class="mi on" data-nav="allads" onclick="switchPage('allads',this)">全部广告</div>
+      </div>
+    </div>
+    <div class="mgroup">
+      <div class="gt">
+        <svg class="ic" style="width:18px;height:18px"><use href="#i-data"/></svg><span class="nav-lbl">数据中心</span>
+      </div>
+      <div class="mgroup-items">
+        <div class="flyout-title">数据中心</div>
+        <div class="mi" data-nav="adanalysis" onclick="switchPage('adanalysis',this)">广告分析</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═════════ 主区 ═════════ -->
+  <main class="main">
+
+    <!-- ──────── 页面 1：全部广告 ──────── -->
+    <section class="page on" id="page-allads">
+      <div class="tabs-bar">
+        <div class="tabs" id="adsTabs" role="tablist" aria-label="全部广告对象">
+          <div class="tab" data-tab="portfolio">广告组合</div>
+          <div class="tab on" data-tab="campaign">广告活动</div>
+          <div class="tab" data-tab="adgroup">广告组</div>
+          <div class="tab" data-tab="bidadjust">竞价调整</div>
+          <div class="tab" data-tab="pna">商品&amp;广告</div>
+          <div class="tab" data-tab="target">投放</div>
+          <div class="tab" data-tab="negative">否定投放</div>
+          <div class="tab" data-tab="searchterm">用户搜索词</div>
+          <div class="tab" data-tab="oplog">操作日志</div>
+        </div>
+        <div class="tabs-right" id="freshMountAllads"></div>
+      </div>
+
+      <div class="card" style="border-top:0;border-radius:0 0 var(--radius) var(--radius)">
+        <div class="filter-grid-8" id="adsFilters">
+          <div class="ads-compound">
+            <select id="fMatch" aria-label="匹配方式"><option value="contains">包含</option><option value="equals">等于</option></select>
+            <input id="fName" placeholder="广告活动名称" aria-label="广告活动名称" onkeydown="if(event.key==='Enter')applyCampFilters()">
+            <button type="button" class="batch-btn" title="批量搜索" onclick="toast('批量搜索支持最多 200 行精准匹配（示例）')">…</button>
+          </div>
+          <select id="fStatus" class="f-sel" aria-label="有效状态" onchange="this.classList.toggle('filled',!!this.value)"><option value="">有效状态</option><option value="1">有效</option><option value="0">无效</option></select>
+          <select id="fType" class="f-sel" aria-label="活动类型" onchange="this.classList.toggle('filled',!!this.value)"><option value="">活动类型</option><option value="SP">SP</option><option value="SB">SB</option><option value="SD">SD</option></select>
+          <select id="fPortfolio" class="f-sel" aria-label="广告组合" onchange="this.classList.toggle('filled',!!this.value)"><option value="">广告组合</option><option value="SP Bruno Marc">SP Bruno Marc</option><option value="SP-ALLSWIFIT">SP-ALLSWIFIT</option><option value="SB Bruno Marc">SB Bruno Marc</option></select>
+          <select id="fCampaign" class="f-sel" aria-label="广告活动" onchange="this.classList.toggle('filled',!!this.value)"><option value="">广告活动</option></select>
+          <select id="fDelivery" class="f-sel" aria-label="投放状态" onchange="this.classList.toggle('filled',!!this.value)"><option value="">投放状态</option><option value="投放中">投放中</option><option value="已暂停">已暂停</option></select>
+          <select id="fTargetType" class="f-sel" aria-label="投放类型" onchange="this.classList.toggle('filled',!!this.value)"><option value="">投放类型</option><option value="手动广告">手动广告</option><option value="自动广告">自动广告</option></select>
+          <select id="fStrategy" class="f-sel" aria-label="竞价策略" onchange="this.classList.toggle('filled',!!this.value)"><option value="">竞价策略</option><option value="动态竞价－只降低">动态竞价－只降低</option><option value="固定竞价">固定竞价</option></select>
+          <select id="fCost" class="f-sel" aria-label="费用类型" onchange="this.classList.toggle('filled',!!this.value)"><option value="">费用类型</option><option value="CPC">CPC</option><option value="vCPM">vCPM</option></select>
+          <select id="fReach" class="f-sel f-span-2" aria-label="亚马逊站内及站外的触达范围" onchange="this.classList.toggle('filled',!!this.value)"><option value="">亚马逊站内及站外的触达范围</option><option value="亚马逊站内">亚马逊站内</option><option value="站内及站外">站内及站外</option></select>
+          <select id="fSite" class="f-sel" aria-label="站点" onchange="this.classList.toggle('filled',!!this.value)"><option value="">站点</option><option value="US">US</option><option value="CA">CA</option><option value="UK">UK</option><option value="DE">DE</option></select>
+          <div class="f-actions">
+            <button type="button" class="btn" onclick="resetCampFilters()">重置</button>
+            <button type="button" class="btn pri" onclick="applyCampFilters()">搜索</button>
+            <button type="button" class="btn more-btn" onclick="toast('更多查询条件已包含于示例结构中')">更多</button>
+          </div>
+        </div>
+
+        <div class="viewbar">
+          <span style="color:var(--t2);display:inline-flex;align-items:center;gap:5px"><svg class="ic"><use href="#i-chart"/></svg>图表</span>
+          <button type="button" class="tgl on" id="adsChartTgl" aria-label="切换图表" aria-pressed="true" onclick="toggleAdsChart(this)"></button>
+          <button type="button" class="btn sm" onclick="toast('已保存为常用筛选条件（示例）')">保存常用</button>
+          <div class="view-dd">
+            <button type="button" class="btn sm" onclick="toggleDD(event,'dd-adsview')">默认视图 <span style="color:var(--t4)">▾</span></button>
+            <div class="dd" id="dd-adsview">
+              <div class="di cur" onclick="closeDDs()">默认视图</div>
+              <div class="di" onclick="closeDDs();toast('已切换至核心指标视图')">核心指标</div>
+              <div class="di" onclick="closeDDs();toast('已切换至出单视角')">出单视角</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-box" id="adsChartBox">
+          <div class="chart-top">
+            <div class="seg" id="adsGranSeg">
+              <button type="button" class="s" onclick="setAdsGran(this,'小时')">小时</button>
+              <button type="button" class="s on" onclick="setAdsGran(this,'天')">天</button>
+              <button type="button" class="s" onclick="setAdsGran(this,'周')">周</button>
+              <button type="button" class="s" onclick="setAdsGran(this,'月')">月</button>
+            </div>
+            <button type="button" class="btn sm" onclick="toast('已导出趋势明细（示例）')">导出</button>
+          </div>
+          <div class="mcards" id="adsMcards"></div>
+          <svg class="chart-svg" id="adsTrendSvg" viewBox="0 0 1120 190" preserveAspectRatio="none"></svg>
+        </div>
+
+        <div class="toolbar">
+          <button type="button" class="btn pri" onclick="toast('新增广告活动（示例）')">+ 新增广告活动</button>
+          <button type="button" class="btn" onclick="toast('请先勾选广告活动以调整预算')">调整预算</button>
+          <button type="button" class="btn" onclick="toast('调整基准预算（示例）')">调整基准预算</button>
+          <button type="button" class="btn" onclick="toast('修改状态（示例）')">修改状态</button>
+          <button type="button" class="btn" onclick="toast('更多批量操作（示例）')">更多</button>
+          <div class="sp"></div>
+          <span style="color:var(--t3);font-size:12px">数据对比</span>
+          <button type="button" class="tgl on" aria-label="切换数据对比" aria-pressed="true" onclick="this.classList.toggle('on');document.body.classList.toggle('cmp-on')"></button>
+          <button type="button" class="btn sm" onclick="toast('正在下载广告活动列表 CSV（示例）')"><svg class="ic"><use href="#i-dl"/></svg>下载</button>
+          <div class="view-dd">
+            <button type="button" class="btn sm" onclick="toggleDD(event,'dd-coltpl')">自定义列模板 <span style="color:var(--t4)">▾</span></button>
+            <div class="dd" id="dd-coltpl" style="right:0;left:auto">
+              <div class="di cur" onclick="closeDDs()">自定义列模板</div>
+              <div class="di" onclick="closeDDs();toast('已切换预算监控列模板')">预算监控模板</div>
+            </div>
+          </div>
+          <button type="button" class="ticon" title="列设置" aria-label="列设置" onclick="toast('列设置（示例）')">⚙</button>
+        </div>
+
+        <div class="tblwrap">
+          <table class="tbl" id="adsTbl">
+            <thead>
+              <tr>
+                <th style="width:34px"><span class="chk" onclick="toggleAllCamp(this)"></span></th>
+                <th>有效</th>
+                <th>广告活动</th>
+                <th>店铺</th>
+                <th>状态</th>
+                <th class="num">预算</th>
+                <th class="num">基准预算</th>
+                <th class="num">预算剩余</th>
+                <th class="num">建议预算</th>
+                <th class="num">预算内平均活跃时长</th>
+                <th class="num">预计错过的曝光</th>
+                <th class="num">预计错过的点击</th>
+                <th class="num">花费</th>
+                <th class="num">广告销售额</th>
+                <th class="num">ACOS</th>
+                <th style="text-align:right">操作</th>
+              </tr>
+            </thead>
+            <tbody id="adsTbody"></tbody>
+          </table>
+        </div>
+        <div class="foot">
+          <span>共 <b class="num" id="adsRowTotal">0</b> 条</span>
+          <div class="sp"></div>
+          <div class="pager"><span>50 条/页</span><span class="pgbtn">‹</span><span class="pgbtn cur">1</span><span class="pgbtn">2</span><span class="pgbtn">›</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──────── 页面 2：广告分析 ──────── -->
+    <section class="page" id="page-adanalysis">
+      <div class="tabs-bar">
+        <div class="tabs" id="adaTabs">
+          <div class="tab" data-tab="ct" onclick="pickSimpleTab(this,'adanalysis')">CT</div>
+          <div class="tab" data-tab="store" onclick="pickSimpleTab(this,'adanalysis')">店铺</div>
+          <div class="tab" data-tab="cat" onclick="pickSimpleTab(this,'adanalysis')">类目</div>
+          <div class="tab" data-tab="owner" onclick="pickSimpleTab(this,'adanalysis')">销售负责人</div>
+          <div class="tab on" data-tab="style" onclick="pickSimpleTab(this,'adanalysis')">Style</div>
+        </div>
+        <div class="tabs-right" id="freshMountAdanalysis"></div>
+      </div>
+      <div class="card" style="border-top:0;border-radius:0 0 var(--radius) var(--radius);padding-bottom:12px">
+        <div class="fbar">
+          <select class="f-sel" style="width:120px"><option>Style</option><option>WWS-SAR034W</option><option>BM-GRAND-01</option></select>
+          <select class="f-sel" style="width:100px"><option>CT</option><option>CT-Women</option><option>CT-Men</option></select>
+          <select class="f-sel" style="width:120px"><option>销售负责人</option><option>shannon</option><option>dylan.shi</option></select>
+          <select class="f-sel" style="width:100px"><option>目标定级</option><option>A</option><option>B</option></select>
+          <select class="f-sel" style="width:100px"><option>实际定级</option><option>A</option><option>B</option></select>
+          <select class="f-sel" style="width:100px"><option>销售季节</option><option>四季</option><option>秋冬</option></select>
+          <button type="button" class="btn" onclick="toast('已重置广告分析筛选')">重置</button>
+          <button type="button" class="btn pri" onclick="toast('已查询广告分析（示例）')">搜索</button>
+        </div>
+        <div class="viewbar">
+          <span style="color:var(--t2)">图表</span>
+          <button type="button" class="tgl on" aria-label="切换图表" onclick="this.classList.toggle('on');document.getElementById('adaChartWrap').hidden=!this.classList.contains('on')"></button>
+          <button type="button" class="btn sm" onclick="toast('已保存视图')">保存常用</button>
+          <button type="button" class="btn sm">默认视图 ▾</button>
+          <div class="sp"></div>
+          <div class="seg"><button type="button" class="s on">天</button><button type="button" class="s" onclick="toast('周粒度（示例）')">周</button><button type="button" class="s" onclick="toast('月粒度（示例）')">月</button></div>
+        </div>
+      </div>
+      <div class="ana-kpis">
+        <div class="ana-kpi"><div class="l">广告花费 ($)</div><div class="v num">$128,420</div><div class="c">较上期 +4.2%</div></div>
+        <div class="ana-kpi"><div class="l">广告销售额 ($)</div><div class="v num">$892,150</div><div class="c">较上期 +6.8%</div></div>
+        <div class="ana-kpi"><div class="l">ACOS</div><div class="v num">14.39%</div><div class="c">较上期 -0.35pct</div></div>
+        <div class="ana-kpi"><div class="l">总销售额 ($)</div><div class="v num">$1,420,900</div><div class="c">SP-API · T+1</div></div>
+        <div class="ana-kpi"><div class="l">广销比 (TACoS)</div><div class="v num">9.04%</div><div class="c">广告花费 / 总销售额</div></div>
+        <div class="ana-kpi"><div class="l">广告订单量</div><div class="v num">18,412</div><div class="c">归因窗口数据</div></div>
+        <div class="ana-kpi"><div class="l">总销量</div><div class="v num">31,280</div><div class="c">经营数据</div></div>
+      </div>
+      <div class="card" id="adaChartWrap" style="padding:12px 14px">
+        <svg class="chart-svg" id="adaTrendSvg" viewBox="0 0 1120 170" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="card">
+        <div class="tblwrap">
+          <table class="tbl">
+            <thead><tr><th>Style</th><th>店铺</th><th>CT</th><th>销售季节</th><th>负责人</th><th>目标/实际定级</th><th class="num">广告花费</th><th class="num">广告销售额</th><th class="num">总销售额</th><th class="num">广销比</th></tr></thead>
+            <tbody>
+              <tr><td><a>AS-WWS-SAR034W</a></td><td>US/topshoesUS</td><td>CT-Women</td><td>四季</td><td>shannon</td><td>A / A</td><td class="num">$34,210</td><td class="num">$248,900</td><td class="num">$412,300</td><td class="num">8.30%</td></tr>
+              <tr><td><a>BM-MFN-GRAND-01</a></td><td>US/topshoesUS</td><td>CT-Men</td><td>四季</td><td>dylan.shi</td><td>A / B</td><td class="num">$41,890</td><td class="num">$290,110</td><td class="num">$489,000</td><td class="num">8.57%</td></tr>
+              <tr><td><a>DP-AB-STRONG-5</a></td><td>US/topshoesUS</td><td>CT-Women</td><td>秋冬</td><td>leila</td><td>B / B</td><td class="num">$22,140</td><td class="num">$148,200</td><td class="num">$230,400</td><td class="num">9.61%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ═════════ 共用浮层：数据更新逻辑与更新时间 Popover ═════════ -->
+<div class="freshness-pop" id="freshnessPop" role="dialog" aria-label="数据更新逻辑与更新时间">
+  <div class="fp-head">
+    <span class="fp-title">数据更新逻辑与更新时间</span>
+    <div class="fp-head-r">
+      <label class="fp-tz-wrap">
+        <span>对照时区</span>
+        <select id="fpTzSelect" class="fp-tz-select" aria-label="对照时区（仅用于浮层内查看）" onchange="setPopTimezone(this.value)"></select>
+      </label>
+      <button type="button" class="ticon" title="刷新更新时间" aria-label="刷新更新时间" onclick="refreshSyncStatus()"><svg class="ic"><use href="#i-refresh"/></svg></button>
+    </div>
+  </div>
+  <div class="fp-body" id="fpBody"></div>
+  <div class="fp-foot">
+    <span>浮层内时区切换仅用于查看对照，不影响顶部栏时区；标“待补充”的刷新规则待确认补充。</span>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => { el.style.display = 'none'; }, 2600);
+}
+
+/* ─── 单选时区选项（覆盖 US/CA、MX、GB、IT/DE/FR/ES/NL 及中国；冬/夏令时用 / 隔开） ─── */
+const SITE_TIMEZONES = [
+  { key:'PST_US', label:'US/CA',          iana:'America/Los_Angeles', stdAbbr:'PST', dstAbbr:'PDT', displayAbbr:'PST/PDT',  fallbackOff:'-8' },
+  { key:'CST_MX', label:'MX',             iana:'America/Mexico_City', stdAbbr:'CST', dstAbbr:null,  displayAbbr:'CST',      fallbackOff:'-6' },
+  { key:'GMT_UK', label:'GB',             iana:'Europe/London',       stdAbbr:'GMT', dstAbbr:'BST', displayAbbr:'GMT/BST',  fallbackOff:'+0' },
+  { key:'CET_EU', label:'IT/DE/FR/ES/NL', iana:'Europe/Berlin',       stdAbbr:'CET', dstAbbr:'CEST',displayAbbr:'CET/CEST', fallbackOff:'+1' },
+  { key:'CST_CN', label:'中国',           iana:'Asia/Shanghai',       stdAbbr:'CST', dstAbbr:null,  displayAbbr:'CST',      fallbackOff:'+8' }
+];
+
+/* ─── 浮层对照纯时区选项（不包含站点/国家） ─── */
+const POP_TIMEZONES = [
+  { key:'PST',   iana:'America/Los_Angeles', stdAbbr:'PST', dstAbbr:'PDT', displayAbbr:'PST/PDT',  fallbackOff:'-8' },
+  { key:'CST_M', iana:'America/Mexico_City', stdAbbr:'CST', dstAbbr:null,  displayAbbr:'CST',      fallbackOff:'-6' },
+  { key:'GMT',   iana:'Europe/London',       stdAbbr:'GMT', dstAbbr:'BST', displayAbbr:'GMT/BST',  fallbackOff:'+0' },
+  { key:'CET',   iana:'Europe/Berlin',       stdAbbr:'CET', dstAbbr:'CEST',displayAbbr:'CET/CEST', fallbackOff:'+1' }
+];
+
+const STORE_TREE = {
+  IT: ['topshoesIT', 'JustFabIT'],
+  MX: ['topshoesMX'],
+  FR: ['topshoesFR', 'JustFabFR'],
+  ES: ['topshoesES'],
+  NL: ['topshoesNL'],
+  DE: ['topshoesDE', 'JustFabDE'],
+  UK: ['topshoesUK'],
+  CA: ['topshoesCA'],
+  US: ['topshoesUS', 'JustFab', 'FABKIDS']
+};
+
+const STATE = {
+  page: 'allads',
+  alladsTab: 'campaign',
+  adanalysisTab: 'style',
+  selectedTzKey: 'PST_US',
+  popTzKey: 'PST',
+  activeCountry: 'US',
+  selectedStores: ['Amazon / US / topshoesUS'],
+  dateMode: 'stable',
+  adType: '全部',
+  gran: '天',
+  selectedMetrics: ['spend', 'acos']
+};
+
+/* ─── 侧边栏折叠与收起态二级菜单（JS 齐平定位 + 180ms 防断触） ─── */
+let flyoutTimer = null;
+function closeAllFlyouts() {
+  clearTimeout(flyoutTimer);
+  $$('.mgroup-items.is-flyout').forEach(el => {
+    el.classList.remove('is-flyout');
+    el.style.top = '';
+  });
+}
+function openSidebarFlyout(group) {
+  if (document.body.classList.contains('nav-open')) return;
+  clearTimeout(flyoutTimer);
+  const gt = group.querySelector('.gt');
+  const items = group.querySelector('.mgroup-items');
+  if (!gt || !items) return;
+  $$('.mgroup-items.is-flyout').forEach(el => { if (el !== items) el.classList.remove('is-flyout'); });
+  const rect = gt.getBoundingClientRect();
+  items.classList.add('is-flyout');
+  const h = items.offsetHeight || 96;
+  const clampedTop = Math.max(68, Math.min(rect.top, window.innerHeight - h - 12));
+  items.style.top = clampedTop + 'px';
+}
+function scheduleCloseFlyouts() {
+  clearTimeout(flyoutTimer);
+  flyoutTimer = setTimeout(closeAllFlyouts, 180);
+}
+function toggleNav() {
+  closeAllFlyouts();
+  document.body.classList.toggle('nav-open');
+}
+
+$$('#sidebar .mgroup').forEach(group => {
+  const gt = group.querySelector('.gt');
+  const items = group.querySelector('.mgroup-items');
+  gt.addEventListener('click', e => {
+    e.stopPropagation();
+    if (document.body.classList.contains('nav-open')) {
+      group.classList.toggle('collapsed');
+    } else {
+      if (items.classList.contains('is-flyout')) closeAllFlyouts();
+      else openSidebarFlyout(group);
+    }
+  });
+  group.addEventListener('mouseenter', () => openSidebarFlyout(group));
+  group.addEventListener('mouseleave', scheduleCloseFlyouts);
+  items.addEventListener('mouseenter', () => clearTimeout(flyoutTimer));
+  items.addEventListener('mouseleave', scheduleCloseFlyouts);
+});
+
+/* ─── 下拉菜单管理 ─── */
+function closeDDs() {
+  $$('.dd.on').forEach(d => d.classList.remove('on'));
+  $('#tzClockBox')?.setAttribute('aria-expanded', 'false');
+  $('#storeBox')?.setAttribute('aria-expanded', 'false');
+}
+function toggleDD(e, id) {
+  e.stopPropagation();
+  const el = document.getElementById(id);
+  const was = el.classList.contains('on');
+  closeDDs();
+  closeFreshnessPop();
+  closeAllFlyouts();
+  if (!was) {
+    el.classList.add('on');
+    if (id === 'dd-tzclock') {
+      $('#tzClockBox')?.setAttribute('aria-expanded', 'true');
+      renderTzClock();
+    }
+    if (id === 'dd-store') {
+      $('#storeBox')?.setAttribute('aria-expanded', 'true');
+      renderStoreCascade();
+    }
+  }
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('.dd') && !e.target.closest('.tbox') && !e.target.closest('.view-dd')) closeDDs();
+  if (!e.target.closest('#freshnessPop') && !e.target.closest('.freshness-pill')) closeFreshnessPop();
+  if (!e.target.closest('#sidebar')) closeAllFlyouts();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeDDs(); closeFreshnessPop(); closeAllFlyouts(); }
+});
+
+/* ─── 单选时区实时时钟（区分冬/夏令时，如 PST/PDT(-8) 冬令时 US/CA  12-08 02:02） ─── */
+function getOffsetMinutes(date, timeZone) {
+  try {
+    const offPart = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'shortOffset' })
+      .formatToParts(date).find(p => p.type === 'timeZoneName');
+    const val = offPart?.value || '';
+    if (val === 'GMT' || val === 'UTC') return 0;
+    const m = val.match(/GMT([+-])(\d+)(?::(\d+))?/);
+    if (!m) return null;
+    const sign = m[1] === '-' ? -1 : 1;
+    return sign * (parseInt(m[2], 10) * 60 + parseInt(m[3] || '0', 10));
+  } catch {
+    return null;
+  }
+}
+
+function getZonedParts(date, timeZone, tzObj) {
+  const fmt = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hour12: false
+  });
+  const parts = {};
+  for (const p of fmt.formatToParts(date)) parts[p.type] = p.value;
+  const hh = parts.hour === '24' ? '00' : parts.hour;
+
+  const curOffMin = getOffsetMinutes(date, timeZone);
+  let shortOff = tzObj?.fallbackOff || '+0';
+  if (curOffMin !== null) {
+    const sign = curOffMin >= 0 ? '+' : '-';
+    const abs = Math.abs(curOffMin);
+    const h = Math.floor(abs / 60), min = abs % 60;
+    shortOff = min ? `${sign}${h}:${String(min).padStart(2, '0')}` : `${sign}${h}`;
+  }
+
+  const y = date.getUTCFullYear();
+  const janOff = getOffsetMinutes(new Date(Date.UTC(y, 0, 15, 12)), timeZone);
+  const julOff = getOffsetMinutes(new Date(Date.UTC(y, 6, 15, 12)), timeZone);
+  const hasDst = janOff !== null && julOff !== null && janOff !== julOff;
+  const isDst = hasDst && curOffMin !== null && curOffMin > Math.min(janOff, julOff);
+  const seasonLabel = hasDst ? (isDst ? '夏令时' : '冬令时') : '';
+  const abbr = tzObj ? (isDst && tzObj.dstAbbr ? tzObj.dstAbbr : tzObj.stdAbbr) : 'UTC';
+
+  return {
+    ymd: `${parts.year}-${parts.month}-${parts.day}`,
+    mdhm: `${parts.month}-${parts.day} ${hh}:${parts.minute}`,
+    hm: `${hh}:${parts.minute}`,
+    full: `${parts.year}-${parts.month}-${parts.day} ${hh}:${parts.minute}`,
+    abbr,
+    shortOff,
+    hasDst,
+    isDst,
+    seasonLabel
+  };
+}
+
+function formatUtcInZone(utcIso, tzObj) {
+  const z = getZonedParts(new Date(utcIso), tzObj.iana, tzObj);
+  return {
+    full: z.full,
+    short: z.mdhm,
+    abbr: z.abbr
+  };
+}
+
+function getActiveTimezone() {
+  return SITE_TIMEZONES.find(t => t.key === STATE.selectedTzKey) || SITE_TIMEZONES[0];
+}
+
+function renderTzClock() {
+  const now = new Date();
+  const active = getActiveTimezone();
+  const curZ = getZonedParts(now, active.iana, active);
+  $('#tzClockAbbr').textContent = active.displayAbbr;
+  $('#tzClockTime').textContent = curZ.mdhm;
+
+  $('#dd-tzclock').innerHTML = SITE_TIMEZONES.map(t => {
+    const z = getZonedParts(now, t.iana, t);
+    const isCur = t.key === STATE.selectedTzKey;
+    const dstBadge = z.seasonLabel ? `<span class="tz-dst">${z.seasonLabel}</span>` : '';
+    return `<div class="tz-opt${isCur ? ' cur' : ''}" role="option" aria-selected="${isCur}" onclick="selectTimezone('${t.key}')">
+      <span class="tz-left"><span>${t.displayAbbr}(${z.shortOff})</span>${dstBadge}<span class="tz-country">${t.label}</span></span>
+      <span class="tz-val num">${z.mdhm}</span>
+    </div>`;
+  }).join('');
+}
+
+function selectTimezone(key) {
+  STATE.selectedTzKey = key;
+  renderTzClock();
+  closeDDs();
+  renderFreshnessCapsules();
+  if ($('#freshnessPop').classList.contains('on')) renderFreshnessPop();
+}
+
+/* ─── 三栏级联店铺选择（还原截图 3） ─── */
+function renderStoreCascade() {
+  const wrap = $('#storeChipWrap');
+  if (wrap) {
+    if (!STATE.selectedStores.length) {
+      wrap.innerHTML = '<span class="store-placeholder">请选择店铺</span>';
+    } else {
+      const first = STATE.selectedStores[0];
+      const extra = STATE.selectedStores.length > 1 ? ` <span style="color:var(--t3);font-size:11px">+${STATE.selectedStores.length - 1}</span>` : '';
+      wrap.innerHTML = `<span class="store-chip"><span>${first}</span><span class="x" title="清除" onclick="clearStores(event)">×</span></span>${extra}`;
+    }
+  }
+  const countries = Object.keys(STORE_TREE);
+  const col2 = countries.map(c => {
+    const list = STORE_TREE[c];
+    const picked = list.filter(s => STATE.selectedStores.includes(`Amazon / ${c} / ${s}`)).length;
+    const chkCls = picked === list.length ? 'on' : (picked > 0 ? 'part' : '');
+    return `<div class="store-item${STATE.activeCountry === c ? ' active' : ''}" onclick="setActiveCountry('${c}')">
+      <span class="s-chk ${chkCls}" onclick="toggleCountryStores(event,'${c}')"></span>
+      <span>${c}</span>
+      <span class="arr">›</span>
+    </div>`;
+  }).join('');
+  const stores = STORE_TREE[STATE.activeCountry] || [];
+  const col3 = stores.map(s => {
+    const full = `Amazon / ${STATE.activeCountry} / ${s}`;
+    const on = STATE.selectedStores.includes(full);
+    return `<div class="store-item${on ? ' active' : ''}" onclick="toggleSingleStore('${full}')">
+      <span class="s-chk ${on ? 'on' : ''}"></span>
+      <span>${s}</span>
+    </div>`;
+  }).join('');
+  $('#dd-store').innerHTML = `<div class="store-cols">
+    <div class="store-col">
+      <div class="store-item active"><span class="s-chk ${STATE.selectedStores.length ? 'part' : ''}"></span><span>Amazon</span><span class="arr">›</span></div>
+    </div>
+    <div class="store-col">${col2}</div>
+    <div class="store-col">${col3}</div>
+  </div>`;
+}
+
+function setActiveCountry(c) {
+  STATE.activeCountry = c;
+  renderStoreCascade();
+}
+
+function toggleCountryStores(e, c) {
+  e.stopPropagation();
+  STATE.activeCountry = c;
+  const fulls = STORE_TREE[c].map(s => `Amazon / ${c} / ${s}`);
+  const allOn = fulls.every(f => STATE.selectedStores.includes(f));
+  if (allOn) STATE.selectedStores = STATE.selectedStores.filter(f => !fulls.includes(f));
+  else fulls.forEach(f => { if (!STATE.selectedStores.includes(f)) STATE.selectedStores.push(f); });
+  renderStoreCascade();
+}
+
+function toggleSingleStore(full) {
+  if (STATE.selectedStores.includes(full)) {
+    STATE.selectedStores = STATE.selectedStores.filter(f => f !== full);
+  } else {
+    STATE.selectedStores.push(full);
+  }
+  renderStoreCascade();
+}
+
+function clearStores(e) {
+  e.stopPropagation();
+  STATE.selectedStores = [];
+  renderStoreCascade();
+}
+
+/* ─── 页面与 Tab 切换（仅保留 全部广告 与 广告分析） ─── */
+const PAGE_LABELS = {
+  allads: ['广告管理', '全部广告'],
+  adanalysis: ['数据中心', '广告分析']
+};
+
+const TAB_LABELS = {
+  allads: {
+    portfolio: '广告组合', campaign: '广告活动', adgroup: '广告组', bidadjust: '竞价调整',
+    pna: '商品&广告', target: '投放', negative: '否定投放', searchterm: '用户搜索词', oplog: '操作日志'
+  },
+  adanalysis: { ct: 'CT', store: '店铺', cat: '类目', owner: '销售负责人', style: 'Style' }
+};
+
+function switchPage(page, el) {
+  STATE.page = page;
+  $$('.sidebar .mi').forEach(m => m.classList.remove('on'));
+  if (el) el.classList.add('on');
+  $$('.page').forEach(p => p.classList.remove('on'));
+  document.getElementById('page-' + page).classList.add('on');
+  const [p1, p2] = PAGE_LABELS[page];
+  $('#crumb').innerHTML = p2 ? `<b>${p1}</b><span class="sep">/</span><b>${p2}</b>` : `<b>${p1}</b>`;
+  $('#topAdTypeSeg').style.display = page === 'allads' ? 'inline-flex' : 'none';
+  closeAllFlyouts();
+  closeFreshnessPop();
+  renderFreshnessCapsules();
+}
+
+function pickSimpleTab(el, page) {
+  el.parentElement.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  el.classList.add('on');
+  if (page === 'adanalysis') STATE.adanalysisTab = el.dataset.tab;
+  closeFreshnessPop();
+  renderFreshnessCapsules();
+}
+
+$('#adsTabs').addEventListener('click', e => {
+  const t = e.target.closest('.tab');
+  if (!t) return;
+  $$('#adsTabs .tab').forEach(x => x.classList.remove('on'));
+  t.classList.add('on');
+  STATE.alladsTab = t.dataset.tab;
+  closeFreshnessPop();
+  renderFreshnessCapsules();
+  if (t.dataset.tab !== 'campaign') toast(`已切换至「${t.textContent}」，全部广告各 Tab 适用统一数据更新说明`);
+});
+
+function setTopAdType(t, btn) {
+  STATE.adType = t;
+  $$('#topAdTypeSeg button').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  applyCampFilters();
+}
+
+function setDateMode(mode, el) {
+  STATE.dateMode = mode;
+  $$('#dd-date .di').forEach(d => d.classList.remove('cur'));
+  el.classList.add('cur');
+  const map = {
+    stable: '2026-11-27 ~ 2026-11-30',
+    today: '2026-12-08 ~ 2026-12-08',
+    recent7: '2026-12-01 ~ 2026-12-07',
+    recent14: '2026-11-17 ~ 2026-11-30'
+  };
+  $('#topDateLabel').textContent = map[mode];
+  closeDDs();
+  renderFreshnessCapsules();
+  if ($('#freshnessPop').classList.contains('on')) renderFreshnessPop();
+}
+
+function setCcy(ccy, el) {
+  $$('#dd-ccy .di').forEach(d => d.classList.remove('cur'));
+  el.classList.add('cur');
+  $('#topCcyLabel').textContent = ccy;
+  closeDDs();
+}
+
+/* ─── 核心：数据更新维度逻辑模型（仅 全部广告 与 广告分析 两套数据源） ─── */
+const DIMS_ALLADS = [
+  {
+    key: 'entity',
+    name: '实体数据',
+    metrics: '更新内容：广告活动等设置。如：状态、预算、竞价、预算剩余、开始/结束日期等',
+    freq: '1. 系统内操作完成后准实时更新<br>2. 系统外操作：基于 Amazon 的实时消息，5–10 分钟内更新，整体每小时 1 次更新',
+    pending: false,
+    utc: '2026-12-08T08:42:00Z'
+  },
+  {
+    key: 'ams',
+    name: 'AMS 小时数据',
+    metrics: '更新内容：广告活动、广告组、商品、投放的小时级表现数据。如：曝光量、点击量、花费、广告订单量、销售额、ACOS 等',
+    freq: '1. 近 3 天（含当天）：2 小时/次<br>2. 4–15 天：每天 3 点（北京）',
+    pending: false,
+    utc: '2026-12-08T08:30:00Z'
+  },
+  {
+    key: 'report',
+    name: 'Report 天数据',
+    metrics: '更新内容：广告各维度的天级表现数据。如：曝光量、点击量、花费、广告订单量、销售额、ACOS 等',
+    freq: '1. 近 3 天（含当天）：1 小时/次<br>2. 4–15 天：每天 19 点后（北京）',
+    pending: false,
+    utc: '2026-12-08T07:10:00Z'
+  }
+];
+
+const DIMS_ADANALYSIS = [
+  {
+    key: 'adAms',
+    name: '广告AMS 小时数据',
+    metrics: '更新内容：广告活动、广告组、商品、投放的小时级表现数据。如：曝光量、点击量、花费、广告订单量、销售额、ACOS 等',
+    freq: '每天 7、19 点 40 分刷新近 30 天',
+    pending: false,
+    utc: '2026-12-08T08:30:00Z'
+  },
+  {
+    key: 'adReport',
+    name: '广告Report 天数据',
+    metrics: '更新内容：广告各维度的天级表现数据。如：曝光量、点击量、花费、广告订单量、销售额、ACOS 等',
+    freq: '每天 7、9、11、13、15、17、19 点 40 分刷新近 60 天',
+    pending: false,
+    utc: '2026-12-08T07:10:00Z'
+  },
+  {
+    key: 'totalSales',
+    name: '总销售小时/天数据',
+    metrics: '总销售额、总销量、广销比（TACoS）分母数据',
+    freq: '待研发补充具体刷新规则',
+    pending: true,
+    utc: '2026-12-08T06:40:00Z'
+  },
+  {
+    key: 'traffic',
+    name: '流量数据',
+    metrics: 'SKU 和 Style 的 Session',
+    freq: '待研发补充具体刷新规则',
+    pending: true,
+    utc: '2026-12-08T06:10:00Z'
+  },
+  {
+    key: 'profitReturn',
+    name: '利润/退货数据',
+    metrics: 'SKU 和 Style 的退货量、退货率等',
+    freq: '待研发补充具体刷新规则',
+    pending: true,
+    utc: '2026-12-08T05:30:00Z'
+  },
+  {
+    key: 'inventory',
+    name: '库存数据',
+    metrics: 'FBA 可售、冗余库存',
+    freq: 'FBA 可售 / 冗余库存同步规则待补充',
+    pending: true,
+    utc: '2026-12-08T05:00:00Z'
+  },
+  {
+    key: 'styleMeta',
+    name: 'Style 主数据',
+    metrics: 'CT、销售负责人、商品类目、销售季节、新老品、目标定级、实际定级',
+    freq: '待研发补充具体刷新规则',
+    pending: true,
+    utc: '2026-12-08T04:00:00Z'
+  }
+];
+
+function getDimensionsForContext() {
+  return STATE.page === 'adanalysis' ? DIMS_ADANALYSIS : DIMS_ALLADS;
+}
+
+function getFreshnessSummary() {
+  const dims = getDimensionsForContext();
+  const primaryDim = STATE.page === 'adanalysis' ? dims[0] : dims[1];
+  return { dims, primaryUtc: primaryDim.utc };
+}
+
+function renderFreshnessCapsules() {
+  const mounts = {
+    allads: $('#freshMountAllads'),
+    adanalysis: $('#freshMountAdanalysis')
+  };
+  Object.values(mounts).forEach(m => { if (m) m.innerHTML = ''; });
+
+  const sum = getFreshnessSummary();
+  const mount = mounts[STATE.page];
+  if (!sum || !mount) return;
+
+  const activeTz = getActiveTimezone();
+  const t = formatUtcInZone(sum.primaryUtc, activeTz);
+
+  mount.innerHTML = `
+    <div class="freshness-wrap">
+      <button type="button" class="freshness-pill" id="activeFreshnessBtn" aria-expanded="false" aria-haspopup="dialog" title="点击查看数据更新逻辑与最新更新时间" onclick="toggleFreshnessPop(event,this)">
+        <span class="freshness-full num">数据更新至 ${t.full} (${t.abbr})</span>
+        <span class="freshness-short num">${t.short} (${t.abbr})</span>
+        <svg class="ic freshness-info-ic"><use href="#i-info"/></svg>
+      </button>
+    </div>`;
+}
+
+function toggleFreshnessPop(e, anchor) {
+  e.stopPropagation();
+  closeDDs();
+  closeAllFlyouts();
+  const pop = $('#freshnessPop');
+  const wasOn = pop.classList.contains('on');
+  if (wasOn) { closeFreshnessPop(); return; }
+  renderFreshnessPop();
+  const rect = anchor.getBoundingClientRect();
+  const popW = Math.min(680, window.innerWidth - 24);
+  const left = Math.max(12, Math.min(rect.right - popW, window.innerWidth - popW - 12));
+  pop.style.left = left + 'px';
+  pop.classList.add('on');
+  const popH = pop.offsetHeight || 440;
+  const top = Math.max(70, Math.min(rect.bottom + 8, window.innerHeight - popH - 12));
+  pop.style.top = top + 'px';
+  $('#activeFreshnessBtn')?.setAttribute('aria-expanded', 'true');
+}
+
+function closeFreshnessPop() {
+  $('#freshnessPop').classList.remove('on');
+  $('#activeFreshnessBtn')?.setAttribute('aria-expanded', 'false');
+}
+
+function renderPopTzSelect() {
+  const sel = $('#fpTzSelect');
+  if (!sel) return;
+  const now = new Date();
+  sel.innerHTML = POP_TIMEZONES.map(t => {
+    const z = getZonedParts(now, t.iana, t);
+    const seasonSuffix = z.seasonLabel ? ` · ${z.seasonLabel}` : '';
+    return `<option value="${t.key}">${t.displayAbbr} (${z.shortOff}${seasonSuffix})</option>`;
+  }).join('');
+  sel.value = STATE.popTzKey;
+}
+
+function renderFreshnessPop() {
+  const sum = getFreshnessSummary();
+  if (!sum) return;
+
+  renderPopTzSelect();
+
+  const bjTz = { iana:'Asia/Shanghai', stdAbbr:'CST', dstAbbr:null, displayAbbr:'CST', fallbackOff:'+8' };
+  const popTzObj = POP_TIMEZONES.find(t => t.key === STATE.popTzKey) || POP_TIMEZONES[0];
+
+  const rowsHtml = sum.dims.map(d => {
+    const bj = formatUtcInZone(d.utc, bjTz);
+    const sel = formatUtcInZone(d.utc, popTzObj);
+    return `<tr>
+      <td><div class="fp-dim-name">${d.name}</div></td>
+      <td>${d.metrics}</td>
+      <td>${d.freq}${d.pending ? '<span class="fp-pending">待补充</span>' : ''}</td>
+      <td>
+        <div class="fp-time-stack num">
+          <div class="fp-time-row"><span>${bj.full}</span><span class="fp-tz-tag bj">北京</span></div>
+          <div class="fp-time-row sub"><span>${sel.full}</span><span class="fp-tz-tag">${sel.abbr}</span></div>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+
+  $('#fpBody').innerHTML = `
+    <table class="fp-table">
+      <thead>
+        <tr>
+          <th style="width:108px">数据维度</th>
+          <th>包含内容</th>
+          <th>更新逻辑</th>
+          <th style="width:176px">最新更新时间</th>
+        </tr>
+      </thead>
+      <tbody>${rowsHtml}</tbody>
+    </table>`;
+}
+
+function setPopTimezone(key) {
+  STATE.popTzKey = key;
+  renderFreshnessPop();
+}
+
+function refreshSyncStatus() {
+  toast('已核对最新数据更新时间（示例）');
+}
+
+/* ─── 广告活动（默认页）数据与筛选渲染 ─── */
+const CAMPAIGN_ROWS = [
+  { v:1, t:'SP', n:'BM-BRUNO MARC KEYWORDS', store:'US/topshoesUS', delivery:'投放中', port:'SP Bruno Marc', tt:'手动广告', strat:'动态竞价－只降低', cost:'CPC', reach:'亚马逊站内', site:'US', budget:2000, baseBudget:3000, remain:'68%', suggest:'$2,400', active:'19.5h', missImp:'0 ~ 120', missClk:'0 ~ 3', spend:248120, sales:1980420, acos:12.53 },
+  { v:1, t:'SP', n:'AS-WWS-SAR034W-Walking-T3-shannon', store:'US/topshoesUS', delivery:'投放中', port:'SP-ALLSWIFIT', tt:'手动广告', strat:'动态竞价－只降低', cost:'CPC', reach:'亚马逊站内', site:'US', budget:450, baseBudget:300, remain:'12%', suggest:'$620', active:'14.2h', missImp:'1,840 ~ 3,200', missClk:'42 ~ 78', spend:142800, sales:1104200, acos:12.93 },
+  { v:1, t:'SP', n:'DP-Category FBA ALL-AUTO-Sherry.Su', store:'US/topshoesUS', delivery:'投放中', port:'SP Bruno Marc', tt:'自动广告', strat:'动态竞价－只降低', cost:'CPC', reach:'亚马逊站内', site:'US', budget:1200, baseBudget:1200, remain:'45%', suggest:'$1,350', active:'22.0h', missImp:'210 ~ 490', missClk:'6 ~ 14', spend:168200, sales:1240300, acos:13.56 },
+  { v:1, t:'SB', n:'BM-MOX-CEREMONY-06 LOUIS_2 DOWNING', store:'UK/topshoesUK', delivery:'投放中', port:'SB Bruno Marc', tt:'手动广告', strat:'固定竞价', cost:'CPC', reach:'站内及站外', site:'UK', budget:800, baseBudget:800, remain:'53%', suggest:'$880', active:'21.4h', missImp:'0', missClk:'0', spend:96400, sales:688200, acos:14.01 },
+  { v:1, t:'SP', n:'AS-WWS-SARS26001W-AUTO-shannon', store:'CA/topshoesCA', delivery:'投放中', port:'SP-ALLSWIFIT', tt:'自动广告', strat:'动态竞价－只降低', cost:'CPC', reach:'亚马逊站内', site:'CA', budget:320, baseBudget:300, remain:'29%', suggest:'$410', active:'18.0h', missImp:'920 ~ 1,640', missClk:'21 ~ 38', spend:48200, sales:342100, acos:14.09 },
+  { v:0, t:'SD', n:'SD-Retarget-SNWS248W', store:'DE/topshoesDE', delivery:'已暂停', port:'SP-ALLSWIFIT', tt:'手动广告', strat:'固定竞价', cost:'vCPM', reach:'站内及站外', site:'DE', budget:200, baseBudget:200, remain:'100%', suggest:'—', active:'0h', missImp:'—', missClk:'—', spend:21280, sales:146780, acos:14.50 }
+];
+
+$('#fCampaign').innerHTML += CAMPAIGN_ROWS.map(r => `<option value="${r.n}">${r.n}</option>`).join('');
+
+function applyCampFilters() {
+  const mode = $('#fMatch').value;
+  const kw = $('#fName').value.trim().toLowerCase();
+  const fStatus = $('#fStatus').value;
+  const fType = $('#fType').value;
+  const fPort = $('#fPortfolio').value;
+  const fCamp = $('#fCampaign').value;
+  const fDel = $('#fDelivery').value;
+  const fTt = $('#fTargetType').value;
+  const fStr = $('#fStrategy').value;
+  const fCost = $('#fCost').value;
+  const fReach = $('#fReach').value;
+  const fSite = $('#fSite').value;
+
+  const rows = CAMPAIGN_ROWS.filter(r =>
+    (STATE.adType === '全部' || r.t === STATE.adType)
+    && (!kw || (mode === 'equals' ? r.n.toLowerCase() === kw : r.n.toLowerCase().includes(kw)))
+    && (!fStatus || String(r.v) === fStatus)
+    && (!fType || r.t === fType)
+    && (!fPort || r.port === fPort)
+    && (!fCamp || r.n === fCamp)
+    && (!fDel || r.delivery === fDel)
+    && (!fTt || r.tt === fTt)
+    && (!fStr || r.strat === fStr)
+    && (!fCost || r.cost === fCost)
+    && (!fReach || r.reach === fReach)
+    && (!fSite || r.site === fSite)
+  );
+
+  $('#adsTbody').innerHTML = rows.length ? rows.map(r => `
+    <tr>
+      <td><span class="chk" onclick="this.classList.toggle('on')"></span></td>
+      <td><button type="button" class="tgl${r.v ? ' on' : ''}" aria-label="开关 ${r.n}" onclick="this.classList.toggle('on')"></button></td>
+      <td><span class="tagmini ${r.t.toLowerCase()}">${r.t}</span><a>${r.n}</a></td>
+      <td>${r.store}</td>
+      <td><span class="st-tag${r.delivery === '已暂停' ? ' paused' : ''}">${r.delivery}</span></td>
+      <td class="num">$${r.budget.toLocaleString()} <a class="btn txt" onclick="toast('修改预算：${r.n}')">✎</a></td>
+      <td class="num">$${r.baseBudget.toLocaleString()}</td>
+      <td class="num">${r.remain}</td>
+      <td class="num">${r.suggest}</td>
+      <td class="num">${r.active}</td>
+      <td class="num">${r.missImp}</td>
+      <td class="num">${r.missClk}</td>
+      <td class="num">$${r.spend.toLocaleString()}<div class="cellcmp">上期 $${Math.round(r.spend * 0.94).toLocaleString()}</div></td>
+      <td class="num">$${r.sales.toLocaleString()}<div class="cellcmp">上期 $${Math.round(r.sales * 0.91).toLocaleString()}</div></td>
+      <td class="num">${r.acos.toFixed(2)}%<div class="cellcmp">上期 ${(r.acos + 0.42).toFixed(2)}%</div></td>
+      <td style="text-align:right"><a class="btn txt" onclick="toast('查看活动详情：${r.n}')">详情</a></td>
+    </tr>`).join('') : '<tr><td colspan="16" style="text-align:center;padding:36px;color:var(--t4)">暂无符合条件的广告活动</td></tr>';
+  $('#adsRowTotal').textContent = rows.length;
+}
+
+function resetCampFilters() {
+  $('#fMatch').value = 'contains';
+  $('#fName').value = '';
+  $$('#adsFilters .f-sel').forEach(s => { s.value = ''; s.classList.remove('filled'); });
+  applyCampFilters();
+}
+
+function toggleAllCamp(el) {
+  el.classList.toggle('on');
+  const on = el.classList.contains('on');
+  $$('#adsTbody .chk').forEach(c => c.classList.toggle('on', on));
+}
+
+function toggleAdsChart(btn) {
+  btn.classList.toggle('on');
+  const on = btn.classList.contains('on');
+  btn.setAttribute('aria-pressed', String(on));
+  $('#adsChartBox').hidden = !on;
+}
+
+function setAdsGran(btn, gran) {
+  STATE.gran = gran;
+  $$('#adsGranSeg .s').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  drawMainTrend();
+}
+
+/* ─── KPI 卡 & SVG 趋势图 ─── */
+const KPI_CARDS = [
+  { key:'spend', label:'花费 ($)', val:'72.5万', unit:'总计', prev:'0.00 --' },
+  { key:'sales', label:'广告销售额 ($)', val:'550.2万', unit:'总计', prev:'0.00 --' },
+  { key:'acos', label:'ACOS', val:'13.17%', unit:'平均', prev:'0.00% --' },
+  { key:'imp', label:'曝光量', val:'1.7亿', unit:'总计', prev:'0 --' },
+  { key:'clk', label:'点击量', val:'115.4万', unit:'总计', prev:'0 --' },
+  { key:'ctr', label:'点击率', val:'0.69%', unit:'平均', prev:'0.00% --' },
+  { key:'cvr', label:'转化率', val:'13.27%', unit:'平均', prev:'0.00% --' }
+];
+
+function renderKpiCards() {
+  $('#adsMcards').innerHTML = KPI_CARDS.map(c => {
+    const idx = STATE.selectedMetrics.indexOf(c.key);
+    const cls = idx === 0 ? ' sel-a' : (idx === 1 ? ' sel-b' : '');
+    return `<div class="mcard${cls}" onclick="pickKpiMetric('${c.key}')">
+      <div class="t"><span>${c.label}</span><span style="color:var(--t4)">▾</span></div>
+      <div class="v num">${c.val}<small>${c.unit}</small></div>
+      <div class="c">${c.prev}</div>
+    </div>`;
+  }).join('');
+}
+
+function pickKpiMetric(key) {
+  if (!STATE.selectedMetrics.includes(key)) {
+    STATE.selectedMetrics = [STATE.selectedMetrics[1], key];
+  }
+  renderKpiCards();
+  drawMainTrend();
+}
+
+function drawDualTrend(svgId, xLabels, s1, s2, w = 1120, h = 190) {
+  const L = 46, R = 42, T = 16, B = 24, pw = w - L - R, ph = h - T - B;
+  const min1 = Math.min(...s1) * 0.85, max1 = Math.max(...s1) * 1.1;
+  const min2 = Math.min(...s2) * 0.85, max2 = Math.max(...s2) * 1.1;
+  const x = i => L + pw * i / Math.max(1, xLabels.length - 1);
+  const y1 = v => T + ph * (1 - (v - min1) / Math.max(1e-6, max1 - min1));
+  const y2 = v => T + ph * (1 - (v - min2) / Math.max(1e-6, max2 - min2));
+  let svg = `<defs><linearGradient id="g-${svgId}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5a623" stop-opacity=".22"/><stop offset="100%" stop-color="#f5a623" stop-opacity=".02"/></linearGradient></defs>`;
+  for (let i = 0; i <= 4; i++) {
+    const yy = T + ph * i / 4;
+    svg += `<line class="gl" x1="${L}" y1="${yy}" x2="${w - R}" y2="${yy}"/>`;
+  }
+  xLabels.forEach((lbl, i) => { svg += `<text x="${x(i)}" y="${h - 6}" text-anchor="middle">${lbl}</text>`; });
+  const p1 = s1.map((v, i) => `${x(i)},${y1(v)}`).join(' ');
+  const p2 = s2.map((v, i) => `${x(i)},${y2(v)}`).join(' ');
+  svg += `<polygon points="${L},${T + ph} ${p1} ${w - R},${T + ph}" fill="url(#g-${svgId})"/>`;
+  svg += `<polyline points="${p1}" fill="none" stroke="#f5a623" stroke-width="2.2"/>`;
+  svg += `<polyline points="${p2}" fill="none" stroke="#e8465a" stroke-width="2.2"/>`;
+  s1.forEach((v, i) => { svg += `<circle cx="${x(i)}" cy="${y1(v)}" r="3.2" fill="#fff" stroke="#f5a623" stroke-width="2"/>`; });
+  s2.forEach((v, i) => { svg += `<circle cx="${x(i)}" cy="${y2(v)}" r="3.2" fill="#fff" stroke="#e8465a" stroke-width="2"/>`; });
+  document.getElementById(svgId).innerHTML = svg;
+}
+
+function drawMainTrend() {
+  const labels = STATE.gran === '小时'
+    ? ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00']
+    : ['20261127', '20261128', '20261129', '20261130'];
+  const s1 = STATE.gran === '小时' ? [8.2, 7.1, 12.4, 18.6, 20.1, 16.4] : [19.4, 16.2, 16.4, 19.8];
+  const s2 = STATE.gran === '小时' ? [11.2, 12.8, 14.1, 13.5, 12.9, 12.4] : [12.1, 14.4, 13.6, 12.2];
+  drawDualTrend('adsTrendSvg', labels, s1, s2);
+}
+
+/* ─── 初始化 ─── */
+renderKpiCards();
+drawMainTrend();
+applyCampFilters();
+drawDualTrend('adaTrendSvg', ['11-24', '11-25', '11-26', '11-27', '11-28', '11-29', '11-30'], [16, 18, 17, 21, 19, 20, 22], [14.8, 14.2, 14.5, 13.9, 14.1, 13.8, 14.4], 1120, 170);
+renderTzClock();
+renderStoreCascade();
+renderFreshnessCapsules();
+setInterval(renderTzClock, 15000);
+</script>
+</body>
+</html>

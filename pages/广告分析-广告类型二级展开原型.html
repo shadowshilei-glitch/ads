@@ -1290,6 +1290,16 @@ body {
   flex-wrap: wrap;
 }
 .aa-pie-card-hd strong { font-size: 13px; color: var(--aa-ink); }
+.aa-pie-card-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.aa-icon-btn.aa-icon-btn-sm {
+  width: 24px;
+  height: 24px;
+}
 .aa-seg.aa-seg-sm button { padding: 2px 9px; font-size: 12px; }
 .aa-pie-svg-wrap {
   position: relative;
@@ -1978,9 +1988,6 @@ body {
               <div class="aa-st-sec-hd">
                 <strong>广告结构占比</strong>
                 <div class="ads-inline">
-                  <button type="button" class="aa-icon-btn" id="btnStPieExport" title="下载" aria-label="下载广告结构占比">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                  </button>
                   <div class="aa-seg" id="stPieViewSeg" role="group" aria-label="图表切换">
                     <button type="button" class="is-active" data-view="chart" aria-pressed="true">图</button>
                     <button type="button" data-view="table" aria-pressed="false">表</button>
@@ -2733,8 +2740,8 @@ body {
 
   const ui = window.AdsUI;
 
-  /* ═══════════════ 1. 70 Live Fields Schema ═══════════════ */
-  // Exact 12 基础信息 + 58 指标 = 70 fields from https://ads.wangoon.cn/data-center/ads-analysis
+  /* ═══════════════ 1. 76 Live Fields Schema (70 + 6 类型占比) ═══════════════ */
+  // Exact 12 基础信息 + 64 指标 (25 pure-ad + 6 sub-only type-share + 33 non-ad/mixed) = 76 fields
   const ALL_COLUMNS = [
     { key: "style", label: "Style", group: "info", tabs: ["STYLE"], requiredTab: "STYLE", fixedTab: "STYLE", fmt: "text" },
     { key: "shop", label: "平台/站点/店铺", group: "info", tabs: ["CT", "SHOP", "CATEGORY", "OWNER", "STYLE"], requiredTab: "SHOP", fixedTab: "SHOP", fmt: "text" },
@@ -2748,15 +2755,18 @@ body {
     { key: "targetGrade", label: "目标定级", group: "info", tabs: ["STYLE"], fmt: "text" },
     { key: "actualGrade", label: "实际定级", group: "info", tabs: ["STYLE"], fmt: "text" },
 
-    // 58 指标: 25 pure-ad (adSubRow: true) + 33 non-ad/mixed (adSubRow: false)
+    // 64 指标: 25 pure-ad (adSubRow: true) + 6 sub-only type-share (adSubRow: true, subOnly: true) + 33 non-ad/mixed (adSubRow: false)
     { key: "totalSales", label: "总销售额", group: "metric", adSubRow: false, fmt: "money", sortable: true },
     { key: "totalUnits", label: "总销量", group: "metric", adSubRow: false, fmt: "int", sortable: true },
     { key: "totalOrders", label: "总订单量", group: "metric", adSubRow: false, fmt: "int", sortable: true },
     { key: "avgPrice", label: "成交均价", group: "metric", adSubRow: false, fmt: "money2", sortable: true },
 
     { key: "adSales", label: "广告销售额", group: "metric", adSubRow: true, fmt: "money", sortable: true },
+    { key: "adSalesTypeShare", label: "广告销售额类型占比", group: "metric", adSubRow: true, subOnly: true, fmt: "pct", sortable: false },
     { key: "adUnits", label: "广告销量", group: "metric", adSubRow: true, fmt: "int", sortable: true },
+    { key: "adUnitsTypeShare", label: "广告销量类型占比", group: "metric", adSubRow: true, subOnly: true, fmt: "pct", sortable: false },
     { key: "adOrders", label: "广告订单量", group: "metric", adSubRow: true, fmt: "int", sortable: true },
+    { key: "adOrdersTypeShare", label: "广告订单量类型占比", group: "metric", adSubRow: true, subOnly: true, fmt: "pct", sortable: false },
 
     { key: "natSales", label: "自然销售额", group: "metric", adSubRow: false, fmt: "money", sortable: true },
     { key: "natUnits", label: "自然销量", group: "metric", adSubRow: false, fmt: "int", sortable: true },
@@ -2813,9 +2823,12 @@ body {
     { key: "sessionsBrowser", label: "Sessions-Browser", group: "metric", adSubRow: false, fmt: "int", sortable: true },
 
     { key: "impressions", label: "曝光量", group: "metric", adSubRow: true, fmt: "int", sortable: true },
+    { key: "impressionsTypeShare", label: "曝光量类型占比", group: "metric", adSubRow: true, subOnly: true, fmt: "pct", sortable: false },
     { key: "clicks", label: "点击量", group: "metric", adSubRow: true, fmt: "int", sortable: true },
+    { key: "clicksTypeShare", label: "点击量类型占比", group: "metric", adSubRow: true, subOnly: true, fmt: "pct", sortable: false },
     { key: "ctr", label: "广告点击率", group: "metric", adSubRow: true, fmt: "pct", sortable: true },
     { key: "spend", label: "花费", group: "metric", adSubRow: true, fmt: "money", sortable: true },
+    { key: "spendTypeShare", label: "花费类型占比", group: "metric", adSubRow: true, subOnly: true, fmt: "pct", sortable: false },
     { key: "cpc", label: "广告点击成本", group: "metric", adSubRow: true, fmt: "money2", sortable: true },
     { key: "cpo", label: "广告订单成本", group: "metric", adSubRow: true, fmt: "money2", sortable: true },
     { key: "acos", label: "ACOS", group: "metric", adSubRow: true, fmt: "pct", sortable: true },
@@ -2911,37 +2924,51 @@ body {
     { key: "roas", label: "ROAS", unit: "" }
   ];
 
-  // Exact 52 metric columns for Style趋势 > 趋势 table (all 52 metrics after 日期)
-  const STYLE_TREND_METRICS = ALL_COLUMNS.filter(c => c.group === "metric");
-  // Exact 25 pure-ad metric columns & KPI options for SP/SB/SD sub-row 趋势分析 modal
+  // Exact 58 metric columns for Style趋势 > 趋势 / 维度趋势 table (excluding 6 subOnly type-share columns)
+  const STYLE_TREND_METRICS = ALL_COLUMNS.filter(c => c.group === "metric" && !c.subOnly);
+  // Exact 31 metric columns (25 pure-ad + 6 sub-only type-share) for SP/SB/SD sub-row 趋势分析 modal & long export
   const PURE_AD_METRICS = ALL_COLUMNS.filter(c => c.group === "metric" && c.adSubRow);
   const PURE_AD_KPI_OPTIONS = KPI_OPTIONS.filter(o => !o.alias && COL_BY_KEY[o.key]?.adSubRow);
+  const SUB_ROW_KPI_OPTIONS = [
+    ...PURE_AD_KPI_OPTIONS,
+    { key: "impressionsTypeShare", label: "曝光量类型占比", agg: "平均", fmt: "pct" },
+    { key: "clicksTypeShare", label: "点击量类型占比", agg: "平均", fmt: "pct" },
+    { key: "spendTypeShare", label: "花费类型占比", agg: "平均", fmt: "pct" },
+    { key: "adOrdersTypeShare", label: "广告订单量类型占比", agg: "平均", fmt: "pct" },
+    { key: "adSalesTypeShare", label: "广告销售额类型占比", agg: "平均", fmt: "pct" },
+    { key: "adUnitsTypeShare", label: "广告销量类型占比", agg: "平均", fmt: "pct" }
+  ];
 
   const DEFAULT_VISIBLE_BY_TAB = {
     STYLE: [
       "style", "shop", "ct", "brand", "season", "category", "ageTag", "owner", "tier", "targetGrade", "actualGrade", "bsrRank",
       "totalSales", "totalOrders", "natSales", "tacos", "profitRate", "returnRate", "sessions",
-      "impressions", "clicks", "ctr", "spend", "cpc", "adOrders", "adCvr", "adSales", "acos", "roas"
+      "impressions", "impressionsTypeShare", "clicks", "clicksTypeShare", "ctr", "spend", "spendTypeShare", "cpc",
+      "adOrders", "adOrdersTypeShare", "adUnits", "adUnitsTypeShare", "adCvr", "adSales", "adSalesTypeShare", "acos", "roas"
     ],
     CT: [
       "ct", "shop",
       "totalSales", "totalUnits", "totalOrders", "avgPrice", "natSales", "tacos", "profitRate", "sessions",
-      "impressions", "clicks", "ctr", "spend", "cpc", "adOrders", "adCvr", "adSales", "acos", "roas"
+      "impressions", "impressionsTypeShare", "clicks", "clicksTypeShare", "ctr", "spend", "spendTypeShare", "cpc",
+      "adOrders", "adOrdersTypeShare", "adUnits", "adUnitsTypeShare", "adCvr", "adSales", "adSalesTypeShare", "acos", "roas"
     ],
     SHOP: [
       "shop",
       "totalSales", "totalUnits", "totalOrders", "avgPrice", "natSales", "tacos", "profitRate", "sessions",
-      "impressions", "clicks", "ctr", "spend", "cpc", "adOrders", "adCvr", "adSales", "acos", "roas"
+      "impressions", "impressionsTypeShare", "clicks", "clicksTypeShare", "ctr", "spend", "spendTypeShare", "cpc",
+      "adOrders", "adOrdersTypeShare", "adUnits", "adUnitsTypeShare", "adCvr", "adSales", "adSalesTypeShare", "acos", "roas"
     ],
     CATEGORY: [
       "category", "shop",
       "totalSales", "totalUnits", "totalOrders", "avgPrice", "natSales", "tacos", "profitRate", "sessions",
-      "impressions", "clicks", "ctr", "spend", "cpc", "adOrders", "adCvr", "adSales", "acos", "roas"
+      "impressions", "impressionsTypeShare", "clicks", "clicksTypeShare", "ctr", "spend", "spendTypeShare", "cpc",
+      "adOrders", "adOrdersTypeShare", "adUnits", "adUnitsTypeShare", "adCvr", "adSales", "adSalesTypeShare", "acos", "roas"
     ],
     OWNER: [
       "owner", "shop",
       "totalSales", "totalUnits", "totalOrders", "avgPrice", "natSales", "tacos", "profitRate", "sessions",
-      "impressions", "clicks", "ctr", "spend", "cpc", "adOrders", "adCvr", "adSales", "acos", "roas"
+      "impressions", "impressionsTypeShare", "clicks", "clicksTypeShare", "ctr", "spend", "spendTypeShare", "cpc",
+      "adOrders", "adOrdersTypeShare", "adUnits", "adUnitsTypeShare", "adCvr", "adSales", "adSalesTypeShare", "acos", "roas"
     ]
   };
 
@@ -2949,7 +2976,11 @@ body {
     default: { name: "默认", cols: null },
     ad_compare: {
       name: "广告对比精简模板",
-      cols: ["style", "shop", "ct", "owner", "tier", "actualGrade", "totalSales", "tacos", "impressions", "clicks", "ctr", "spend", "cpc", "adOrders", "adCvr", "adSales", "acos", "roas"]
+      cols: [
+        "style", "shop", "ct", "owner", "tier", "actualGrade", "totalSales", "tacos",
+        "impressions", "impressionsTypeShare", "clicks", "clicksTypeShare", "ctr", "spend", "spendTypeShare", "cpc",
+        "adOrders", "adOrdersTypeShare", "adUnits", "adUnitsTypeShare", "adCvr", "adSales", "adSalesTypeShare", "acos", "roas"
+      ]
     }
   };
 
@@ -3312,7 +3343,7 @@ body {
   const CURRENCY_RATE = { USD: 1, EUR: 0.92, GBP: 0.79, CAD: 1.38, MXN: 17.5 };
   const CURRENCY_SYM = { USD: "$", EUR: "€", GBP: "£", CAD: "C$", MXN: "MX$" };
 
-  function computeFullMetrics(base, ads) {
+  function computeFullMetrics(base, ads, totalAds = null) {
     const totalSales = base ? base.totalSales : null;
     const totalUnits = base ? base.totalUnits : null;
     const totalOrders = base ? base.totalOrders : null;
@@ -3340,6 +3371,14 @@ body {
     const actualAdUnitsShare = base ? safeDiv(ads.actualAdUnits, totalUnits) : null;
     const actualAdOrdersShare = base ? safeDiv(ads.actualAdOrders, totalOrders) : null;
 
+    // 仅 SP/SB/SD 子行展示：该类型指标 / (SP + SB + SD 对应指标之和)
+    const impressionsTypeShare = totalAds ? safeDiv(ads.impressions, totalAds.impressions) : null;
+    const clicksTypeShare = totalAds ? safeDiv(ads.clicks, totalAds.clicks) : null;
+    const spendTypeShare = totalAds ? safeDiv(ads.spend, totalAds.spend) : null;
+    const adOrdersTypeShare = totalAds ? safeDiv(ads.adOrders, totalAds.adOrders) : null;
+    const adSalesTypeShare = totalAds ? safeDiv(ads.adSales, totalAds.adSales) : null;
+    const adUnitsTypeShare = totalAds ? safeDiv(ads.adUnits, totalAds.adUnits) : null;
+
     const profitRate = base ? safeDiv(base.grossProfit, totalSales) : null;
     const returnRate = base ? safeDiv(base.returns, totalUnits) : null;
 
@@ -3351,7 +3390,9 @@ body {
 
     return {
       totalSales, totalUnits, totalOrders, avgPrice,
-      adSales: ads.adSales, adUnits: ads.adUnits, adOrders: ads.adOrders,
+      adSales: ads.adSales, adSalesTypeShare,
+      adUnits: ads.adUnits, adUnitsTypeShare,
+      adOrders: ads.adOrders, adOrdersTypeShare,
       natSales, natUnits, natOrders,
       totalCvr, natCvr, adCvr, actualAdCvr,
       actualAdSales: ads.actualAdSales, actualAdUnits: ads.actualAdUnits, actualAdOrders: ads.actualAdOrders,
@@ -3368,7 +3409,11 @@ body {
       age455: base ? base.age455 : null,
       sessions, natTraffic: base ? base.natTraffic : null,
       sessionsApp: base ? base.sessionsApp : null, sessionsBrowser: base ? base.sessionsBrowser : null,
-      impressions: ads.impressions, clicks: ads.clicks, ctr, spend: ads.spend, cpc, cpo, acos, roas
+      impressions: ads.impressions, impressionsTypeShare,
+      clicks: ads.clicks, clicksTypeShare,
+      ctr,
+      spend: ads.spend, spendTypeShare,
+      cpc, cpo, acos, roas
     };
   }
 
@@ -3400,15 +3445,24 @@ body {
     }
     baseSum.sellableDays = items.length ? Math.round(baseSum.sellableDaysSum / items.length) : 0;
 
+    const typeTotal = {
+      impressions: channelsSum.SP.impressions + channelsSum.SB.impressions + channelsSum.SD.impressions,
+      clicks: channelsSum.SP.clicks + channelsSum.SB.clicks + channelsSum.SD.clicks,
+      spend: round2(channelsSum.SP.spend + channelsSum.SB.spend + channelsSum.SD.spend),
+      adOrders: channelsSum.SP.adOrders + channelsSum.SB.adOrders + channelsSum.SD.adOrders,
+      adSales: round2(channelsSum.SP.adSales + channelsSum.SB.adSales + channelsSum.SD.adSales),
+      adUnits: channelsSum.SP.adUnits + channelsSum.SB.adUnits + channelsSum.SD.adUnits
+    };
+
     return {
       base: baseSum,
       ads: adSum,
       channels: channelsSum,
       metrics: computeFullMetrics(baseSum, adSum),
       subMetrics: {
-        SP: computeFullMetrics(null, channelsSum.SP),
-        SB: computeFullMetrics(null, channelsSum.SB),
-        SD: computeFullMetrics(null, channelsSum.SD)
+        SP: computeFullMetrics(null, channelsSum.SP, typeTotal),
+        SB: computeFullMetrics(null, channelsSum.SB, typeTotal),
+        SD: computeFullMetrics(null, channelsSum.SD, typeTotal)
       }
     };
   }
@@ -3842,7 +3896,7 @@ body {
 
         if (ctx.isSummary) {
           if (col.key === fixedKey) return ui.element("span", {}, row.dimLabel);
-          if (col.group === "info") return ui.element("span", { class: "aa-muted-dash" }, "-");
+          if (col.group === "info" || col.subOnly) return ui.element("span", { class: "aa-muted-dash" }, "-");
           return renderMetricNode(col, row.metrics[col.key], row.prevMetrics[col.key]);
         }
 
@@ -3866,6 +3920,8 @@ body {
           if (col.fmt === "tier") return renderTierText(val);
           return val ? String(val) : ui.element("span", { class: "aa-muted-dash" }, "-");
         }
+
+        if (col.subOnly) return ui.element("span", { class: "aa-muted-dash" }, "-");
 
         return renderMetricNode(col, row.metrics[col.key], row.prevMetrics[col.key]);
       }
@@ -4863,7 +4919,8 @@ body {
         }</tr>`;
         bodyHtml = `<div class="aa-pie-tbl-wrap"><table class="aa-pie-tbl"><thead>${head}</thead><tbody>${rowsHtml}</tbody><tfoot>${footHtml}</tfoot></table></div>`;
       }
-      return `<div class="aa-pie-card" data-pie-dim="${dim.id}"><div class="aa-pie-card-hd"><strong>${dim.title}</strong>${segHtml}</div>${bodyHtml}</div>`;
+      const exportBtnHtml = `<button type="button" class="aa-icon-btn aa-icon-btn-sm" data-pie-export="${dim.id}" title="下载${dim.title}" aria-label="下载${dim.title}占比"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>`;
+      return `<div class="aa-pie-card" data-pie-dim="${dim.id}"><div class="aa-pie-card-hd"><strong>${dim.title}</strong><div class="aa-pie-card-tools">${exportBtnHtml}${segHtml}</div></div>${bodyHtml}</div>`;
     }).join("");
   }
 
@@ -5489,7 +5546,7 @@ body {
     const tabLabels = { CT: "CT", SHOP: "店铺", CATEGORY: "类目", OWNER: "销售负责人", STYLE: "Style", SUMMARY: "汇总" };
     const ctxLabel = tabLabels[tab] || tab;
     const modalPalette = CHART_COLORS;
-    const modalKpiPool = adType ? PURE_AD_KPI_OPTIONS : KPI_OPTIONS;
+    const modalKpiPool = adType ? SUB_ROW_KPI_OPTIONS : KPI_OPTIONS;
     const modalTblMetrics = adType ? PURE_AD_METRICS : STYLE_TREND_METRICS;
 
     let modalDateKey = state.globalDate;
@@ -5791,7 +5848,9 @@ body {
           }
         });
         const badge = c.group === "metric"
-          ? ui.tag(c.adSubRow ? "纯广告指标" : "综合/非广告", c.adSubRow ? "info" : undefined)
+          ? (c.subOnly
+            ? ui.tag("仅子行", "purple")
+            : ui.tag(c.adSubRow ? "纯广告指标" : "综合/非广告", c.adSubRow ? "info" : undefined))
           : ui.tag(isApp ? "基础信息" : "部分Tab", undefined);
         return ui.element("div", { class: "aa-col-row", style: isApp ? null : "opacity:.45" },
           ui.element("label", {}, chk, c.label),
@@ -6241,7 +6300,6 @@ body {
     const cardsHost = document.getElementById("stPieCards");
     const tip = document.getElementById("stPieTip");
     const viewSeg = document.getElementById("stPieViewSeg");
-    const exportBtn = document.getElementById("btnStPieExport");
     const msEls = [document.getElementById("stPieMsType"), document.getElementById("stPieMsMetric")];
 
     msEls.forEach(el => {
@@ -6276,6 +6334,37 @@ body {
     });
 
     cardsHost?.addEventListener("click", e => {
+      const expBtn = e.target.closest("[data-pie-export]");
+      if (expBtn) {
+        if (!stPieLatestCache) return;
+        const dim = ST_PIE_DIMS.find(d => d.id === expBtn.dataset.pieExport);
+        if (!dim) return;
+        const agg = aggregateStPieDim(dim, stPieLatestCache.rawSplits);
+        const ms = state.stPieMetrics;
+        const isEmpty = !agg.items.length || ms.every(k => !agg.totals[k]);
+        if (isEmpty) {
+          ui.toast(`当前筛选下暂无${dim.title}可导出数据`, "warning");
+          return;
+        }
+        const headers = ["Style", "维度", "颗粒度", "分类", ...ms.flatMap(k => [ST_PIE_METRIC_BY_KEY[k].label, `${ST_PIE_METRIC_BY_KEY[k].label}占比`])];
+        const rows = agg.items.map(it => [
+          stPieLatestCache.rec.style,
+          dim.title,
+          agg.gran.n,
+          it.key,
+          ...ms.flatMap(k => [formatValue(it.v[k], ST_PIE_METRIC_BY_KEY[k].fmt), stPiePct(it.v[k], agg.totals[k])])
+        ]);
+        rows.push([
+          stPieLatestCache.rec.style,
+          dim.title,
+          agg.gran.n,
+          "合计",
+          ...ms.flatMap(k => [formatValue(agg.totals[k], ST_PIE_METRIC_BY_KEY[k].fmt), agg.totals[k] > 0 ? "100.0%" : "--"])
+        ]);
+        downloadCsv(`${stPieLatestCache.rec.style}_${dim.title}_${agg.gran.n}_占比.csv`, headers, rows);
+        ui.toast(`已导出 ${stPieLatestCache.rec.style} ${dim.title}（${agg.gran.n}）占比`, "success");
+        return;
+      }
       const btn = e.target.closest("[data-pie-gran]");
       if (!btn) return;
       state.stPieGran[btn.dataset.pieDim] = btn.dataset.pieGran;
@@ -6319,27 +6408,6 @@ body {
     cardsHost?.addEventListener("mouseleave", () => {
       if (tip) tip.hidden = true;
       cardsHost.querySelectorAll(".aa-pie-card").forEach(c => highlightCard(c, null));
-    });
-
-    exportBtn?.addEventListener("click", () => {
-      if (!stPieLatestCache) return;
-      const ms = state.stPieMetrics;
-      const headers = ["Style", "维度", "颗粒度", "分类", ...ms.flatMap(k => [ST_PIE_METRIC_BY_KEY[k].label, `${ST_PIE_METRIC_BY_KEY[k].label}占比`])];
-      const rows = [];
-      ST_PIE_DIMS.forEach(dim => {
-        const agg = aggregateStPieDim(dim, stPieLatestCache.rawSplits);
-        agg.items.forEach(it => {
-          rows.push([
-            stPieLatestCache.rec.style,
-            dim.title,
-            agg.gran.n,
-            it.key,
-            ...ms.flatMap(k => [formatValue(it.v[k], ST_PIE_METRIC_BY_KEY[k].fmt), stPiePct(it.v[k], agg.totals[k])])
-          ]);
-        });
-      });
-      downloadCsv(`${stPieLatestCache.rec.style}_广告结构占比.csv`, headers, rows);
-      ui.toast(`已导出 ${stPieLatestCache.rec.style} 广告结构占比`, "success");
     });
   })();
 
