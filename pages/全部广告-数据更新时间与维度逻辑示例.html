@@ -583,7 +583,7 @@ body.cmp-on .cellcmp{display:block}
   </div>
   <div class="fp-body" id="fpBody"></div>
   <div class="fp-foot">
-    <span>浮层内时区切换仅用于查看对照，不影响顶部栏时区；标“待补充”的刷新规则待确认补充。</span>
+    <span>浮层内时区切换仅用于查看对照，不影响顶部栏时区。</span>
   </div>
 </div>
 
@@ -985,16 +985,16 @@ const DIMS_ALLADS = [
   {
     key: 'ams',
     name: 'AMS 小时数据',
-    metrics: '更新内容：广告活动、广告组、商品、投放的小时级表现数据。如：曝光量、点击量、花费、广告订单量、销售额、ACOS 等',
-    freq: '1. 近 3 天（含当天）：2 小时/次<br>2. 4–15 天：每天 3 点（北京）',
+    metrics: '更新内容：广告活动、广告组、商品、投放的小时级表现数据。<br>如：曝光量、点击量、花费、广告订单量、销售额、ACOS 等',
+    freq: '1. 0–3 天（含当天）：2 小时/次<br>2. 4–15 天：每天 1 次，3 点<br>3. 16 天及之后：每周 1 次',
     pending: false,
     utc: '2026-12-08T08:30:00Z'
   },
   {
     key: 'report',
     name: 'Report 天数据',
-    metrics: '更新内容：广告各维度的天级表现数据。如：曝光量、点击量、花费、广告订单量、销售额、ACOS 等',
-    freq: '1. 近 3 天（含当天）：1 小时/次<br>2. 4–15 天：每天 19 点后（北京）',
+    metrics: '更新内容：广告各维度的天级表现数据<br>如：曝光量、点击量、花费、广告订单量、销售额、ACOS 等',
+    freq: '1. 0–3 天（含当天）：1 小时/次<br>2. 4–15 天：每天 1 次，19 点<br>3. 16 天及之后：每周 1 次',
     pending: false,
     utc: '2026-12-08T07:10:00Z'
   }
@@ -1004,7 +1004,7 @@ const DIMS_ADANALYSIS = [
   {
     key: 'adAms',
     name: '广告AMS 小时数据',
-    metrics: '更新内容：广告活动、广告组、商品、投放的小时级表现数据。如：曝光量、点击量、花费、广告订单量、销售额、ACOS 等',
+    metrics: '更新内容：广告活动、广告组、商品、投放的小时级表现数据。<br>如：曝光量、点击量、花费、广告订单量、销售额、ACOS 等',
     freq: '每天 7、19 点 40 分刷新近 30 天',
     pending: false,
     utc: '2026-12-08T08:30:00Z'
@@ -1012,50 +1012,50 @@ const DIMS_ADANALYSIS = [
   {
     key: 'adReport',
     name: '广告Report 天数据',
-    metrics: '更新内容：广告各维度的天级表现数据。如：曝光量、点击量、花费、广告订单量、销售额、ACOS 等',
+    metrics: '更新内容：广告各维度的天级表现数据<br>如：曝光量、点击量、花费、广告订单量、销售额、ACOS 等',
     freq: '每天 7、9、11、13、15、17、19 点 40 分刷新近 60 天',
     pending: false,
     utc: '2026-12-08T07:10:00Z'
   },
   {
-    key: 'totalSales',
-    name: '总销售小时/天数据',
+    key: 'totalSalesDay',
+    name: '总销售日数据',
     metrics: '总销售额、总销量、广销比（TACoS）分母数据',
-    freq: '待研发补充具体刷新规则',
-    pending: true,
+    freq: '每小时/次',
+    pending: false,
     utc: '2026-12-08T06:40:00Z'
   },
   {
-    key: 'traffic',
-    name: '流量数据',
+    key: 'totalSalesHour',
+    name: '总销售小时数据',
+    metrics: '总销售额、总销量、广销比（TACoS）分母数据',
+    freq: '每 4 小时/次',
+    pending: false,
+    utc: '2026-12-08T06:40:00Z'
+  },
+  {
+    key: 'trafficDay',
+    name: '流量日数据',
     metrics: 'SKU 和 Style 的 Session',
-    freq: '待研发补充具体刷新规则',
-    pending: true,
-    utc: '2026-12-08T06:10:00Z'
+    freq: '每天 8、23 点获取近期（不含当天）<br>可见的最新完整数据：T-2',
+    pending: false,
+    utc: '2026-12-08T06:40:00Z'
   },
   {
-    key: 'profitReturn',
-    name: '利润/退货数据',
-    metrics: 'SKU 和 Style 的退货量、退货率等',
-    freq: '待研发补充具体刷新规则',
-    pending: true,
-    utc: '2026-12-08T05:30:00Z'
+    key: 'profitReturnDay',
+    name: '利润/退货日数据',
+    metrics: 'SKU 和 Style 的退货量、退货率、利润率',
+    freq: '按周更新，每周二上午更新上周的数据（周日~周六）。<br>说明：<br>1. 周三会补充入库配置服务费，会影响利润率的计算<br>2. 可见的最新完整数据：上周六',
+    pending: false,
+    utc: '2026-12-08T06:40:00Z'
   },
   {
-    key: 'inventory',
-    name: '库存数据',
+    key: 'inventoryDay',
+    name: '库存日数据',
     metrics: 'FBA 可售、冗余库存',
-    freq: 'FBA 可售 / 冗余库存同步规则待补充',
-    pending: true,
-    utc: '2026-12-08T05:00:00Z'
-  },
-  {
-    key: 'styleMeta',
-    name: 'Style 主数据',
-    metrics: 'CT、销售负责人、商品类目、销售季节、新老品、目标定级、实际定级',
-    freq: '待研发补充具体刷新规则',
-    pending: true,
-    utc: '2026-12-08T04:00:00Z'
+    freq: 'FBA 可售：每天凌晨 1 次，可在 ERP-销售与库存分析手工点击更新<br>冗余库存：每天凌晨 1 次',
+    pending: false,
+    utc: '2026-12-08T06:40:00Z'
   }
 ];
 
