@@ -152,16 +152,17 @@ body:not(.nav-open) .mgroup-items.is-flyout>.mi{padding:0 12px}
 .freshness-pop{
   position:fixed;z-index:120;width:680px;max-width:calc(100vw - 24px);background:#fff;
   border:1px solid var(--bd);border-radius:8px;box-shadow:0 10px 32px rgba(24,39,65,.16);
-  display:none;overflow:hidden
+  display:none;overflow:visible
 }
 .freshness-pop.on{display:block}
-.fp-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--bd2);background:#fafbfd}
+.fp-head{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--bd2);background:#fafbfd;border-radius:8px 8px 0 0}
 .fp-title{font-size:14px;font-weight:600;color:var(--t1)}
-.fp-head-r{margin-left:auto;display:flex;align-items:center;gap:6px}
+.fp-head-r{margin-left:auto;display:flex;align-items:center;gap:8px}
 .fp-tz-wrap{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--t3)}
-.fp-tz-select{height:26px;padding:0 8px;border:1px solid var(--bd);border-radius:4px;background:#fff;color:var(--t1);font-size:12px;cursor:pointer;outline:none}
-.fp-tz-select:hover,.fp-tz-select:focus{border-color:var(--blue)}
-.fp-body{padding:12px 16px;max-height:min(70vh,520px);overflow-y:auto;display:grid;gap:12px}
+.fp-tz-btn{height:30px;padding:0 11px}
+#dd-fptz{left:auto;right:0;transform:none;top:34px;z-index:140}
+#dd-fptz::before{left:auto;right:48px;transform:none}
+.fp-body{padding:12px 16px;max-height:min(70vh,520px);overflow-y:auto;display:grid;gap:12px;border-radius:0 0 8px 8px}
 .fp-table{width:100%;border-collapse:collapse;font-size:12px}
 .fp-table th{background:#f7f8fa;color:var(--t2);font-weight:600;text-align:left;padding:7px 8px;border-bottom:1px solid var(--bd2);white-space:nowrap}
 .fp-table td{padding:8px;border-bottom:1px solid var(--bd2);color:var(--t1);vertical-align:top;line-height:1.5}
@@ -173,7 +174,6 @@ body:not(.nav-open) .mgroup-items.is-flyout>.mi{padding:0 12px}
 .fp-time-row.sub{color:var(--t2)}
 .fp-tz-tag{display:inline-block;padding:0 5px;border-radius:3px;font-size:10px;background:#f0f2f5;color:var(--t3);min-width:34px;text-align:center}
 .fp-tz-tag.bj{background:var(--blue-bg);color:var(--blue-d)}
-.fp-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 16px;border-top:1px solid var(--bd2);background:#fafbfd;font-size:11px;color:var(--t3)}
 
 /* ─── 按钮 / 筛选 / 下拉 / 开关 ─── */
 .btn{height:30px;padding:0 12px;border-radius:4px;border:1px solid var(--bd);background:#fff;color:var(--t2);font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
@@ -574,17 +574,17 @@ body.cmp-on .cellcmp{display:block}
   <div class="fp-head">
     <span class="fp-title">数据更新逻辑与更新时间</span>
     <div class="fp-head-r">
-      <label class="fp-tz-wrap">
-        <span>对照时区</span>
-        <select id="fpTzSelect" class="fp-tz-select" aria-label="对照时区（仅用于浮层内查看）" onchange="setPopTimezone(this.value)"></select>
-      </label>
-      <button type="button" class="ticon" title="刷新更新时间" aria-label="刷新更新时间" onclick="refreshSyncStatus()"><svg class="ic"><use href="#i-refresh"/></svg></button>
+      <span class="fp-tz-wrap">对照时区</span>
+      <div class="tdd">
+        <button type="button" class="tbox tz-box fp-tz-btn" id="fpTzBox" aria-expanded="false" aria-haspopup="listbox" title="点击切换浮层对照时区" onclick="toggleFpTzDD(event)">
+          <span class="tz-abbr" id="fpTzAbbr">PST/PDT</span>
+          <span class="tz-dt num" id="fpTzTime">-- --:--</span>
+        </button>
+        <div class="dd tz-pop" id="dd-fptz" role="listbox" aria-label="浮层对照时区" onclick="event.stopPropagation()"></div>
+      </div>
     </div>
   </div>
   <div class="fp-body" id="fpBody"></div>
-  <div class="fp-foot">
-    <span>浮层内时区切换仅用于查看对照，不影响顶部栏时区。</span>
-  </div>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -612,13 +612,8 @@ const SITE_TIMEZONES = [
   { key:'CST_CN', label:'中国',           iana:'Asia/Shanghai',       stdAbbr:'CST', dstAbbr:null,  displayAbbr:'CST',      fallbackOff:'+8' }
 ];
 
-/* ─── 浮层对照纯时区选项（不包含站点/国家） ─── */
-const POP_TIMEZONES = [
-  { key:'PST',   iana:'America/Los_Angeles', stdAbbr:'PST', dstAbbr:'PDT', displayAbbr:'PST/PDT',  fallbackOff:'-8' },
-  { key:'CST_M', iana:'America/Mexico_City', stdAbbr:'CST', dstAbbr:null,  displayAbbr:'CST',      fallbackOff:'-6' },
-  { key:'GMT',   iana:'Europe/London',       stdAbbr:'GMT', dstAbbr:'BST', displayAbbr:'GMT/BST',  fallbackOff:'+0' },
-  { key:'CET',   iana:'Europe/Berlin',       stdAbbr:'CET', dstAbbr:'CEST',displayAbbr:'CET/CEST', fallbackOff:'+1' }
-];
+/* ─── 浮层对照时区选项（同顶栏，去掉中国） ─── */
+const POP_TIMEZONES = SITE_TIMEZONES.filter(t => t.key !== 'CST_CN');
 
 const STORE_TREE = {
   IT: ['topshoesIT', 'JustFabIT'],
@@ -637,7 +632,7 @@ const STATE = {
   alladsTab: 'campaign',
   adanalysisTab: 'style',
   selectedTzKey: 'PST_US',
-  popTzKey: 'PST',
+  popTzKey: 'PST_US',
   activeCountry: 'US',
   selectedStores: ['Amazon / US / topshoesUS'],
   dateMode: 'stable',
@@ -700,6 +695,7 @@ function closeDDs() {
   $$('.dd.on').forEach(d => d.classList.remove('on'));
   $('#tzClockBox')?.setAttribute('aria-expanded', 'false');
   $('#storeBox')?.setAttribute('aria-expanded', 'false');
+  $('#fpTzBox')?.setAttribute('aria-expanded', 'false');
 }
 function toggleDD(e, id) {
   e.stopPropagation();
@@ -814,6 +810,8 @@ function renderTzClock() {
       <span class="tz-val num">${z.mdhm}</span>
     </div>`;
   }).join('');
+
+  if ($('#freshnessPop')?.classList.contains('on')) renderPopTzPicker();
 }
 
 function selectTimezone(key) {
@@ -1112,28 +1110,55 @@ function toggleFreshnessPop(e, anchor) {
   $('#activeFreshnessBtn')?.setAttribute('aria-expanded', 'true');
 }
 
+function closeFpTzDD() {
+  $('#dd-fptz')?.classList.remove('on');
+  $('#fpTzBox')?.setAttribute('aria-expanded', 'false');
+}
+
+function toggleFpTzDD(e) {
+  e.stopPropagation();
+  const el = $('#dd-fptz');
+  const was = el.classList.contains('on');
+  closeDDs();
+  closeAllFlyouts();
+  if (!was) {
+    renderPopTzPicker();
+    el.classList.add('on');
+    $('#fpTzBox')?.setAttribute('aria-expanded', 'true');
+  }
+}
+
 function closeFreshnessPop() {
+  closeFpTzDD();
   $('#freshnessPop').classList.remove('on');
   $('#activeFreshnessBtn')?.setAttribute('aria-expanded', 'false');
 }
 
-function renderPopTzSelect() {
-  const sel = $('#fpTzSelect');
-  if (!sel) return;
+function renderPopTzPicker() {
   const now = new Date();
-  sel.innerHTML = POP_TIMEZONES.map(t => {
+  const active = POP_TIMEZONES.find(t => t.key === STATE.popTzKey) || POP_TIMEZONES[0];
+  const curZ = getZonedParts(now, active.iana, active);
+  if ($('#fpTzAbbr')) $('#fpTzAbbr').textContent = active.displayAbbr;
+  if ($('#fpTzTime')) $('#fpTzTime').textContent = curZ.mdhm;
+
+  const dd = $('#dd-fptz');
+  if (!dd) return;
+  dd.innerHTML = POP_TIMEZONES.map(t => {
     const z = getZonedParts(now, t.iana, t);
-    const seasonSuffix = z.seasonLabel ? ` · ${z.seasonLabel}` : '';
-    return `<option value="${t.key}">${t.displayAbbr} (${z.shortOff}${seasonSuffix})</option>`;
+    const isCur = t.key === STATE.popTzKey;
+    const dstBadge = z.seasonLabel ? `<span class="tz-dst">${z.seasonLabel}</span>` : '';
+    return `<div class="tz-opt${isCur ? ' cur' : ''}" role="option" aria-selected="${isCur}" onclick="setPopTimezone('${t.key}')">
+      <span class="tz-left"><span>${t.displayAbbr}(${z.shortOff})</span>${dstBadge}<span class="tz-country">${t.label}</span></span>
+      <span class="tz-val num">${z.mdhm}</span>
+    </div>`;
   }).join('');
-  sel.value = STATE.popTzKey;
 }
 
 function renderFreshnessPop() {
   const sum = getFreshnessSummary();
   if (!sum) return;
 
-  renderPopTzSelect();
+  renderPopTzPicker();
 
   const bjTz = { iana:'Asia/Shanghai', stdAbbr:'CST', dstAbbr:null, displayAbbr:'CST', fallbackOff:'+8' };
   const popTzObj = POP_TIMEZONES.find(t => t.key === STATE.popTzKey) || POP_TIMEZONES[0];
@@ -1170,11 +1195,8 @@ function renderFreshnessPop() {
 
 function setPopTimezone(key) {
   STATE.popTzKey = key;
+  closeFpTzDD();
   renderFreshnessPop();
-}
-
-function refreshSyncStatus() {
-  toast('已核对最新数据更新时间（示例）');
 }
 
 /* ─── 广告活动（默认页）数据与筛选渲染 ─── */
